@@ -21,9 +21,9 @@ async function listToolNames(): Promise<string[]> {
     restore: vi.fn(),
     get: vi.fn(),
     changes: vi.fn(),
-    link: vi.fn(),
-    unlink: vi.fn(),
-    linked: vi.fn(),
+    relate: vi.fn(),
+    unrelate: vi.fn(),
+    related: vi.fn(),
   };
   const [clientTransport, serverTransport] =
     InMemoryTransport.createLinkedPair();

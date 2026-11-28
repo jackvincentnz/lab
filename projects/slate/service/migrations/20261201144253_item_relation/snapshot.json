@@ -1,7 +1,7 @@
 {
   "version": "7",
   "dialect": "sqlite",
-  "id": "722ab53c-8560-4030-9020-a1f90d8777a8",
+  "id": "00ff5912-5cf6-4d6d-a2e0-8f0790c57bb6",
   "prevIds": ["889a0509-bc27-46b5-8d5e-48b6c28eb8a3"],
   "ddl": [
     {
@@ -13,7 +13,7 @@
       "entityType": "tables"
     },
     {
-      "name": "item_link",
+      "name": "item_relation",
       "entityType": "tables"
     },
     {
@@ -187,7 +187,7 @@
       "entityType": "columns"
     },
     {
-      "table": "item_link",
+      "table": "item_relation",
       "name": "item_id",
       "type": "text",
       "notNull": true,
@@ -197,8 +197,8 @@
       "entityType": "columns"
     },
     {
-      "table": "item_link",
-      "name": "linked_id",
+      "table": "item_relation",
+      "name": "related_id",
       "type": "text",
       "notNull": true,
       "autoincrement": false,
@@ -221,11 +221,11 @@
       "entityType": "indexes"
     },
     {
-      "table": "item_link",
-      "name": "item_link_linked_id",
+      "table": "item_relation",
+      "name": "item_relation_related_id",
       "columns": [
         {
-          "value": "linked_id",
+          "value": "related_id",
           "isExpression": false
         }
       ],
@@ -246,8 +246,8 @@
       "entityType": "fks"
     },
     {
-      "table": "item_link",
-      "name": "fk_item_link_item_id_item_id_fk",
+      "table": "item_relation",
+      "name": "fk_item_relation_item_id_item_id_fk",
       "columns": ["item_id"],
       "tableTo": "item",
       "columnsTo": ["id"],
@@ -257,9 +257,9 @@
       "entityType": "fks"
     },
     {
-      "table": "item_link",
-      "name": "fk_item_link_linked_id_item_id_fk",
-      "columns": ["linked_id"],
+      "table": "item_relation",
+      "name": "fk_item_relation_related_id_item_id_fk",
+      "columns": ["related_id"],
       "tableTo": "item",
       "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
@@ -268,9 +268,9 @@
       "entityType": "fks"
     },
     {
-      "table": "item_link",
-      "name": "item_link_pk",
-      "columns": ["item_id", "linked_id"],
+      "table": "item_relation",
+      "name": "item_relation_pk",
+      "columns": ["item_id", "related_id"],
       "nameExplicit": false,
       "entityType": "pks"
     },
@@ -302,9 +302,9 @@
       "entityType": "checks"
     },
     {
-      "table": "item_link",
-      "name": "item_link_order",
-      "value": "\"item_id\" < \"linked_id\"",
+      "table": "item_relation",
+      "name": "item_relation_order",
+      "value": "\"item_id\" < \"related_id\"",
       "entityType": "checks"
     }
   ],

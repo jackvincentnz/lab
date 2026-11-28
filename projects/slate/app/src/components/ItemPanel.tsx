@@ -7,7 +7,7 @@ import classes from "./ItemPanel.module.css";
 import { ItemChanges } from "./ItemChanges";
 import { ItemDescription } from "./ItemDescription";
 import { ItemDueDate } from "./ItemDueDate";
-import { ItemLinks } from "./ItemLinks";
+import { RelatedItems } from "./RelatedItems";
 import { ItemName } from "./ItemName";
 import { ItemSources, type SourcesChange } from "./ItemSources";
 import { StatusMenu } from "./StatusMenu";
@@ -17,12 +17,12 @@ interface ItemPanelProps {
   item: Item;
   link: string;
   changes?: ItemChange[];
-  links?: Item[];
-  linkCandidates?: Item[];
+  related?: Item[];
+  relatedCandidates?: Item[];
   openableIds?: string[];
-  onOpenLinked(id: string): void;
-  onLink(linkedId: string): void;
-  onUnlink(linkedId: string): void;
+  onOpenRelated(id: string): void;
+  onRelate(relatedId: string): void;
+  onUnrelate(relatedId: string): void;
   width: number;
   disabled: boolean;
   saving: boolean;
@@ -42,12 +42,12 @@ export function ItemPanel({
   item,
   link,
   changes = [],
-  links = [],
-  linkCandidates = [],
+  related = [],
+  relatedCandidates = [],
   openableIds = [],
-  onOpenLinked,
-  onLink,
-  onUnlink,
+  onOpenRelated,
+  onRelate,
+  onUnrelate,
   width,
   disabled,
   saving,
@@ -152,14 +152,14 @@ export function ItemPanel({
           onSourcesChange={onSourcesChange}
           onSourcesChangeCancel={onSourcesChangeCancel}
         />
-        <ItemLinks
-          links={links}
-          candidates={linkCandidates}
+        <RelatedItems
+          related={related}
+          candidates={relatedCandidates}
           openableIds={openableIds}
           disabled={disabled}
-          onOpen={onOpenLinked}
-          onLink={onLink}
-          onUnlink={onUnlink}
+          onOpen={onOpenRelated}
+          onRelate={onRelate}
+          onUnrelate={onUnrelate}
         />
         <ItemChanges changes={changes} />
         <Group mt="auto">
