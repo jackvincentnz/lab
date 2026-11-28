@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { createSelectSchema } from "drizzle-orm/zod";
-import { item } from "./schema.js";
+import { item, type itemChange } from "./schema.js";
 
 const linkSource = z.object({
   kind: z.literal("link"),
@@ -269,3 +269,26 @@ export const getItemInput = z.object({
 });
 
 export type GetItemInput = z.infer<typeof getItemInput>;
+
+export interface FieldChange<T> {
+  from: T;
+  to: T;
+}
+
+export interface ItemFieldChanges {
+  name?: FieldChange<string>;
+  description?: FieldChange<string>;
+  sources?: FieldChange<ItemSource[]>;
+  dueDate?: FieldChange<string | null>;
+  status?: FieldChange<ItemStatus>;
+}
+
+export type ItemChange = Omit<typeof itemChange.$inferSelect, "itemId">;
+
+export type Actor = ItemChange["actor"];
+
+export const listItemChangesInput = z.object({
+  id: id.describe("The id of the item whose changes to list."),
+});
+
+export type ListItemChangesInput = z.infer<typeof listItemChangesInput>;

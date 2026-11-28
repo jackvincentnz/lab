@@ -18,5 +18,6 @@ export function announceChanges(store: Store, changes: ListChanges): Store {
     delete: (id) => announced(store.delete(id)),
     restore: (id) => announced(store.restore(id)),
     get: (id) => store.get(id),
+    changes: (id) => store.changes(id),
   };
 }

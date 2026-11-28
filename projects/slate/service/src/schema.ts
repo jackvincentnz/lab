@@ -1,6 +1,12 @@
 import { sql } from "drizzle-orm";
-import { check, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
-import type { ItemSource } from "./item.js";
+import {
+  check,
+  index,
+  integer,
+  sqliteTable,
+  text,
+} from "drizzle-orm/sqlite-core";
+import type { ItemFieldChanges, ItemSource } from "./item.js";
 
 export const itemStatuses = [
   "todo",
@@ -36,4 +42,32 @@ export const item = sqliteTable(
       sql`${table.status} IN (${sql.raw(itemStatuses.map((status) => `'${status}'`).join(", "))})`,
     ),
   ],
+);
+
+const actors = ["user", "agent"] as const;
+
+const itemChangeKinds = [
+  "added",
+  "updated",
+  "moved",
+  "deleted",
+  "restored",
+] as const;
+
+export const itemChange = sqliteTable(
+  "item_change",
+  {
+    id: text().primaryKey(),
+    itemId: text("item_id")
+      .notNull()
+      .references(() => item.id),
+    at: text().notNull(),
+    actor: text({ enum: actors }).notNull(),
+    kind: text({ enum: itemChangeKinds }).notNull(),
+    changes: text({ mode: "json" })
+      .$type<ItemFieldChanges>()
+      .notNull()
+      .default(sql`'{}'`),
+  },
+  (table) => [index("item_change_item_id").on(table.itemId)],
 );

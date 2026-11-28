@@ -28,6 +28,7 @@ const migrations = [
   "20261127181136_item_in_progress_status",
   "20261127195930_item_sources",
   "20261130174057_item_due_date",
+  "20261201143910_item_change",
 ];
 
 const now = new Date(2026, 10, 26, 12);
@@ -133,6 +134,15 @@ describe("a new folder", () => {
 
     const [table] = withFile((file) =>
       file.prepare("PRAGMA table_list('item')").all(),
+    );
+    expect(table).toMatchObject({ strict: 1 });
+  });
+
+  it("gets a strict item change table", () => {
+    openItemStore(dataDir);
+
+    const [table] = withFile((file) =>
+      file.prepare("PRAGMA table_list('item_change')").all(),
     );
     expect(table).toMatchObject({ strict: 1 });
   });
@@ -304,6 +314,16 @@ const earlierSchemas: EarlierSchema[] = [
     name: "a database from before items had due dates",
     create(file) {
       migrateUpTo(file, "20261127195930_item_sources");
+      const items = randomItems(3);
+      insertItems(file, items, (status) => status);
+      file.exec("UPDATE item SET done_at = updated_at WHERE status = 'done'");
+      return items;
+    },
+  },
+  {
+    name: "a database from before items recorded their changes",
+    create(file) {
+      migrateUpTo(file, "20261130174057_item_due_date");
       const items = randomItems(3);
       insertItems(file, items, (status) => status);
       file.exec("UPDATE item SET done_at = updated_at WHERE status = 'done'");

@@ -1217,3 +1217,134 @@ describe("restore", () => {
     expect(names(store.list())).toEqual(["C", "A", "B"]);
   });
 });
+
+describe("changes", () => {
+  function kinds(id: string) {
+    return store.changes(id)?.map(({ kind }) => kind);
+  }
+
+  it("records who added an item and when", () => {
+    const item = store.by("agent").add("Plan the week", "", []);
+
+    expect(store.changes(item.id)).toEqual([
+      {
+        id: expect.any(String),
+        at: item.createdAt,
+        actor: "agent",
+        kind: "added",
+        changes: {},
+      },
+    ]);
+  });
+
+  it("records every field an update changes as one change, newest first", () => {
+    const item = addItem("Plan");
+    time = new Date("2026-11-21T10:00:00.000Z");
+
+    const updated = store.by("agent").update({
+      id: item.id,
+      name: "Plan the week",
+      description: "Monday first",
+      addSources: [aSource()],
+      dueDate: "2026-12-04",
+      status: "done",
+      updatedAt: item.updatedAt,
+    });
+
+    expect(store.changes(item.id)).toEqual([
+      {
+        id: expect.any(String),
+        at: time.toISOString(),
+        actor: "agent",
+        kind: "updated",
+        changes: {
+          name: { from: "Plan", to: "Plan the week" },
+          description: { from: "", to: "Monday first" },
+          sources: { from: [], to: updated?.sources },
+          dueDate: { from: null, to: "2026-12-04" },
+          status: { from: item.status, to: "done" },
+        },
+      },
+      {
+        id: expect.any(String),
+        at: item.createdAt,
+        actor: "user",
+        kind: "added",
+        changes: {},
+      },
+    ]);
+  });
+
+  it("records only the fields an update changes", () => {
+    const item = store.add("Plan", "", [], "2026-12-04");
+    time = new Date("2026-11-21T10:00:00.000Z");
+
+    store.update({
+      id: item.id,
+      name: "Plan",
+      dueDate: null,
+      updatedAt: item.updatedAt,
+    });
+
+    expect(store.changes(item.id)?.[0]?.changes).toEqual({
+      dueDate: { from: "2026-12-04", to: null },
+    });
+  });
+
+  it("records nothing for an update that changes nothing", () => {
+    const item = addItem("Plan");
+
+    store.update({ id: item.id, name: "Plan", updatedAt: item.updatedAt });
+
+    expect(kinds(item.id)).toEqual(["added"]);
+  });
+
+  it("records nothing for replacing a source with the same source", () => {
+    const source = aSource();
+    const item = store.add("Plan", "", [source]);
+    const [{ id }] = item.sources;
+
+    store.update({
+      id: item.id,
+      replaceSource: { id, to: source },
+      updatedAt: item.updatedAt,
+    });
+
+    expect(kinds(item.id)).toEqual(["added"]);
+  });
+
+  it("records nothing for a refused update", () => {
+    const item = addItem("Plan");
+
+    expect(() =>
+      store.update({ id: item.id, name: "Other", updatedAt: "stale" }),
+    ).toThrow(ItemChangedError);
+
+    expect(kinds(item.id)).toEqual(["added"]);
+  });
+
+  it("records a move, a deletion and a restore, newest first", () => {
+    const [a, b] = ["A", "B"].map(addItem);
+
+    time = new Date("2026-11-21T10:00:00.000Z");
+    store.move({ id: a.id, neighbourId: b.id, position: "before" });
+    time = new Date("2026-11-21T10:01:00.000Z");
+    store.delete(a.id);
+    time = new Date("2026-11-21T10:02:00.000Z");
+    store.restore(a.id);
+
+    expect(kinds(a.id)).toEqual(["restored", "deleted", "moved", "added"]);
+  });
+
+  it("records nothing for restoring an item that is not deleted", () => {
+    const item = addItem("Plan");
+
+    store.restore(item.id);
+
+    expect(kinds(item.id)).toEqual(["added"]);
+  });
+
+  it("returns nothing for an unknown item", () => {
+    expect(store.changes(crypto.randomUUID())).toBeUndefined();
+  });
+});

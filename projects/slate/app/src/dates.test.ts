@@ -1,5 +1,6 @@
 import { describe, expect, it } from "@lab/test-utils";
 import {
+  dayAndTime,
   dayName,
   daysSince,
   daysUntil,
@@ -49,6 +50,22 @@ describe("dayName", () => {
     expect(dayName(new Date(2025, 11, 30, 9), now)).toBe(
       "Tuesday, December 30, 2025",
     );
+  });
+});
+
+describe("dayAndTime", () => {
+  const now = new Date(2026, 10, 27, 15);
+
+  it("gives only the time for a time today", () => {
+    const time = new Date(2026, 10, 27, 10, 42);
+
+    expect(dayAndTime(time, now)).toBe("10:42 AM");
+  });
+
+  it("names the day of a time before today", () => {
+    const time = new Date(2026, 10, 26, 9, 5);
+
+    expect(dayAndTime(time, now)).toBe("Yesterday 9:05 AM");
   });
 });
 
