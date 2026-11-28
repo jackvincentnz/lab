@@ -1,5 +1,6 @@
 import {
   act,
+  afterEach,
   expect,
   fireEvent,
   render,
@@ -10,8 +11,13 @@ import {
   waitFor,
   within,
 } from "@lab/test-utils";
+import type { ItemStatus } from "./api";
 import { App } from "./App";
 import { fakeSlateApi, item, withSlateApi } from "./test/fakes";
+
+afterEach(() => {
+  window.history.replaceState(null, "", "/");
+});
 
 test("shows the app name above the list", async () => {
   render(<App />, { wrapper: withSlateApi(fakeSlateApi()) });
@@ -230,4 +236,73 @@ test("focuses the search with Command K from another text box", async () => {
   expect(
     screen.getByRole("searchbox", { name: "Search every item" }),
   ).toHaveFocus();
+});
+
+function openLink(id: string) {
+  window.history.replaceState(null, "", `/?item=${id}`);
+}
+
+test.each<[ItemStatus, string]>([
+  ["todo", "Today"],
+  ["in_progress", "Today"],
+  ["done", "Done"],
+  ["deferred", "Deferred"],
+  ["delegated", "Delegated"],
+  ["wont_do", "Won't do"],
+])("opens a linked %s item in the %s view", async (status, view) => {
+  const linked = item({ name: "Order monitors", status });
+  const api = fakeSlateApi();
+  api.listItems.mockImplementation((input) =>
+    Promise.resolve(input?.deleted ? [] : [linked]),
+  );
+  openLink(linked.id);
+
+  render(<App />, { wrapper: withSlateApi(api) });
+
+  const panel = await screen.findByRole("complementary", {
+    name: "Item details",
+  });
+  expect(
+    within(panel).getByRole("heading", { name: "Order monitors" }),
+  ).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: view })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+});
+
+test("opens a deleted linked item in the Deleted view", async () => {
+  const linked = item({ name: "Order monitors" });
+  const api = fakeSlateApi();
+  api.listItems.mockImplementation((input) =>
+    Promise.resolve(input?.deleted ? [linked] : []),
+  );
+  openLink(linked.id);
+
+  render(<App />, { wrapper: withSlateApi(api) });
+
+  expect(
+    await screen.findByRole("complementary", { name: "Item details" }),
+  ).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Deleted" })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+});
+
+test("starts on Today when a linked item is not found", async () => {
+  openLink("missing");
+
+  render(<App />, { wrapper: withSlateApi(fakeSlateApi()) });
+
+  expect(
+    await screen.findByText(/Nothing on your slate yet/),
+  ).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Today" })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+  expect(
+    screen.queryByRole("complementary", { name: "Item details" }),
+  ).not.toBeInTheDocument();
 });
