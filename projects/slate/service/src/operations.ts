@@ -3,6 +3,8 @@ import {
   addItemInput,
   type DeleteItemInput,
   deleteItemInput,
+  type GetItemInput,
+  getItemInput,
   type ListItemsInput,
   listItemsInput,
   type MoveItemInput,
@@ -16,7 +18,7 @@ import { type ItemStore } from "./store.js";
 
 export type Store = Pick<
   ItemStore,
-  "list" | "add" | "update" | "move" | "delete" | "restore"
+  "list" | "add" | "update" | "move" | "delete" | "restore" | "get"
 >;
 
 export const operations = {
@@ -47,13 +49,19 @@ export const operations = {
     input: restoreItemInput,
     run: (store: Store, { id }: RestoreItemInput) => store.restore(id),
   },
+  getItem: {
+    input: getItemInput,
+    run: (store: Store, { id }: GetItemInput) => store.get(id),
+  },
 };
 
 export type OperationName = keyof typeof operations;
 
 export const webOnly = [] as const satisfies readonly OperationName[];
 
-export const agentOnly = [] as const satisfies readonly OperationName[];
+export const agentOnly = [
+  "getItem",
+] as const satisfies readonly OperationName[];
 
 export type WebOperationName = Exclude<
   OperationName,

@@ -11,8 +11,15 @@ import {
   type Store,
 } from "./operations.js";
 
-const { listItems, addItem, updateItem, moveItem, deleteItem, restoreItem } =
-  operations;
+const {
+  listItems,
+  addItem,
+  updateItem,
+  moveItem,
+  deleteItem,
+  restoreItem,
+  getItem,
+} = operations;
 
 type RegisterTool = (server: McpServer, store: Store) => void;
 
@@ -89,6 +96,17 @@ const tools = {
         inputSchema: restoreItem.input,
       },
       (input) => replyIfFound(restoreItem.run(store, input), [input.id]),
+    ),
+  getItem: (server, store) =>
+    server.registerTool(
+      "get_item",
+      {
+        title: "Get item",
+        description:
+          "Get one item from the user's Slate list by its id, in any status and even when deleted. It returns the item as list_items does, with deleted, whether it is deleted.",
+        inputSchema: getItem.input,
+      },
+      (input) => replyIfFound(getItem.run(store, input), [input.id]),
     ),
 } satisfies Record<AgentOperationName, RegisterTool>;
 

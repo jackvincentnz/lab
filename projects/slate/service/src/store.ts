@@ -53,6 +53,10 @@ const itemColumns = {
   dueDate: item.dueDate,
 } satisfies Record<keyof Item, unknown>;
 
+export interface StoredItem extends Item {
+  deleted: boolean;
+}
+
 const listed = eq(item.deleted, false);
 
 /** Today starts at midnight local to the service, which runs on the user's machine. */
@@ -365,6 +369,14 @@ export class ItemStore {
         .returning(itemColumns)
         .get() ?? this.#find(id)
     );
+  }
+
+  get(id: string): StoredItem | undefined {
+    return this.#database
+      .select({ ...itemColumns, deleted: item.deleted })
+      .from(item)
+      .where(eq(item.id, id))
+      .get();
   }
 
   #find(id: string): Item | undefined {

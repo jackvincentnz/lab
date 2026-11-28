@@ -16,6 +16,7 @@ beforeEach(() => {
     move: vi.fn(),
     delete: vi.fn(),
     restore: vi.fn(),
+    get: vi.fn(),
   };
   changes = new ListChanges();
   caller = slateRouter.createCaller({ store, changes });
