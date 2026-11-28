@@ -3,6 +3,7 @@ import {
   check,
   index,
   integer,
+  primaryKey,
   sqliteTable,
   text,
 } from "drizzle-orm/sqlite-core";
@@ -70,4 +71,21 @@ export const itemChange = sqliteTable(
       .default(sql`'{}'`),
   },
   (table) => [index("item_change_item_id").on(table.itemId)],
+);
+
+export const itemLink = sqliteTable(
+  "item_link",
+  {
+    itemId: text("item_id")
+      .notNull()
+      .references(() => item.id),
+    linkedId: text("linked_id")
+      .notNull()
+      .references(() => item.id),
+  },
+  (table) => [
+    primaryKey({ columns: [table.itemId, table.linkedId] }),
+    index("item_link_linked_id").on(table.linkedId),
+    check("item_link_order", sql`${table.itemId} < ${table.linkedId}`),
+  ],
 );

@@ -19,5 +19,8 @@ export function announceChanges(store: Store, changes: ListChanges): Store {
     restore: (id) => announced(store.restore(id)),
     get: (id) => store.get(id),
     changes: (id) => store.changes(id),
+    link: (input) => announced(store.link(input)),
+    unlink: (input) => announced(store.unlink(input)),
+    linked: (id) => store.linked(id),
   };
 }
