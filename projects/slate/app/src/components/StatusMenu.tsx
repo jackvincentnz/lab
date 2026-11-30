@@ -4,6 +4,7 @@ import { IconChevronDown } from "@tabler/icons-react";
 import type { ItemStatus } from "../api";
 import { everyStatus, statusStyles } from "../statuses";
 import { StatusBadge } from "./StatusBadge";
+import { claimEscapeWhileOpen } from "./claimEscapeWhileOpen";
 
 interface StatusMenuProps {
   status: ItemStatus;
@@ -16,13 +17,7 @@ export function StatusMenu({ status, disabled, onChange }: StatusMenuProps) {
   const [opened, setOpened] = useState(false);
 
   return (
-    <Box
-      onKeyDown={(event) => {
-        if (event.key === "Escape" && opened) {
-          event.preventDefault();
-        }
-      }}
-    >
+    <Box onKeyDownCapture={claimEscapeWhileOpen(opened)}>
       <Menu position="bottom-start" opened={opened} onChange={setOpened}>
         <Menu.Target>
           <Button
