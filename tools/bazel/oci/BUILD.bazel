@@ -7,7 +7,7 @@ bzl_library(
     srcs = ["defs.bzl"],
     visibility = ["//visibility:public"],
     deps = [
-        "@aspect_bazel_lib//lib:expand_template",
+        "//tools/bazel:files",
         "@bazel_skylib//rules:write_file",
         "@rules_oci//oci:defs",
         "@rules_shell//shell:rules_bzl",

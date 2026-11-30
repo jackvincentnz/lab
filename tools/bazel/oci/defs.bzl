@@ -3,10 +3,10 @@
 Shared OCI image creation, local loading and remote delivery.
 """
 
-load("@aspect_bazel_lib//lib:expand_template.bzl", "expand_template")
 load("@bazel_skylib//rules:write_file.bzl", "write_file")
 load("@rules_oci//oci:defs.bzl", "oci_image_index", "oci_load", "oci_push", _oci_image = "oci_image")
 load("@rules_shell//shell:sh_binary.bzl", "sh_binary")
+load("//tools/bazel:files.bzl", "expand_template")
 
 def oci_deliver(image, repo_suffix, name = "deliver", visibility = ["//visibility:private"]):
     """Bazel macro for delivering oci images to a local and remote repository.

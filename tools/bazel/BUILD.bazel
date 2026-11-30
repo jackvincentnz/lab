@@ -39,7 +39,10 @@ bzl_library(
     name = "files",
     srcs = ["files.bzl"],
     visibility = ["//visibility:public"],
-    deps = ["@aspect_bazel_lib//lib:copy_to_directory"],
+    deps = [
+        "@aspect_bazel_lib//lib:copy_to_directory",
+        "@aspect_bazel_lib//lib:expand_template",
+    ],
 )
 
 bzl_library(

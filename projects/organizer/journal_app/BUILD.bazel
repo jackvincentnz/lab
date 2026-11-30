@@ -1,6 +1,6 @@
 load("//tools/bazel:fe.bzl", "fe_app")
 load("//tools/bazel:js.bzl", "js_library")
-load("//tools/bazel:pkg.bzl", "tar")
+load("//tools/bazel:pkg.bzl", "pkg_tar")
 load("//tools/bazel/oci:defs.bzl", "oci_deliver", "oci_image")
 
 js_library(
@@ -42,7 +42,7 @@ fe_app(
     ],
 )
 
-tar(
+pkg_tar(
     name = "tar",
     srcs = [":build"],
     # The vite devserver needs to make requests to "base: /journal/" when behind the

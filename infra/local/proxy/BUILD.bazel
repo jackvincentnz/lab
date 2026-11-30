@@ -1,7 +1,7 @@
 load("@rules_oci//oci:defs.bzl", "oci_image", "oci_image_index", "oci_load")
-load("//tools/bazel:pkg.bzl", "tar")
+load("//tools/bazel:pkg.bzl", "pkg_tar")
 
-tar(
+pkg_tar(
     name = "nginx_conf_tar",
     srcs = [":default.conf.template"],
     package_dir = "/etc/nginx/templates",

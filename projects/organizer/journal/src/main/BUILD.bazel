@@ -1,6 +1,6 @@
 load("@rules_spring//springboot:springboot.bzl", "springboot")
 load("//tools/bazel:java.bzl", "java_binary", "java_library")
-load("//tools/bazel:pkg.bzl", "tar")
+load("//tools/bazel:pkg.bzl", "pkg_tar")
 load("//tools/bazel/oci:defs.bzl", "oci_deliver", "oci_image")
 
 java_binary(
@@ -33,7 +33,7 @@ java_library(
     ],
 )
 
-tar(
+pkg_tar(
     name = "tar",
     # Bring the java_binary
     srcs = [":main_spring.jar"],

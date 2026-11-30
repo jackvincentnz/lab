@@ -1,6 +1,6 @@
 load("//tools/bazel:fe.bzl", "fe_app")
 load("//tools/bazel:js.bzl", "js_library")
-load("//tools/bazel:pkg.bzl", "tar")
+load("//tools/bazel:pkg.bzl", "pkg_tar")
 load("//tools/bazel/oci:defs.bzl", "oci_deliver", "oci_image")
 
 js_library(
@@ -66,14 +66,14 @@ fe_app(
     ],
 )
 
-tar(
+pkg_tar(
     name = "tar",
     srcs = [":build"],
     package_dir = "/usr/share/nginx/html/",
     strip_prefix = "dist",
 )
 
-tar(
+pkg_tar(
     name = "nginx_conf_tar",
     srcs = ["default.conf.template"],
     package_dir = "/etc/nginx/templates",
