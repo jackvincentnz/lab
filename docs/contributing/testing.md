@@ -4,18 +4,21 @@ See [coverage](../platform/coverage/README.md) for how coverage is collected and
 
 ## Test pyramid
 
-- Unit test every class with logic, so that most behavior is checked by fast,
-  focused tests.
-- Use Spring context or Testcontainers tests only for SQL, migrations,
-  transactions, sessions, security wiring, and wire protocols such as GraphQL
-  and HTTP, so that slow tests cover only what needs real infrastructure.
+- Unit test the behavior of every unit with logic, so that most behavior is
+  checked by fast, focused tests.
+- Add an integration test, such as a Spring context or Testcontainers test,
+  only for behavior or wiring between components that unit tests do not cover,
+  such as SQL, migrations, transactions, sessions, security wiring, and wire
+  protocols like GraphQL and HTTP, so that slow tests cover only what needs
+  real infrastructure.
+- Cover the happy paths that an artifact, such as a service or an app, is meant
+  to perform with functional tests through its public interface, so that its
+  implementation can be refactored without changing them.
+- Keep end-to-end tests to the most important happy paths that cross artifact
+  boundaries, so that the end-to-end suite stays small and stable.
 - Test every behavior your code adds, not the framework's, at each level that
   needs it, and state the expected value directly, so that each test shows why
   it exists and fails only when that behavior changes.
-- Keep end-to-end tests to the main happy-path flows, and check a specific case
-  that only an end-to-end test could show by hand instead of adding an
-  end-to-end test, describing the check in the PR's `Validation` section, so that the end-to-end suite stays small and
-  stable.
 
 ## Layout
 
