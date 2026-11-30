@@ -334,6 +334,31 @@ describe("ItemsPage", () => {
     ).toBeInTheDocument();
   });
 
+  it("sets an item's due date and shows the service's new list", async () => {
+    const user = userEvent.setup();
+    const original = item({ name: "Plan the week", dueDate: "2026-12-04" });
+    const moved = { ...original, dueDate: "2026-12-11" };
+    const api = fakeSlateApi([original]);
+    api.updateItem.mockResolvedValue(moved);
+    render(<ItemsPage view="today" />, { wrapper: withSlateApi(api) });
+    api.listItems.mockResolvedValue([moved]);
+    const panel = await openItem(user, "Plan the week");
+
+    await user.click(within(panel).getByRole("button", { name: "Due date" }));
+    await user.click(screen.getByRole("button", { name: "11 December 2026" }));
+
+    expect(api.updateItem).toHaveBeenCalledWith({
+      id: original.id,
+      dueDate: "2026-12-11",
+      updatedAt: original.updatedAt,
+    });
+    await waitFor(() =>
+      expect(
+        within(panel).getByRole("button", { name: "Due date" }),
+      ).toHaveTextContent("Fri, Dec 11, 2026"),
+    );
+  });
+
   it("shows the newer name when a rename is refused as changed elsewhere", async () => {
     const user = userEvent.setup();
     const original = item({ name: "Plan the week" });

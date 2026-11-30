@@ -89,6 +89,20 @@ describe("add", () => {
     expect(openItemStore(dataDir).list()).toEqual([item]);
   });
 
+  it("keeps the given due date", () => {
+    const item = store.add("Write the plan", "", [], "2026-12-04");
+
+    expect(item.dueDate).toBe("2026-12-04");
+    expect(openItemStore(dataDir).list()).toEqual([item]);
+  });
+
+  it("adds an item without a due date", () => {
+    const item = addItem("Write the plan");
+
+    expect(item.dueDate).toBeNull();
+    expect(openItemStore(dataDir).list()).toEqual([item]);
+  });
+
   it("keeps the given sources in order", () => {
     const sources = [aSource(), aReference(), aSource()];
 
@@ -781,6 +795,31 @@ describe("update", () => {
 
     expect(updated?.description).toBe("New notes");
     expect(openItemStore(dataDir).list()).toEqual([updated]);
+  });
+
+  it("sets an item's due date", () => {
+    const item = addItem("Draft");
+
+    const updated = store.update({
+      id: item.id,
+      dueDate: "2026-12-04",
+      updatedAt: item.updatedAt,
+    });
+
+    expect(updated?.dueDate).toBe("2026-12-04");
+    expect(openItemStore(dataDir).list()).toEqual([updated]);
+  });
+
+  it("removes an item's due date", () => {
+    const item = store.add("Draft", "", [], "2026-12-04");
+
+    const updated = store.update({
+      id: item.id,
+      dueDate: null,
+      updatedAt: item.updatedAt,
+    });
+
+    expect(updated?.dueDate).toBeNull();
   });
 
   it("adds sources after the item's others, leaving out one it has", () => {

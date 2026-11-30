@@ -27,6 +27,7 @@ const migrations = [
   "20261127163149_item_source",
   "20261127181136_item_in_progress_status",
   "20261127195930_item_sources",
+  "20261130174057_item_due_date",
 ];
 
 const now = new Date(2026, 10, 26, 12);
@@ -114,6 +115,7 @@ function randomItems(count: number): Item[] {
       createdAt: time,
       updatedAt: time,
       doneAt: status === "done" ? time : null,
+      dueDate: null,
     });
   }
   return items;
@@ -298,6 +300,16 @@ const earlierSchemas: EarlierSchema[] = [
       return items;
     },
   },
+  {
+    name: "a database from before items had due dates",
+    create(file) {
+      migrateUpTo(file, "20261127195930_item_sources");
+      const items = randomItems(3);
+      insertItems(file, items, (status) => status);
+      file.exec("UPDATE item SET done_at = updated_at WHERE status = 'done'");
+      return items;
+    },
+  },
 ];
 
 describe.each(earlierSchemas)("$name", ({ create }) => {
@@ -370,7 +382,13 @@ describe("upgrading a database with doing items", () => {
     openItemStore(dataDir, () => now);
 
     expect(rows()).toEqual([
-      { ...before, source: undefined, sources: "[]", status: "in_progress" },
+      {
+        ...before,
+        source: undefined,
+        sources: "[]",
+        status: "in_progress",
+        due_date: null,
+      },
     ]);
   });
 });

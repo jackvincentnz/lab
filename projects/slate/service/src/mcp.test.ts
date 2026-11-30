@@ -48,6 +48,7 @@ function anItem(): Item {
     createdAt: "2026-11-22T09:00:00.000Z",
     updatedAt: "2026-11-22T09:00:00.000Z",
     doneAt: null,
+    dueDate: null,
   };
 }
 
@@ -227,7 +228,7 @@ describe("createSlateMcpServer", () => {
 
     const result = await call("add_item", { name: "  Write the plan " });
 
-    expect(store.add).toHaveBeenCalledWith("Write the plan", "", []);
+    expect(store.add).toHaveBeenCalledWith("Write the plan", "", [], null);
     expect(result.content).toEqual(text(item));
   });
 
@@ -236,7 +237,30 @@ describe("createSlateMcpServer", () => {
 
     await call("add_item", { name: "Write the plan", description: "Why" });
 
-    expect(store.add).toHaveBeenCalledWith("Write the plan", "Why", []);
+    expect(store.add).toHaveBeenCalledWith("Write the plan", "Why", [], null);
+  });
+
+  it("adds an item with its due date", async () => {
+    store.add.mockReturnValue(anItem());
+
+    await call("add_item", { name: "Write the plan", dueDate: "2026-12-04" });
+
+    expect(store.add).toHaveBeenCalledWith(
+      "Write the plan",
+      "",
+      [],
+      "2026-12-04",
+    );
+  });
+
+  it("refuses a due date that is not YYYY-MM-DD", async () => {
+    const result = await call("add_item", {
+      name: "Write the plan",
+      dueDate: "Friday",
+    });
+
+    expect(result.isError).toBe(true);
+    expect(store.add).not.toHaveBeenCalled();
   });
 
   it.each([
@@ -251,7 +275,12 @@ describe("createSlateMcpServer", () => {
 
     await call("add_item", { name: "Write the plan", sources: [source] });
 
-    expect(store.add).toHaveBeenCalledWith("Write the plan", "", [source]);
+    expect(store.add).toHaveBeenCalledWith(
+      "Write the plan",
+      "",
+      [source],
+      null,
+    );
   });
 
   it("refuses a reference on more than one line", async () => {
@@ -359,6 +388,23 @@ describe("createSlateMcpServer", () => {
           text: `The item ${item.id} has changed since you listed it, so it was not updated. List the items again to see the change before you update it.`,
         },
       ],
+    });
+  });
+
+  it("removes an item's due date", async () => {
+    const item = anItem();
+    store.update.mockReturnValue(item);
+
+    await call("update_item", {
+      id: item.id,
+      dueDate: null,
+      updatedAt: item.updatedAt,
+    });
+
+    expect(store.update).toHaveBeenCalledWith({
+      id: item.id,
+      dueDate: null,
+      updatedAt: item.updatedAt,
     });
   });
 

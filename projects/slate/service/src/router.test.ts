@@ -32,6 +32,7 @@ function anItem(): Item {
     createdAt: "2026-11-22T09:00:00.000Z",
     updatedAt: "2026-11-22T09:00:00.000Z",
     doneAt: null,
+    dueDate: null,
   };
 }
 
@@ -75,7 +76,7 @@ describe("slateRouter", () => {
 
     const added = await caller.addItem({ name: "  Write the plan " });
 
-    expect(store.add).toHaveBeenCalledWith("Write the plan", "", []);
+    expect(store.add).toHaveBeenCalledWith("Write the plan", "", [], null);
     expect(added).toEqual(item);
   });
 

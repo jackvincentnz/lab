@@ -38,6 +38,16 @@ function renderRow(
   return { ...handlers, disable: () => rerender(row(true)) };
 }
 
+function dayFromToday(days: number): string {
+  const now = new Date();
+  const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() + days);
+  return [
+    day.getFullYear(),
+    String(day.getMonth() + 1).padStart(2, "0"),
+    String(day.getDate()).padStart(2, "0"),
+  ].join("-");
+}
+
 describe("ItemRow", () => {
   it("shows the item's name", () => {
     renderRow();
@@ -50,6 +60,24 @@ describe("ItemRow", () => {
 
     expect(screen.getByText("#3")).toBeInTheDocument();
   });
+
+  it.each(["todo", "in_progress", "deferred", "delegated"] as const)(
+    "shows when a %s item is due",
+    (status) => {
+      renderRow(item({ status, dueDate: dayFromToday(-2) }));
+
+      expect(screen.getByText("2 days overdue")).toBeInTheDocument();
+    },
+  );
+
+  it.each(["done", "wont_do"] as const)(
+    "does not show when a %s item was due",
+    (status) => {
+      renderRow(item({ status, dueDate: dayFromToday(-2) }));
+
+      expect(screen.queryByText("2 days overdue")).not.toBeInTheDocument();
+    },
+  );
 
   it("ticks and strikes through a done item", () => {
     renderRow(item({ name: "Plan the week", status: "done" }));

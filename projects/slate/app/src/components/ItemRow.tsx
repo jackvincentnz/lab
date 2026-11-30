@@ -13,6 +13,7 @@ import { IconGripVertical } from "@tabler/icons-react";
 import type { CSSProperties, ReactNode, Ref } from "react";
 import type { Item, ItemStatus } from "../api";
 import { daysSince } from "../dates";
+import { DueBadge } from "./DueBadge";
 import classes from "./ItemRow.module.css";
 import { StatusBadge } from "./StatusBadge";
 
@@ -92,7 +93,9 @@ export function ItemRow({
   style,
 }: RowLayoutProps) {
   const done = item.status === "done";
-  const unchangedDays = daysSince(new Date(item.updatedAt), new Date());
+  const now = new Date();
+  const unchangedDays = daysSince(new Date(item.updatedAt), now);
+  const dueDate = done || item.status === "wont_do" ? null : item.dueDate;
   const stale = item.status === "in_progress" && unchangedDays >= STALE_DAYS;
 
   return (
@@ -135,6 +138,7 @@ export function ItemRow({
           >
             {item.name}
           </Text>
+          {dueDate !== null && <DueBadge dueDate={dueDate} now={now} />}
           {stale && (
             <Text span size="xs" fw={500} c="orange.8">
               No change for {unchangedDays} days

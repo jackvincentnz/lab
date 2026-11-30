@@ -32,13 +32,14 @@ It is a personal view. A team backlog tool such as Jira still owns the team's wo
 | Created     | When it was added.                                                                                                                |
 | Updated     | When it was last changed.                                                                                                         |
 | Done        | When it was marked done. The list shows a done item only on that day.                                                             |
+| Due         | The day it is due, if any. The list shows how close it is until it is done or won't do.                                           |
 
 ## Non-goals
 
 - Replacing a team backlog, or syncing with one.
 - Replacing daily notes.
 - Several users, accounts, or sharing.
-- Projects, tags, due dates, or progress tracking beyond status.
+- Projects, tags, or progress tracking beyond status.
 
 Access from another device is not a goal yet. The
 [local service decision](../../../docs/adr/slate-local-service.md) leaves room for it.
