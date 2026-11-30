@@ -1,0 +1,5 @@
+{
+  "name": "slate-claude-extension",
+  "private": true,
+  "type": "module"
+}
