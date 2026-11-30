@@ -1,6 +1,6 @@
 # Files
 
-Shared rules that copy and arrange files.
+Shared rules that copy, arrange and fill in files.
 
 <!-- Generated with Stardoc: http://skydoc.bazel.build -->
 
@@ -23,5 +23,30 @@ Copy files into one output directory with [copy_to_directory](https://github.com
 | :------------- | :------------- | :------------- |
 | <a id="copy_to_directory-name"></a>name |  Target name.   |  none |
 | <a id="copy_to_directory-kwargs"></a>kwargs |  Additional attributes passed to the underlying rule.   |  none |
+
+
+<a id="expand_template"></a>
+
+## expand_template
+
+```starlark
+load("//tools/bazel:files.bzl", "expand_template")
+
+expand_template(name, **kwargs)
+```
+
+Fill in a template file with [expand_template](https://github.com/bazel-contrib/bazel-lib/blob/main/docs/expand_template.md).
+
+`stamp_substitutions` take values such as `{{STABLE_VERSION}}` from a build with
+`--config=release`.
+
+
+**PARAMETERS**
+
+
+| Name  | Description | Default Value |
+| :------------- | :------------- | :------------- |
+| <a id="expand_template-name"></a>name |  Target name.   |  none |
+| <a id="expand_template-kwargs"></a>kwargs |  Additional attributes passed to the underlying rule.   |  none |
 
 

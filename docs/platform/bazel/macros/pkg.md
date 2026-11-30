@@ -1,20 +1,23 @@
 # Packaging
 
-Shared archive packaging defaults.
+Shared defaults for the [rules_pkg](https://bazelbuild.github.io/rules_pkg/latest.html) rules, under
+their upstream names.
+
+- `pkg_tar` builds a tar archive, compressed with gzip by default, such as a layer for `oci_image`.
 
 <!-- Generated with Stardoc: http://skydoc.bazel.build -->
 
-<a id="tar"></a>
+<a id="pkg_tar"></a>
 
-## tar
+## pkg_tar
 
 ```starlark
-load("//tools/bazel:pkg.bzl", "tar")
+load("//tools/bazel:pkg.bzl", "pkg_tar")
 
-tar(name, **kwargs)
+pkg_tar(name, **kwargs)
 ```
 
-Package files with [pkg_tar](https://bazelbuild.github.io/rules_pkg/latest.html#pkg_tar).
+Build a tar archive with [pkg_tar](https://bazelbuild.github.io/rules_pkg/latest.html#pkg_tar).
 
 Defaults to a `tar.gz` archive; override `extension` for another format.
 
@@ -24,7 +27,7 @@ Defaults to a `tar.gz` archive; override `extension` for another format.
 
 | Name  | Description | Default Value |
 | :------------- | :------------- | :------------- |
-| <a id="tar-name"></a>name |  Target name.   |  none |
-| <a id="tar-kwargs"></a>kwargs |  Additional attributes passed to the underlying rule.   |  none |
+| <a id="pkg_tar-name"></a>name |  Target name.   |  none |
+| <a id="pkg_tar-kwargs"></a>kwargs |  Additional attributes passed to the underlying rule.   |  none |
 
 
