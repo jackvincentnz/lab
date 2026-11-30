@@ -5,8 +5,30 @@ describe("addItemInput", () => {
   it("trims the name", () => {
     const input = addItemInput.parse({ name: "  Plan  " });
 
-    expect(input).toEqual({ name: "Plan", description: "", sources: [] });
+    expect(input).toEqual({
+      name: "Plan",
+      description: "",
+      dueDate: null,
+      sources: [],
+    });
   });
+
+  it("keeps a due date", () => {
+    const input = addItemInput.parse({ name: "Plan", dueDate: "2026-12-04" });
+
+    expect(input.dueDate).toBe("2026-12-04");
+  });
+
+  it.each(["2026-12-4", "4 December 2026", "2026-02-30", "2026-12-04T09:00"])(
+    "rejects the due date %j",
+    (dueDate) => {
+      const result = addItemInput.safeParse({ name: "Plan", dueDate });
+
+      expect(result.error?.issues[0]?.message).toBe(
+        "Give a due date as YYYY-MM-DD",
+      );
+    },
+  );
 
   it("trims the end of the description", () => {
     const input = addItemInput.parse({
@@ -146,7 +168,7 @@ describe("updateItemInput", () => {
     });
 
     expect(result.error?.issues[0]?.message).toBe(
-      "Give a name, a description, sources to add, remove or replace, or a status to change",
+      "Give a name, a description, a due date, sources to add, remove or replace, or a status to change",
     );
   });
 
@@ -165,6 +187,16 @@ describe("updateItemInput", () => {
     const result = updateItemInput.safeParse({
       id: crypto.randomUUID(),
       description: "",
+      updatedAt,
+    });
+
+    expect(result.success).toBe(true);
+  });
+
+  it("accepts an update that only removes the due date", () => {
+    const result = updateItemInput.safeParse({
+      id: crypto.randomUUID(),
+      dueDate: null,
       updatedAt,
     });
 

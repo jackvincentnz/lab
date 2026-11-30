@@ -31,6 +31,7 @@ function renderPanel(
     onSourcesChange: vi.fn<ItemPanelProps["onSourcesChange"]>(),
     onSourcesChangeCancel: vi.fn<ItemPanelProps["onSourcesChangeCancel"]>(),
     onStatusChange: vi.fn<ItemPanelProps["onStatusChange"]>(),
+    onDueDateChange: vi.fn<ItemPanelProps["onDueDateChange"]>(),
     onDelete: vi.fn<ItemPanelProps["onDelete"]>(),
   };
   const panel = (shown: Item, state: ChangeState) => (
@@ -64,6 +65,17 @@ describe("ItemPanel", () => {
     await user.click(screen.getByRole("menuitem", { name: "Done" }));
 
     expect(onStatusChange).toHaveBeenCalledWith("done");
+  });
+
+  it("reports a due date change", async () => {
+    const user = userEvent.setup();
+    const { onDueDateChange } = renderPanel(
+      item({ name: "Plan the week", dueDate: "2026-12-04" }),
+    );
+
+    await user.click(screen.getByRole("button", { name: "Remove due date" }));
+
+    expect(onDueDateChange).toHaveBeenCalledWith(null);
   });
 
   it("closes with the close button", async () => {
@@ -133,6 +145,17 @@ describe("ItemPanel", () => {
     await user.keyboard("{Escape}");
 
     expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it("stays open when Escape closes the due date calendar", async () => {
+    const user = userEvent.setup();
+    const { onClose } = renderPanel();
+    await user.click(screen.getByRole("button", { name: "Due date" }));
+
+    await user.keyboard("{Escape}");
+
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(onClose).not.toHaveBeenCalled();
   });
 

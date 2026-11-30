@@ -4,6 +4,7 @@ import { IconX } from "@tabler/icons-react";
 import type { Item, ItemStatus } from "../api";
 import classes from "./ItemPanel.module.css";
 import { ItemDescription } from "./ItemDescription";
+import { ItemDueDate } from "./ItemDueDate";
 import { ItemName } from "./ItemName";
 import { ItemSources, type SourcesChange } from "./ItemSources";
 import { StatusMenu } from "./StatusMenu";
@@ -22,6 +23,7 @@ interface ItemPanelProps {
   onSourcesChange: SaveDraft<SourcesChange>;
   onSourcesChangeCancel(): void;
   onStatusChange(status: ItemStatus): void;
+  onDueDateChange(dueDate: string | null): void;
   onDelete(withKeyboard: boolean): void;
 }
 
@@ -38,6 +40,7 @@ export function ItemPanel({
   onSourcesChange,
   onSourcesChangeCancel,
   onStatusChange,
+  onDueDateChange,
   onDelete,
 }: ItemPanelProps) {
   const panel = useRef<HTMLElement>(null);
@@ -82,11 +85,18 @@ export function ItemPanel({
     >
       <Stack flex={1}>
         <Group justify="space-between" wrap="nowrap">
-          <StatusMenu
-            status={item.status}
-            disabled={disabled}
-            onChange={onStatusChange}
-          />
+          <Group gap="xs" wrap="nowrap">
+            <StatusMenu
+              status={item.status}
+              disabled={disabled}
+              onChange={onStatusChange}
+            />
+            <ItemDueDate
+              dueDate={item.dueDate}
+              disabled={disabled}
+              onChange={onDueDateChange}
+            />
+          </Group>
           <ActionIcon
             variant="default"
             size="input-xs"

@@ -119,6 +119,13 @@ export function ItemsPage({ view, search }: ItemsPageProps) {
     return true;
   }
 
+  function changeDueDate(item: Item, dueDate: string | null) {
+    if (!startChange()) {
+      return;
+    }
+    updateItem.mutate({ id: item.id, dueDate, updatedAt: item.updatedAt });
+  }
+
   function saveEdit(
     editedFrom: Item,
     change: ItemEdit,
@@ -266,6 +273,7 @@ export function ItemsPage({ view, search }: ItemsPageProps) {
           }
           onSourcesChangeCancel={clearSaveError}
           onStatusChange={(status) => changeStatus(opened, status)}
+          onDueDateChange={(dueDate) => changeDueDate(opened, dueDate)}
           onDelete={(withKeyboard) => {
             if (!startChange()) {
               return;

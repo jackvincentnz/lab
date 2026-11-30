@@ -34,24 +34,31 @@ function anItem(): Item {
     createdAt: "2026-11-22T09:00:00.000Z",
     updatedAt: "2026-11-22T09:00:00.000Z",
     doneAt: null,
+    dueDate: null,
   };
 }
 
 describe("announceChanges", () => {
   it("announces an added item after the store adds it", () => {
-    const item = anItem();
+    const item = { ...anItem(), dueDate: "2026-12-04" };
     store.add.mockImplementation(() => {
       expect(changed).not.toHaveBeenCalled();
       return item;
     });
 
-    const added = announcing.add(item.name, item.description, item.sources);
+    const added = announcing.add(
+      item.name,
+      item.description,
+      item.sources,
+      item.dueDate,
+    );
 
     expect(added).toBe(item);
     expect(store.add).toHaveBeenCalledWith(
       item.name,
       item.description,
       item.sources,
+      item.dueDate,
     );
     expect(changed).toHaveBeenCalledOnce();
   });

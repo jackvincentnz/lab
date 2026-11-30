@@ -78,6 +78,7 @@ export const itemSchema = createSelectSchema(item, {
   description: (description) =>
     description.overwrite((value) => value.trimEnd()),
   sources: z.array(itemSource),
+  dueDate: z.iso.date("Give a due date as YYYY-MM-DD").nullable(),
 }).omit({ deleted: true });
 
 export type Item = z.infer<typeof itemSchema>;
@@ -86,7 +87,7 @@ export const itemStatus = itemSchema.shape.status;
 
 export type ItemStatus = z.infer<typeof itemStatus>;
 
-const { id, name, description } = itemSchema.shape;
+const { id, name, description, dueDate } = itemSchema.shape;
 
 const sourceKinds =
   'A source is a link, {"kind": "link", "url", "label"}, whose url starts with https://, or a reference, {"kind": "reference", "text", "label"}, for anything without an https link, such as a file path or a claude:// link, kept as given. The user can copy a reference, and open a claude:// one in Claude Desktop. For example a pull request: {"kind": "link", "url": "https://example.com/pull/12", "label": "Pull request"}. A line in a notes file: {"kind": "reference", "text": "~/notes/TODO.md:12", "label": "TODO list"}. A heading in a daily note: {"kind": "reference", "text": "~/notes/daily/2026-11-27.md#Follow-ups", "label": "Daily note"}. The Claude Desktop session that captured the item: {"kind": "reference", "text": "claude://claude.ai/epitaxy/local_0b6e4c1a-5d2f-4e8a-9c7b-3f1d2a6e8b40", "label": "Claude Desktop session"}. A session in the Code tab of the Claude desktop app finds its own link as link in the result of its get_session tool called with "self".';
@@ -152,6 +153,11 @@ export const addItemInput = z.object({
     .describe(
       "Context that belongs with the item, such as notes, links or why it matters. Markdown.",
     ),
+  dueDate: dueDate
+    .default(null)
+    .describe(
+      "The day the item is due, as YYYY-MM-DD in the user's calendar, or null when it has none.",
+    ),
   sources: z
     .array(newSource)
     .default([])
@@ -170,6 +176,11 @@ export const updateItemInput = z
       .optional()
       .describe(
         "The item's new description, which replaces the old one. Markdown. Give an empty one to remove it.",
+      ),
+    dueDate: dueDate
+      .optional()
+      .describe(
+        "The day the item is now due, as YYYY-MM-DD in the user's calendar. Give null to remove it.",
       ),
     addSources: z
       .array(newSource)
@@ -208,13 +219,14 @@ export const updateItemInput = z
     (input) =>
       input.name !== undefined ||
       input.description !== undefined ||
+      input.dueDate !== undefined ||
       input.addSources !== undefined ||
       input.removeSources !== undefined ||
       input.replaceSource !== undefined ||
       input.status !== undefined,
     {
       message:
-        "Give a name, a description, sources to add, remove or replace, or a status to change",
+        "Give a name, a description, a due date, sources to add, remove or replace, or a status to change",
     },
   );
 

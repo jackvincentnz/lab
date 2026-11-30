@@ -1,5 +1,12 @@
 import { describe, expect, it } from "@lab/test-utils";
-import { dayName, daysSince } from "./dates";
+import {
+  dayName,
+  daysSince,
+  daysUntil,
+  dueLabel,
+  longDayName,
+  shortDayName,
+} from "./dates";
 
 describe("daysSince", () => {
   it("counts whole days", () => {
@@ -42,5 +49,59 @@ describe("dayName", () => {
     expect(dayName(new Date(2025, 11, 30, 9), now)).toBe(
       "Tuesday, December 30, 2025",
     );
+  });
+});
+
+describe("daysUntil", () => {
+  const now = new Date(2026, 10, 27, 15);
+
+  it("counts today as none", () => {
+    expect(daysUntil("2026-11-27", now)).toBe(0);
+  });
+
+  it("counts calendar days ahead", () => {
+    expect(daysUntil("2026-11-28", now)).toBe(1);
+  });
+
+  it("counts calendar days behind as negative", () => {
+    expect(daysUntil("2026-11-25", now)).toBe(-2);
+  });
+});
+
+describe("dueLabel", () => {
+  const now = new Date(2026, 10, 27, 15);
+
+  it.each([
+    ["2026-11-26", "1 day overdue"],
+    ["2026-11-20", "7 days overdue"],
+    ["2026-11-27", "Due today"],
+    ["2026-11-28", "1 day left"],
+    ["2026-12-03", "6 days left"],
+  ])("labels %s with the days to go", (dueDate, label) => {
+    expect(dueLabel(dueDate, now)).toBe(label);
+  });
+
+  it("labels a day a week or more away with its date", () => {
+    expect(dueLabel("2026-12-04", now)).toBe("Dec 4");
+  });
+
+  it("labels a day in a later year with its year", () => {
+    expect(dueLabel("2027-01-08", now)).toBe("Jan 8, 2027");
+  });
+});
+
+describe("longDayName", () => {
+  it("names the day in full", () => {
+    expect(longDayName("2026-12-04")).toBe("Friday, December 4, 2026");
+  });
+
+  it("keeps a year below 100", () => {
+    expect(longDayName("0099-12-04")).toMatch(/December 4, 99$/);
+  });
+});
+
+describe("shortDayName", () => {
+  it("names the day briefly", () => {
+    expect(shortDayName("2026-12-04")).toBe("Fri, Dec 4, 2026");
   });
 });

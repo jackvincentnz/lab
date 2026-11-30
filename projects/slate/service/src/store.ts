@@ -50,6 +50,7 @@ const itemColumns = {
   createdAt: item.createdAt,
   updatedAt: item.updatedAt,
   doneAt: item.doneAt,
+  dueDate: item.dueDate,
 } satisfies Record<keyof Item, unknown>;
 
 const listed = eq(item.deleted, false);
@@ -267,7 +268,12 @@ export class ItemStore {
       .all();
   }
 
-  add(name: string, description: string, sources: NewSource[]): Item {
+  add(
+    name: string,
+    description: string,
+    sources: NewSource[],
+    dueDate: string | null = null,
+  ): Item {
     const first = this.#database
       .select({ rank: item.rank })
       .from(item)
@@ -284,6 +290,7 @@ export class ItemStore {
       createdAt: now,
       updatedAt: now,
       doneAt: null,
+      dueDate,
     };
 
     this.#database.insert(item).values(added).run();

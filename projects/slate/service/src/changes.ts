@@ -11,8 +11,8 @@ export function announceChanges(store: Store, changes: ListChanges): Store {
 
   return {
     list: (input) => store.list(input),
-    add: (name, description, sources) =>
-      announced(store.add(name, description, sources)),
+    add: (name, description, sources, dueDate) =>
+      announced(store.add(name, description, sources, dueDate)),
     update: (input) => announced(store.update(input)),
     move: (input) => announced(store.move(input)),
     delete: (id) => announced(store.delete(id)),

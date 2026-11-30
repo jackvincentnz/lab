@@ -26,8 +26,10 @@ export const operations = {
   },
   addItem: {
     input: addItemInput,
-    run: (store: Store, { name, description, sources }: AddItemInput) =>
-      store.add(name, description, sources),
+    run: (
+      store: Store,
+      { name, description, sources, dueDate }: AddItemInput,
+    ) => store.add(name, description, sources, dueDate),
   },
   updateItem: {
     input: updateItemInput,

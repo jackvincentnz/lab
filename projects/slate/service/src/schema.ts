@@ -28,6 +28,7 @@ export const item = sqliteTable(
     updatedAt: text("updated_at").notNull(),
     deleted: integer({ mode: "boolean" }).notNull().default(false),
     doneAt: text("done_at"),
+    dueDate: text("due_date"),
   },
   (table) => [
     check(
