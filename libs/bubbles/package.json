@@ -18,9 +18,9 @@
     "run-docker": "docker run -p 3005:80 jackvincent/lab-bubbles:latest"
   },
   "peerDependencies": {
-    "@mantine/core": "9.8.2",
-    "@mantine/dates": "9.8.2",
-    "@mantine/hooks": "9.8.2",
+    "@mantine/core": "9.8.3",
+    "@mantine/dates": "9.8.3",
+    "@mantine/hooks": "9.8.3",
     "dayjs": "1.11.23",
     "@tabler/icons-react": "3.53.0",
     "react": "19.3.1",
