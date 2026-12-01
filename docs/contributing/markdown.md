@@ -2,14 +2,18 @@
 
 ## Where documentation goes
 
-| Location                | Contents                                                  |
-| ----------------------- | --------------------------------------------------------- |
-| `README.md`             | What a component does and how to build, run, and test it. |
-| `projects/<name>/docs/` | Explanations and procedures for one project.              |
-| `docs/overview/`        | What the repository is and why it works the way it does.  |
-| `docs/platform/`        | Tools and workflows shared across the repository.         |
-| `docs/adr/`             | Architecture decisions and their consequences.            |
-| `docs/contributing/`    | Conventions for contributors.                             |
+| Location                | Contents                                                               |
+| ----------------------- | ---------------------------------------------------------------------- |
+| `README.md`             | A brief description of a component and how to build, run, and test it. |
+| `projects/<name>/docs/` | Explanations and procedures for one project.                           |
+| `docs/overview/`        | What the repository is and why it works the way it does.               |
+| `docs/platform/`        | Tools and workflows shared across the repository.                      |
+| `docs/adr/`             | Architecture decisions and their consequences.                         |
+| `docs/contributing/`    | Conventions for contributors.                                          |
+
+Leave feature descriptions, design explanations, and troubleshooting out of a
+component's README, so that it stays short and stays true as features change.
+Put any of them that readers need in the project's or the repository's docs.
 
 Place shared setup and workflows at the directory level that owns them. For
 example, document a multi-service environment and its end-to-end tests in the
