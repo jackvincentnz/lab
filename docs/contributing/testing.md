@@ -22,6 +22,11 @@ See [coverage](../platform/coverage/README.md) for how coverage is collected and
   widen its visibility only for a test when that contract is hard to exercise,
   so that the code does only what its consumers need and tests do not pin
   internals nothing requires.
+- Add a prop, parameter, option, or branch only when a production consumer uses
+  it, so that production code holds no path that only tests take. The one
+  exception is a clock, such as a Java `Clock`, that tests pass in to fix the
+  time. Where fake timers can fix the time, as in TypeScript, use them instead
+  of an optional `now` prop.
 
 ## Layout
 
