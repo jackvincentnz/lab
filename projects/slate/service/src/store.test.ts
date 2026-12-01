@@ -1351,7 +1351,7 @@ describe("changes", () => {
     const [a, b] = ["A", "B"].map(addItem);
     time = new Date("2026-11-21T10:00:00.000Z");
 
-    const related = store.by("agent").relate({ id: a.id, relatedId: b.id });
+    store.by("agent").relate({ id: a.id, relatedId: b.id });
     time = new Date("2026-11-21T10:01:00.000Z");
     store.update({
       id: b.id,
@@ -1361,7 +1361,7 @@ describe("changes", () => {
 
     expect(store.changes(a.id)?.[0]).toEqual({
       id: expect.any(String),
-      at: related?.updatedAt,
+      at: "2026-11-21T10:00:00.000Z",
       actor: "agent",
       kind: "related",
       changes: { relatedId: b.id },
@@ -1369,7 +1369,7 @@ describe("changes", () => {
     });
     expect(store.changes(b.id)?.[1]).toEqual({
       id: expect.any(String),
-      at: related?.updatedAt,
+      at: "2026-11-21T10:00:00.000Z",
       actor: "agent",
       kind: "related",
       changes: { relatedId: a.id },
