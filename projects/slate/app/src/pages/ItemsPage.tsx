@@ -68,7 +68,17 @@ export function ItemsPage({ view, search, initialOpenId }: ItemsPageProps) {
   const moveItem = useMutation(trpc.moveItem.mutationOptions());
   const deleteItem = useMutation(trpc.deleteItem.mutationOptions());
   const restoreItem = useMutation(trpc.restoreItem.mutationOptions());
-  const changes = [addItem, updateItem, moveItem, deleteItem, restoreItem];
+  const relateItems = useMutation(trpc.relateItems.mutationOptions());
+  const unrelateItems = useMutation(trpc.unrelateItems.mutationOptions());
+  const changes = [
+    addItem,
+    updateItem,
+    moveItem,
+    deleteItem,
+    restoreItem,
+    relateItems,
+    unrelateItems,
+  ];
   const saving = useIsMutating() > 0;
   const [addFailed, setAddFailed] = useState(false);
   const disabled = useSlowSave(saving);
@@ -79,6 +89,11 @@ export function ItemsPage({ view, search, initialOpenId }: ItemsPageProps) {
   const opened = items.data?.find((item) => item.id === openId);
   const openedChanges = useQuery(
     trpc.listItemChanges.queryOptions(
+      opened === undefined ? skipToken : { id: opened.id },
+    ),
+  );
+  const openedRelated = useQuery(
+    trpc.listRelatedItems.queryOptions(
       opened === undefined ? skipToken : { id: opened.id },
     ),
   );
@@ -280,6 +295,29 @@ export function ItemsPage({ view, search, initialOpenId }: ItemsPageProps) {
           item={opened}
           link={itemLink(opened)}
           changes={openedChanges.data}
+          related={openedRelated.data}
+          relatedCandidates={items.data?.filter(
+            (candidate) =>
+              candidate.id !== opened.id &&
+              !openedRelated.data?.some(
+                (relatedItem) => relatedItem.id === candidate.id,
+              ),
+          )}
+          openableIds={items.data?.map((listed) => listed.id)}
+          onOpenRelated={(id) => {
+            clearSaveError();
+            setOpenId(id);
+          }}
+          onRelate={(relatedId) => {
+            if (startChange()) {
+              relateItems.mutate({ id: opened.id, relatedId });
+            }
+          }}
+          onUnrelate={(relatedId) => {
+            if (startChange()) {
+              unrelateItems.mutate({ id: opened.id, relatedId });
+            }
+          }}
           width={panel.width}
           disabled={disabled}
           saving={saving}

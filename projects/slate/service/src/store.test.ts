@@ -1348,3 +1348,86 @@ describe("changes", () => {
     expect(store.changes(crypto.randomUUID())).toBeUndefined();
   });
 });
+
+describe("related items", () => {
+  it("shows a relation on both items", () => {
+    const [a, b] = ["A", "B"].map(addItem);
+
+    const result = store.relate({ id: a.id, relatedId: b.id });
+
+    expect(result).toEqual(a);
+    expect(store.related(a.id)).toEqual([b]);
+    expect(store.related(b.id)).toEqual([a]);
+  });
+
+  it("lists related items in priority order, whatever their status", () => {
+    const [a, b, c] = ["A", "B", "C"].map(addItem);
+    const deferred = withStatus(b, "deferred");
+    store.relate({ id: c.id, relatedId: a.id });
+    store.relate({ id: c.id, relatedId: b.id });
+
+    expect(store.related(c.id)).toEqual([deferred, a]);
+  });
+
+  it("keeps one relation when two items are related twice", () => {
+    const [a, b] = ["A", "B"].map(addItem);
+
+    store.relate({ id: a.id, relatedId: b.id });
+    store.relate({ id: b.id, relatedId: a.id });
+
+    expect(store.related(a.id)).toEqual([b]);
+  });
+
+  it("removes a relation from either item", () => {
+    const [a, b] = ["A", "B"].map(addItem);
+    store.relate({ id: a.id, relatedId: b.id });
+
+    const unrelated = store.unrelate({ id: b.id, relatedId: a.id });
+
+    expect(unrelated).toEqual(b);
+    expect(store.related(a.id)).toEqual([]);
+  });
+
+  it("leaves out a deleted item until it is restored", () => {
+    const [a, b] = ["A", "B"].map(addItem);
+    store.relate({ id: a.id, relatedId: b.id });
+
+    store.delete(b.id);
+    const whileDeleted = store.related(a.id);
+    const restored = store.restore(b.id);
+
+    expect(whileDeleted).toEqual([]);
+    expect(store.related(a.id)).toEqual([restored]);
+  });
+
+  it("refuses to relate a deleted item", () => {
+    const [a, b] = ["A", "B"].map(addItem);
+    store.delete(b.id);
+
+    const result = store.relate({ id: a.id, relatedId: b.id });
+
+    expect(result).toBeUndefined();
+    store.restore(b.id);
+    expect(store.related(a.id)).toEqual([]);
+  });
+
+  it("refuses to relate an unknown item", () => {
+    const a = addItem("A");
+
+    const result = store.relate({
+      id: crypto.randomUUID(),
+      relatedId: a.id,
+    });
+
+    expect(result).toBeUndefined();
+  });
+
+  it("returns nothing for an unknown item", () => {
+    const id = crypto.randomUUID();
+
+    expect(store.related(id)).toBeUndefined();
+    expect(
+      store.unrelate({ id, relatedId: crypto.randomUUID() }),
+    ).toBeUndefined();
+  });
+});

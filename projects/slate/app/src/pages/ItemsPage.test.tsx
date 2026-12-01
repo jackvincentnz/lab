@@ -501,6 +501,58 @@ describe("ItemsPage", () => {
     expect(api.listItemChanges).toHaveBeenCalledWith({ id: travel.id });
   });
 
+  it("relates the open item to another item on the list", async () => {
+    const user = userEvent.setup();
+    const plan = item({ name: "Plan the week" });
+    const travel = item({ name: "Book travel" });
+    const api = fakeSlateApi([plan, travel]);
+    api.relateItems.mockImplementation(() => {
+      api.listRelatedItems.mockResolvedValue([plan]);
+      return Promise.resolve(travel);
+    });
+    render(<ItemsPage view="today" />, { wrapper: withSlateApi(api) });
+    const panel = await openItem(user, "Book travel");
+
+    await user.click(
+      within(panel).getByRole("combobox", { name: "Add a related item" }),
+    );
+    await user.click(
+      await screen.findByRole("option", { name: "Plan the week" }),
+    );
+
+    expect(api.relateItems).toHaveBeenCalledWith({
+      id: travel.id,
+      relatedId: plan.id,
+    });
+    expect(
+      await within(panel).findByRole("button", { name: "Plan the week" }),
+    ).toBeInTheDocument();
+  });
+
+  it("keeps the side panel open when Escape closes the related item picker", async () => {
+    const user = userEvent.setup();
+    render(<ItemsPage view="today" />, {
+      wrapper: withSlateApi(
+        fakeSlateApi([
+          item({ name: "Plan the week" }),
+          item({ name: "Book travel" }),
+        ]),
+      ),
+    });
+    const panel = await openItem(user, "Book travel");
+    await user.click(
+      within(panel).getByRole("combobox", { name: "Add a related item" }),
+    );
+    await screen.findByRole("option", { name: "Plan the week" });
+
+    await user.keyboard("{Escape}");
+
+    expect(
+      screen.queryByRole("option", { name: "Plan the week" }),
+    ).not.toBeInTheDocument();
+    expect(panel).toBeInTheDocument();
+  });
+
   it("closes the side panel", async () => {
     const user = userEvent.setup();
     render(<ItemsPage view="today" />, {
@@ -1511,6 +1563,29 @@ describe("ItemsPage", () => {
     await screen.findByText("Could not save your change");
 
     await openItem(user, "Book travel");
+
+    expect(
+      screen.queryByText("Could not save your change"),
+    ).not.toBeInTheDocument();
+  });
+
+  it("clears a failed change's error when a related item is opened", async () => {
+    const user = userEvent.setup();
+    const plan = item({ name: "Plan the week" });
+    const api = fakeSlateApi([plan, item({ name: "Book travel" })]);
+    api.listRelatedItems.mockResolvedValue([plan]);
+    api.updateItem.mockRejectedValue(new Error("offline"));
+    render(<ItemsPage view="today" />, { wrapper: withSlateApi(api) });
+    const panel = await openItem(user, "Book travel");
+    await user.click(
+      within(panel).getByRole("button", { name: "Status: To do" }),
+    );
+    await user.click(screen.getByRole("menuitem", { name: "In progress" }));
+    await screen.findByText("Could not save your change");
+
+    await user.click(
+      within(panel).getByRole("button", { name: "Plan the week" }),
+    );
 
     expect(
       screen.queryByText("Could not save your change"),

@@ -29,6 +29,9 @@ const {
   deleteItem,
   restoreItem,
   listItemChanges,
+  relateItems,
+  unrelateItems,
+  listRelatedItems,
 } = operations;
 
 const operationProcedures = {
@@ -55,6 +58,15 @@ const operationProcedures = {
   listItemChanges: t.procedure
     .input(listItemChanges.input)
     .query(({ ctx, input }) => found(listItemChanges.run(ctx.store, input))),
+  relateItems: t.procedure
+    .input(relateItems.input)
+    .mutation(({ ctx, input }) => found(relateItems.run(ctx.store, input))),
+  unrelateItems: t.procedure
+    .input(unrelateItems.input)
+    .mutation(({ ctx, input }) => found(unrelateItems.run(ctx.store, input))),
+  listRelatedItems: t.procedure
+    .input(listRelatedItems.input)
+    .query(({ ctx, input }) => found(listRelatedItems.run(ctx.store, input))),
 } satisfies Record<WebOperationName, AnyProcedure>;
 
 export const slateRouter = t.router({

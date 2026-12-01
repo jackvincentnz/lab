@@ -37,11 +37,13 @@ import {
   sourceKey,
   withoutRepeats,
   listItemsInput,
+  type RelateItemsInput,
+  type UnrelateItemsInput,
   type ListQuery,
   type MoveItemInput,
   type UpdateItemInput,
 } from "./item.js";
-import { item, itemChange } from "./schema.js";
+import { item, itemChange, itemRelation } from "./schema.js";
 
 const itemColumns = {
   id: item.id,
@@ -278,6 +280,12 @@ function changedFields(previous: Item, changed: Item): ItemFieldChanges {
   return changes;
 }
 
+function relationPair(id: string, relatedId: string) {
+  return id < relatedId
+    ? { itemId: id, relatedId }
+    : { itemId: relatedId, relatedId: id };
+}
+
 export class ItemStore {
   readonly #database: NodeSQLiteDatabase;
   readonly #now: () => Date;
@@ -457,6 +465,61 @@ export class ItemStore {
       .from(item)
       .where(eq(item.id, id))
       .get();
+  }
+
+  relate({ id, relatedId }: RelateItemsInput): Item | undefined {
+    return this.#database.transaction((transaction) => {
+      const found = this.#find(id);
+      if (!found || !this.#find(relatedId)) {
+        return undefined;
+      }
+
+      transaction
+        .insert(itemRelation)
+        .values(relationPair(id, relatedId))
+        .onConflictDoNothing()
+        .run();
+      return found;
+    });
+  }
+
+  unrelate({ id, relatedId }: UnrelateItemsInput): Item | undefined {
+    const found = this.#find(id);
+    if (!found) {
+      return undefined;
+    }
+
+    const pair = relationPair(id, relatedId);
+    this.#database
+      .delete(itemRelation)
+      .where(
+        and(
+          eq(itemRelation.itemId, pair.itemId),
+          eq(itemRelation.relatedId, pair.relatedId),
+        ),
+      )
+      .run();
+    return found;
+  }
+
+  related(id: string): Item[] | undefined {
+    if (!this.#find(id)) {
+      return undefined;
+    }
+
+    return this.#database
+      .select(itemColumns)
+      .from(itemRelation)
+      .innerJoin(
+        item,
+        or(
+          and(eq(itemRelation.itemId, id), eq(item.id, itemRelation.relatedId)),
+          and(eq(itemRelation.relatedId, id), eq(item.id, itemRelation.itemId)),
+        ),
+      )
+      .where(listed)
+      .orderBy(item.rank)
+      .all();
   }
 
   #find(id: string): Item | undefined {

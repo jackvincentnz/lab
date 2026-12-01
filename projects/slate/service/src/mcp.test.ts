@@ -27,6 +27,9 @@ beforeEach(async () => {
     restore: vi.fn(),
     get: vi.fn(),
     changes: vi.fn(),
+    relate: vi.fn(),
+    unrelate: vi.fn(),
+    related: vi.fn(),
   };
   const [clientTransport, serverTransport] =
     InMemoryTransport.createLinkedPair();
@@ -88,6 +91,9 @@ describe("createSlateMcpServer", () => {
       "delete_item",
       "restore_item",
       "get_item",
+      "relate_items",
+      "unrelate_items",
+      "list_related_items",
     ]);
   });
 
@@ -617,6 +623,60 @@ describe("createSlateMcpServer", () => {
         text: `No item has the id ${missing}. List the items to find the right id.`,
       },
     ]);
+  });
+
+  it("relates two items", async () => {
+    const item = anItem();
+    const relatedId = crypto.randomUUID();
+    store.relate.mockReturnValue(item);
+
+    const result = await call("relate_items", { id: item.id, relatedId });
+
+    expect(store.relate).toHaveBeenCalledWith({ id: item.id, relatedId });
+    expect(result.content).toEqual(text(item));
+  });
+
+  it("refuses to relate an item to itself without reaching the store", async () => {
+    const id = crypto.randomUUID();
+
+    const result = await call("relate_items", { id, relatedId: id });
+
+    expect(result.isError).toBe(true);
+    expect(store.relate).not.toHaveBeenCalled();
+  });
+
+  it("names both ids when relating finds no item", async () => {
+    const id = crypto.randomUUID();
+    const relatedId = crypto.randomUUID();
+
+    const result = await call("relate_items", { id, relatedId });
+
+    expect(result).toMatchObject({
+      isError: true,
+      content: [{ text: expect.stringContaining(`${id} or ${relatedId}`) }],
+    });
+  });
+
+  it("unrelates two items", async () => {
+    const item = anItem();
+    const relatedId = crypto.randomUUID();
+    store.unrelate.mockReturnValue(item);
+
+    const result = await call("unrelate_items", { id: item.id, relatedId });
+
+    expect(store.unrelate).toHaveBeenCalledWith({ id: item.id, relatedId });
+    expect(result.content).toEqual(text(item));
+  });
+
+  it("lists an item's related items", async () => {
+    const id = crypto.randomUUID();
+    const relatedItems = [anItem()];
+    store.related.mockReturnValue(relatedItems);
+
+    const result = await call("list_related_items", { id });
+
+    expect(store.related).toHaveBeenCalledWith(id);
+    expect(result.content).toEqual(text(relatedItems));
   });
 });
 

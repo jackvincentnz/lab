@@ -292,3 +292,26 @@ export const listItemChangesInput = z.object({
 });
 
 export type ListItemChangesInput = z.infer<typeof listItemChangesInput>;
+
+const relationInput = z
+  .object({
+    id: id.describe("The id of one item."),
+    relatedId: id.describe("The id of the other item."),
+  })
+  .refine((input) => input.id !== input.relatedId, {
+    message: "Give two different items",
+  });
+
+export const relateItemsInput = relationInput;
+
+export type RelateItemsInput = z.infer<typeof relateItemsInput>;
+
+export const unrelateItemsInput = relationInput;
+
+export type UnrelateItemsInput = z.infer<typeof unrelateItemsInput>;
+
+export const listRelatedItemsInput = z.object({
+  id: id.describe("The id of the item whose related items to list."),
+});
+
+export type ListRelatedItemsInput = z.infer<typeof listRelatedItemsInput>;

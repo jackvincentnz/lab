@@ -5,6 +5,10 @@ import {
   deleteItemInput,
   type GetItemInput,
   getItemInput,
+  type RelateItemsInput,
+  relateItemsInput,
+  type ListRelatedItemsInput,
+  listRelatedItemsInput,
   type ListItemChangesInput,
   listItemChangesInput,
   type ListItemsInput,
@@ -13,6 +17,8 @@ import {
   moveItemInput,
   type RestoreItemInput,
   restoreItemInput,
+  type UnrelateItemsInput,
+  unrelateItemsInput,
   type UpdateItemInput,
   updateItemInput,
 } from "./item.js";
@@ -20,7 +26,17 @@ import { type ItemStore } from "./store.js";
 
 export type Store = Pick<
   ItemStore,
-  "list" | "add" | "update" | "move" | "delete" | "restore" | "get" | "changes"
+  | "list"
+  | "add"
+  | "update"
+  | "move"
+  | "delete"
+  | "restore"
+  | "get"
+  | "changes"
+  | "relate"
+  | "unrelate"
+  | "related"
 >;
 
 export const operations = {
@@ -58,6 +74,18 @@ export const operations = {
   listItemChanges: {
     input: listItemChangesInput,
     run: (store: Store, { id }: ListItemChangesInput) => store.changes(id),
+  },
+  relateItems: {
+    input: relateItemsInput,
+    run: (store: Store, input: RelateItemsInput) => store.relate(input),
+  },
+  unrelateItems: {
+    input: unrelateItemsInput,
+    run: (store: Store, input: UnrelateItemsInput) => store.unrelate(input),
+  },
+  listRelatedItems: {
+    input: listRelatedItemsInput,
+    run: (store: Store, { id }: ListRelatedItemsInput) => store.related(id),
   },
 };
 

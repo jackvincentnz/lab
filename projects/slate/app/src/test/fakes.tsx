@@ -16,6 +16,9 @@ import {
   type DeleteItemInput,
   type Item,
   type ItemChange,
+  type RelateItemsInput,
+  type UnrelateItemsInput,
+  type ListRelatedItemsInput,
   type ListItemChangesInput,
   type ListItemsInput,
   type MoveItemInput,
@@ -31,6 +34,9 @@ export interface FakeSlateApi {
   moveItem: Mock<(input: MoveItemInput) => Promise<Item>>;
   deleteItem: Mock<(input: DeleteItemInput) => Promise<Item>>;
   restoreItem: Mock<(input: RestoreItemInput) => Promise<Item>>;
+  relateItems: Mock<(input: RelateItemsInput) => Promise<Item>>;
+  unrelateItems: Mock<(input: UnrelateItemsInput) => Promise<Item>>;
+  listRelatedItems: Mock<(input: ListRelatedItemsInput) => Promise<Item[]>>;
   listItemChanges: Mock<(input: ListItemChangesInput) => Promise<ItemChange[]>>;
   listChanged: FakeSubscription;
 }
@@ -69,6 +75,11 @@ export function fakeSlateApi(items: Item[] = []): FakeSlateApi {
     moveItem: vi.fn<FakeSlateApi["moveItem"]>(),
     deleteItem: vi.fn<FakeSlateApi["deleteItem"]>(),
     restoreItem: vi.fn<FakeSlateApi["restoreItem"]>(),
+    relateItems: vi.fn<FakeSlateApi["relateItems"]>(),
+    unrelateItems: vi.fn<FakeSlateApi["unrelateItems"]>(),
+    listRelatedItems: vi
+      .fn<FakeSlateApi["listRelatedItems"]>()
+      .mockResolvedValue([]),
     listItemChanges: vi
       .fn<FakeSlateApi["listItemChanges"]>()
       .mockResolvedValue([]),
