@@ -1,6 +1,5 @@
-load("@aspect_rules_js//js:defs.bzl", "js_run_binary")
 load("//tools/bazel:files.bzl", "expand_template")
-load("//tools/bazel:js.bzl", "js_library")
+load("//tools/bazel:js.bzl", "js_library", "js_run_binary")
 load("//tools/bazel:pkg.bzl", "pkg_files", "pkg_zip")
 load("//tools/bazel:ts.bzl", "node_ts_project")
 load("//tools/bazel/vitest:vitest.bzl", "vitest_run")
