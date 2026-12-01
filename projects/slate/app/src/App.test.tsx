@@ -271,6 +271,40 @@ test.each<[ItemStatus, string]>([
   );
 });
 
+function findLinkedItemSlowly() {
+  const api = fakeSlateApi();
+  api.listItems.mockImplementation((input) =>
+    input?.statuses?.length === 6 && !input.deleted && !input.search
+      ? new Promise(() => undefined)
+      : Promise.resolve([]),
+  );
+  openLink("still-looking");
+  return api;
+}
+
+test("shows the view chosen while a linked item is still being found", async () => {
+  const user = userEvent.setup();
+  render(<App />, { wrapper: withSlateApi(findLinkedItemSlowly()) });
+
+  await user.click(screen.getByRole("button", { name: "Deferred" }));
+
+  expect(await screen.findByText("Nothing deferred.")).toBeInTheDocument();
+});
+
+test("shows a search made while a linked item is still being found", async () => {
+  const user = userEvent.setup();
+  render(<App />, { wrapper: withSlateApi(findLinkedItemSlowly()) });
+
+  await user.type(
+    screen.getByRole("searchbox", { name: "Search every item" }),
+    "zebra",
+  );
+
+  expect(
+    await screen.findByText("No items match “zebra”."),
+  ).toBeInTheDocument();
+});
+
 test("opens a deleted linked item in the Deleted view", async () => {
   const linked = item({ name: "Order monitors" });
   const api = fakeSlateApi();

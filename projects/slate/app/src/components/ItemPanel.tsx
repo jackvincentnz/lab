@@ -48,7 +48,6 @@ export function ItemPanel({
 }: ItemPanelProps) {
   const panel = useRef<HTMLElement>(null);
   const opener = useRef<Element | null>(null);
-  const clipboard = useClipboard();
 
   useLayoutEffect(() => {
     opener.current = document.activeElement;
@@ -102,18 +101,7 @@ export function ItemPanel({
             />
           </Group>
           <Group gap="xs" wrap="nowrap">
-            <ActionIcon
-              variant="default"
-              size="input-xs"
-              aria-label={clipboard.copied ? "Link copied" : "Copy link"}
-              onClick={() => clipboard.copy(link)}
-            >
-              {clipboard.copied ? (
-                <IconCheck size={16} />
-              ) : (
-                <IconLink size={16} />
-              )}
-            </ActionIcon>
+            <CopyLinkButton key={link} link={link} />
             <ActionIcon
               variant="default"
               size="input-xs"
@@ -162,5 +150,20 @@ export function ItemPanel({
         </Group>
       </Stack>
     </Box>
+  );
+}
+
+function CopyLinkButton({ link }: { link: string }) {
+  const clipboard = useClipboard();
+
+  return (
+    <ActionIcon
+      variant="default"
+      size="input-xs"
+      aria-label={clipboard.copied ? "Link copied" : "Copy link"}
+      onClick={() => clipboard.copy(link)}
+    >
+      {clipboard.copied ? <IconCheck size={16} /> : <IconLink size={16} />}
+    </ActionIcon>
   );
 }
