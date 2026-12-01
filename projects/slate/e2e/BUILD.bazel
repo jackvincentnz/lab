@@ -1,4 +1,10 @@
 load("@npm//:@playwright/test/package_json.bzl", playwright_bin = "bin")
+load("//tools/bazel:ts.bzl", "ts_project")
+
+# aspect:js enabled
+# aspect:generation_mode update_only
+# aspect:js_project_naming_convention src_ts
+# aspect:js_tests_naming_convention test_ts
 
 playwright_bin.playwright_test(
     name = "e2e",
@@ -19,4 +25,24 @@ playwright_bin.playwright_test(
         "no-sandbox",
         "requires-network",
     ],
+)
+
+ts_project(
+    name = "src_ts",
+    srcs = [
+        "fixtures.ts",
+        "global-setup.ts",
+        "playwright.config.ts",
+    ],
+    deps = [
+        "//:node_modules/@playwright/test",
+        "//:node_modules/@types/node",
+    ],
+)
+
+ts_project(
+    name = "test_ts",
+    testonly = True,
+    srcs = ["desktop.spec.ts"],
+    deps = [":src_ts"],
 )

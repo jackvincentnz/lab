@@ -1,6 +1,7 @@
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { createInterface } from "node:readline";
+import type { Readable } from "node:stream";
 
 // Bazel passes no X display to tests, and Electron needs one on Linux.
 export default async function globalSetup() {
@@ -12,7 +13,7 @@ export default async function globalSetup() {
     stdio: ["ignore", "inherit", "inherit", "pipe"],
   });
   const display = await Promise.race([
-    once(createInterface({ input: xvfb.stdio[3]! }), "line").then(
+    once(createInterface({ input: xvfb.stdio[3] as Readable }), "line").then(
       ([line]) => line as string,
     ),
     once(xvfb, "exit").then(() => undefined),
