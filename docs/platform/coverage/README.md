@@ -33,7 +33,9 @@ fails. [`codecov.yml`](../../../codecov.yml) sets the checks:
 Its components slice the same upload into one per project, plus one for shared
 libraries. Each project's component covers `projects/<name>/**`, so that a new
 folder in a project is counted without editing the list. Codecov ignores
-`learn/**`.
+`learn/**` and the test, story, fixture, generated, and typings paths that the
+frontend coverage guide excludes, so that Bazel's empty records for those files
+stay out of the report.
 
 ## Reading a report
 

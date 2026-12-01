@@ -40,5 +40,15 @@ component_management:
       paths:
         - "libs/**"
 
+# Bazel adds an empty record for every file of an instrumented TypeScript target, including tests
+# and typings. Keep the paths that tools/bazel/vitest/coverage.ts excludes out of the report too.
 ignore:
   - "learn/**"
+  - "**/*.d.ts"
+  - "**/*.test.*"
+  - "**/*.spec.*"
+  - "**/*.stories.*"
+  - "**/__tests__/**"
+  - "**/__fixtures__/**"
+  - "**/__generated__/**"
+  - "**/test/**"
