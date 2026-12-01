@@ -12,6 +12,10 @@ See [coverage](../platform/coverage/README.md) for how coverage is collected and
 - Test every behavior your code adds, not the framework's, at each level that
   needs it, and state the expected value directly, so that each test shows why
   it exists and fails only when that behavior changes.
+- Test a unit through the public contract its production consumers use, and
+  widen its visibility only for a test when that contract is hard to exercise,
+  so that the code does only what its consumers need and tests do not pin
+  internals nothing requires.
 
 ## Layout
 
