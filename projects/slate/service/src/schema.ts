@@ -7,7 +7,7 @@ import {
   sqliteTable,
   text,
 } from "drizzle-orm/sqlite-core";
-import type { ItemFieldChanges, ItemSource } from "./item.js";
+import type { ItemChangeDetails, ItemSource } from "./item.js";
 
 export const itemStatuses = [
   "todo",
@@ -53,6 +53,8 @@ const itemChangeKinds = [
   "moved",
   "deleted",
   "restored",
+  "related",
+  "unrelated",
 ] as const;
 
 export const itemChange = sqliteTable(
@@ -66,7 +68,7 @@ export const itemChange = sqliteTable(
     actor: text({ enum: actors }).notNull(),
     kind: text({ enum: itemChangeKinds }).notNull(),
     changes: text({ mode: "json" })
-      .$type<ItemFieldChanges>()
+      .$type<ItemChangeDetails>()
       .notNull()
       .default(sql`'{}'`),
   },

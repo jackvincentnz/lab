@@ -42,6 +42,10 @@ function updated({ changes }: ItemChange): string {
   return list.format(parts);
 }
 
+function relatedItem({ relatedName }: ItemChange): string {
+  return relatedName === null ? "an item" : `“${relatedName}”`;
+}
+
 function what(change: ItemChange): string {
   switch (change.kind) {
     case "added":
@@ -54,6 +58,10 @@ function what(change: ItemChange): string {
       return "deleted it";
     case "restored":
       return "restored it";
+    case "related":
+      return `related to ${relatedItem(change)}`;
+    case "unrelated":
+      return `unrelated from ${relatedItem(change)}`;
   }
 }
 

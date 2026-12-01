@@ -212,6 +212,7 @@ describe("slateRouter", () => {
         actor: "agent" as const,
         kind: "moved" as const,
         changes: {},
+        relatedName: null,
       },
     ];
     store.changes.mockReturnValue(changes);
