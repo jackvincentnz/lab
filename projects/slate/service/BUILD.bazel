@@ -1,9 +1,17 @@
+load("@npm//:defs.bzl", "npm_link_all_packages")
 load("//tools/bazel:drizzle.bzl", "drizzle_generate")
 load("//tools/bazel:js.bzl", "js_binary", "js_info_files", "js_library")
 load("//tools/bazel:ts.bzl", "node_ts_project")
 load("//tools/bazel/vitest:vitest.bzl", "vitest_run")
 
-TEST_SRCS = ["src/**/*.test.ts"]
+# aspect:js enabled
+# aspect:generation_mode update_only
+# aspect:map_kind ts_project node_ts_project //tools/bazel:ts.bzl
+# aspect:js_files src/**/*.ts
+# aspect:js_test_files src/**/*.test.ts
+# aspect:js_project_naming_convention src_ts
+# aspect:js_tests_naming_convention test_ts
+# aspect:js_visibility //projects/slate:__subpackages__
 
 SRC_DEPS = [
     "//:node_modules/@modelcontextprotocol/sdk",
@@ -15,11 +23,34 @@ SRC_DEPS = [
 
 node_ts_project(
     name = "src_ts",
-    srcs = glob(
-        ["src/**/*.ts"],
-        exclude = TEST_SRCS,
-    ),
-    deps = SRC_DEPS,
+    srcs = [
+        "src/changes.ts",
+        "src/config.ts",
+        "src/dataFolder.ts",
+        "src/host.ts",
+        "src/item.ts",
+        "src/listen.ts",
+        "src/main.ts",
+        "src/mcp.ts",
+        "src/operations.ts",
+        "src/ready.ts",
+        "src/router.ts",
+        "src/sampleItems.ts",
+        "src/schema.ts",
+        "src/seed.ts",
+        "src/server.ts",
+        "src/static.ts",
+        "src/store.ts",
+    ],
+    visibility = ["//projects/slate:__subpackages__"],
+    deps = [
+        "//:node_modules/@modelcontextprotocol/sdk",
+        "//:node_modules/@trpc/server",
+        "//:node_modules/@types/node",
+        "//:node_modules/drizzle-orm",
+        "//:node_modules/fractional-indexing",
+        "//:node_modules/zod",
+    ],
 )
 
 # Declarations only, so that the web UI neither bundles nor rebuilds for service
@@ -87,10 +118,28 @@ drizzle_generate(
 node_ts_project(
     name = "test_ts",
     testonly = True,
-    srcs = glob(TEST_SRCS),
+    srcs = [
+        "src/changes.test.ts",
+        "src/config.test.ts",
+        "src/dataFolder.test.ts",
+        "src/host.test.ts",
+        "src/item.test.ts",
+        "src/listen.test.ts",
+        "src/mcp.test.ts",
+        "src/migrations.test.ts",
+        "src/ready.test.ts",
+        "src/router.test.ts",
+        "src/sampleItems.test.ts",
+        "src/server.test.ts",
+        "src/store.test.ts",
+        "src/surfaces.test.ts",
+    ],
     deps = [
-        ":src",
+        # Runtime files the tests read: package.json, migrations and icons.
+        ":src",  # keep
+        ":src_ts",
         "//:node_modules/@modelcontextprotocol/sdk",
+        "//:node_modules/@types/node",
         "//:node_modules/drizzle-orm",
         "//:node_modules/fractional-indexing",
         "//:node_modules/vitest",
@@ -108,3 +157,5 @@ vitest_run(
     # The server test listens on a loopback port.
     tags = ["requires-network"],
 )
+
+npm_link_all_packages(name = "node_modules")

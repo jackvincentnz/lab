@@ -47,6 +47,11 @@ def ts_project(name, **kwargs):
         **kwargs
     )
 
+def _with_node_types(deps):
+    # Gazelle lists Node types itself when a source imports a Node builtin.
+    node_types = "//:node_modules/@types/node"
+    return deps if node_types in deps else deps + [node_types]
+
 def node_ts_project(name, **kwargs):
     """Compile Node TypeScript using ts_project's shared defaults.
 
@@ -67,7 +72,7 @@ def node_ts_project(name, **kwargs):
             swcrc = "//:.swcrc.node",
             source_maps = kwargs.get("source_map", True),
         )),
-        deps = kwargs.pop("deps", []) + ["//:node_modules/@types/node"],
+        deps = _with_node_types(kwargs.pop("deps", [])),
 
         # Allow anything else to be overridden
         **kwargs

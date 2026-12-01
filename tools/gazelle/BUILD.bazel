@@ -1,3 +1,4 @@
+load("@aspect_gazelle_prebuilt//:def.bzl", "aspect_gazelle")
 load("@gazelle//:def.bzl", "gazelle", "gazelle_binary")
 
 gazelle_binary(
@@ -13,4 +14,11 @@ gazelle(
         '-java-annotation-to-attribute=lab.test.RequiresDocker=tags=["requires-docker","requires-network"]',
     ],
     gazelle = ":gazelle_bin",
+)
+
+# Aspect's prebuilt runner ships the JS/TS language compiled, but not Java.
+aspect_gazelle(
+    name = "js",
+    languages = ["js"],
+    with_check = True,
 )

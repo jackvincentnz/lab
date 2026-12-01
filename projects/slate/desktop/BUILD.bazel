@@ -1,19 +1,37 @@
+load("@npm//:defs.bzl", "npm_link_all_packages")
 load("//tools/bazel:js.bzl", "js_library")
 load("//tools/bazel:ts.bzl", "node_ts_project")
 load("//tools/bazel/vitest:vitest.bzl", "vitest_run")
 
-TEST_SRCS = ["src/**/*.test.ts"]
+# aspect:js enabled
+# aspect:generation_mode update_only
+# aspect:map_kind ts_project node_ts_project //tools/bazel:ts.bzl
+# aspect:js_files src/**/*.ts
+# aspect:js_test_files src/**/*.test.ts
+# aspect:js_project_naming_convention src_ts
+# aspect:js_tests_naming_convention test_ts
 
 node_ts_project(
     name = "src_ts",
-    srcs = glob(
-        ["src/**/*.ts"],
-        exclude = TEST_SRCS,
-    ),
+    srcs = [
+        "src/devServer.ts",
+        "src/failure.ts",
+        "src/guards.ts",
+        "src/log.ts",
+        "src/loginItem.ts",
+        "src/main.ts",
+        "src/menuBar.ts",
+        "src/service.ts",
+        "src/window.ts",
+        "src/windowState.ts",
+    ],
     deps = [
+        # Runtime files the service reads: package.json, migrations and icons.
+        "//projects/slate/service:src",  # keep
+        "//:node_modules/@types/node",
         "//:node_modules/electron",
         "//:node_modules/zod",
-        "//projects/slate/service:src",
+        "//projects/slate/service:src_ts",
     ],
 )
 
@@ -31,9 +49,21 @@ js_library(
 node_ts_project(
     name = "test_ts",
     testonly = True,
-    srcs = glob(TEST_SRCS),
+    srcs = [
+        "src/devServer.test.ts",
+        "src/failure.test.ts",
+        "src/guards.test.ts",
+        "src/log.test.ts",
+        "src/loginItem.test.ts",
+        "src/menuBar.test.ts",
+        "src/service.test.ts",
+        "src/window.test.ts",
+        "src/windowState.test.ts",
+    ],
     deps = [
-        ":desktop",
+        ":src_ts",
+        "//:node_modules/@types/node",
+        "//:node_modules/electron",
         "//:node_modules/vitest",
     ],
 )
@@ -47,3 +77,5 @@ vitest_run(
         "//tools/bazel/vitest:test_config",
     ],
 )
+
+npm_link_all_packages(name = "node_modules")
