@@ -37,7 +37,7 @@ function renderPanel(
   const panel = (shown: Item, state: ChangeState) => (
     <ItemPanel
       item={shown}
-      link="http://127.0.0.1:5197/?item=1"
+      link={`http://127.0.0.1:5197/?item=${shown.id}`}
       width={440}
       {...state}
       {...handlers}
@@ -86,15 +86,28 @@ describe("ItemPanel", () => {
 
   it("copies a link to the item", async () => {
     const user = userEvent.setup();
-    renderPanel();
+    const shown = item({ name: "Plan the week" });
+    renderPanel(shown);
 
     await user.click(screen.getByRole("button", { name: "Copy link" }));
 
     expect(await navigator.clipboard.readText()).toBe(
-      "http://127.0.0.1:5197/?item=1",
+      `http://127.0.0.1:5197/?item=${shown.id}`,
     );
     expect(
       screen.getByRole("button", { name: "Link copied" }),
+    ).toBeInTheDocument();
+  });
+
+  it("offers to copy the link again when it shows another item", async () => {
+    const user = userEvent.setup();
+    const { showItem } = renderPanel();
+    await user.click(screen.getByRole("button", { name: "Copy link" }));
+
+    showItem(item({ name: "Book travel" }));
+
+    expect(
+      screen.getByRole("button", { name: "Copy link" }),
     ).toBeInTheDocument();
   });
 

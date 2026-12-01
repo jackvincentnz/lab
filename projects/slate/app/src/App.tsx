@@ -48,6 +48,7 @@ export function App() {
   function changeSearch(text: string) {
     setSearchText(text);
     setOpenId(undefined);
+    setLinkedId(undefined);
     if (text.trim() === "") {
       searchLater.cancel();
       setSearch(undefined);
