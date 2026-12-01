@@ -1,6 +1,7 @@
 import {
   ActionIcon,
   Anchor,
+  Box,
   Group,
   Select,
   Stack,
@@ -11,6 +12,7 @@ import { useState } from "react";
 import { IconX } from "@tabler/icons-react";
 import type { Item } from "../api";
 import { StatusBadge } from "./StatusBadge";
+import { claimEscapeWhileOpen } from "./claimEscapeWhileOpen";
 
 interface RelatedItemsProps {
   related: Item[];
@@ -32,6 +34,7 @@ export function RelatedItems({
   onUnrelate,
 }: RelatedItemsProps) {
   const [search, setSearch] = useState("");
+  const [opened, setOpened] = useState(false);
 
   return (
     <Stack gap="xs">
@@ -68,27 +71,31 @@ export function RelatedItems({
           </ActionIcon>
         </Group>
       ))}
-      <Select
-        aria-label="Add a related item"
-        placeholder="Add a related item"
-        size="xs"
-        searchable
-        selectFirstOptionOnChange
-        searchValue={search}
-        onSearchChange={setSearch}
-        value={null}
-        disabled={disabled}
-        data={candidates.map((candidate) => ({
-          value: candidate.id,
-          label: candidate.name,
-        }))}
-        onChange={(relatedId) => {
-          if (relatedId !== null) {
-            setSearch("");
-            onRelate(relatedId);
-          }
-        }}
-      />
+      <Box onKeyDownCapture={claimEscapeWhileOpen(opened)}>
+        <Select
+          aria-label="Add a related item"
+          placeholder="Add a related item"
+          size="xs"
+          searchable
+          selectFirstOptionOnChange
+          searchValue={search}
+          onSearchChange={setSearch}
+          value={null}
+          onDropdownOpen={() => setOpened(true)}
+          onDropdownClose={() => setOpened(false)}
+          disabled={disabled}
+          data={candidates.map((candidate) => ({
+            value: candidate.id,
+            label: candidate.name,
+          }))}
+          onChange={(relatedId) => {
+            if (relatedId !== null) {
+              setSearch("");
+              onRelate(relatedId);
+            }
+          }}
+        />
+      </Box>
     </Stack>
   );
 }

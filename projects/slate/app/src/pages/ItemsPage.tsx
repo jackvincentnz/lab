@@ -304,7 +304,10 @@ export function ItemsPage({ view, search, initialOpenId }: ItemsPageProps) {
               ),
           )}
           openableIds={items.data?.map((listed) => listed.id)}
-          onOpenRelated={setOpenId}
+          onOpenRelated={(id) => {
+            clearSaveError();
+            setOpenId(id);
+          }}
           onRelate={(relatedId) => {
             if (startChange()) {
               relateItems.mutate({ id: opened.id, relatedId });
