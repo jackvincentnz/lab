@@ -16,6 +16,7 @@ beforeEach(() => {
     move: vi.fn(),
     delete: vi.fn(),
     restore: vi.fn(),
+    get: vi.fn(),
   };
   changes = new ListChanges();
   changed = vi.fn();
@@ -115,6 +116,17 @@ describe("announceChanges", () => {
     expect(restored).toBe(item);
     expect(store.restore).toHaveBeenCalledWith(item.id);
     expect(changed).toHaveBeenCalledOnce();
+  });
+
+  it("gets an item without announcing a change", () => {
+    const item = { ...anItem(), deleted: false };
+    store.get.mockReturnValue(item);
+
+    const found = announcing.get(item.id);
+
+    expect(found).toBe(item);
+    expect(store.get).toHaveBeenCalledWith(item.id);
+    expect(changed).not.toHaveBeenCalled();
   });
 
   it("lists the items without announcing a change", () => {

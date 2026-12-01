@@ -1143,6 +1143,31 @@ describe("delete", () => {
   });
 });
 
+describe("get", () => {
+  it("returns an item that is not deleted", () => {
+    const item = addItem("Kept");
+
+    const found = store.get(item.id);
+
+    expect(found).toEqual({ ...item, deleted: false });
+  });
+
+  it("returns a deleted item and says it is deleted", () => {
+    const item = addItem("Mistake");
+    const deleted = store.delete(item.id);
+
+    const found = store.get(item.id);
+
+    expect(found).toEqual({ ...deleted, deleted: true });
+  });
+
+  it("returns nothing for an unknown item", () => {
+    const found = store.get(crypto.randomUUID());
+
+    expect(found).toBeUndefined();
+  });
+});
+
 describe("restore", () => {
   it("puts a deleted item back in its place with its update time", () => {
     const [a, b, c] = ["A", "B", "C"].map(addItem);

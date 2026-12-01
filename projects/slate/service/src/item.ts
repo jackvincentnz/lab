@@ -263,3 +263,9 @@ export const restoreItemInput = z.object({
 });
 
 export type RestoreItemInput = z.infer<typeof restoreItemInput>;
+
+export const getItemInput = z.object({
+  id: id.describe("The id of the item to get."),
+});
+
+export type GetItemInput = z.infer<typeof getItemInput>;

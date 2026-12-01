@@ -25,6 +25,7 @@ beforeEach(async () => {
     move: vi.fn(),
     delete: vi.fn(),
     restore: vi.fn(),
+    get: vi.fn(),
   };
   const [clientTransport, serverTransport] =
     InMemoryTransport.createLinkedPair();
@@ -85,6 +86,7 @@ describe("createSlateMcpServer", () => {
       "move_item",
       "delete_item",
       "restore_item",
+      "get_item",
     ]);
   });
 
@@ -590,6 +592,30 @@ describe("createSlateMcpServer", () => {
       isError: true,
       content: [{ text: expect.stringContaining(id) }],
     });
+  });
+
+  it("gets an item by its id and says whether it is deleted", async () => {
+    const found = { ...anItem(), deleted: true };
+    store.get.mockReturnValue(found);
+
+    const result = await call("get_item", { id: found.id });
+
+    expect(result.content).toEqual(text(found));
+    expect(store.get).toHaveBeenCalledWith(found.id);
+  });
+
+  it("names the id that finds no item", async () => {
+    const missing = crypto.randomUUID();
+
+    const result = await call("get_item", { id: missing });
+
+    expect(result.isError).toBe(true);
+    expect(result.content).toEqual([
+      {
+        type: "text",
+        text: `No item has the id ${missing}. List the items to find the right id.`,
+      },
+    ]);
   });
 });
 
