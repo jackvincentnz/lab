@@ -17,6 +17,11 @@ as `clsx` did in Mops.
 The prototype and the measurements below cover Mops, the two Organizer apps, and Bubbles. The WIDE
 and Slate apps also use `fe_app` and are not measured.
 
+Slate's Node packages, the root package, `service`, `desktop`, `claude-extension`, `launcher`, and
+`icons`, declare their TypeScript with hand-written [`node_ts_project`](../../tools/bazel/ts.bzl)
+targets, not `fe_app`. This record does not cover them, so they keep their hand-written targets,
+including the `:src` libraries that other packages depend on.
+
 The target is the structure Aspect's JS/TS Gazelle extension, `rules_js`, and `rules_ts` are
 designed for, even if `fe_app` changes, judged on two criteria:
 
@@ -88,7 +93,7 @@ shrink its consumers' rebuilds. Mops does not use Bubbles. CI was not measured.
 - In the prototype, `fe_app` went from 154 to 66 lines. Today's `fe_app` also shards Vitest by test
   file count and takes test tags, which the thinner macro keeps. Each app gains about 8 directive
   lines, and generated `srcs` lists grow by a line per file, to 261 generated lines. An app's code
-  is now `:src`, and its tests `:tests`.
+  stays `:src`, and its tests become `:tests`.
 - Bubbles needs its own `vite-env.d.ts` for CSS module types, instead of a shared library.
 - Runtime-only inputs, such as Vite plugins and Vitest setup packages, are not imports. They stay in
   `data`, and Gazelle does not report one that is missing or unused.
@@ -102,10 +107,11 @@ shrink its consumers' rebuilds. Mops does not use Bubbles. CI was not measured.
   can no longer be globbed across packages, and a `vite-env.d.ts` in each directory that imports CSS
   modules. Mops went from 2 `ts_project` targets in 1 package to 19 in 10, for the results above.
 - **Build the JS extension from source into the existing Gazelle binary.** One generator and one
-  check, but it needs Go 1.27 and rules_go 0.63 or later, where this repository uses Go 1.26 and rules_go 0.65,
-  a Rust toolchain, a direct `llvm` module at the version the extension pins, and four `.bazelrc`
-  settings: two `BAZEL_*CPP_TOOLCHAIN` repo env values, `--linkopt=-no-pie`, and
-  `--@llvm//config:experimental_stub_libgcc_s`. Go 1.27 may remove only `-no-pie`.
+  check, but it needs Go 1.27, where this repository downloads 1.26.7. It also needs a Rust
+  toolchain, a direct `llvm` module at the version the extension pins, and four `.bazelrc`
+  settings: two `BAZEL_*CPP_TOOLCHAIN` repo env values,
+  `--linkopt=-no-pie`, and `--@llvm//config:experimental_stub_libgcc_s`. Go 1.27 may remove only
+  `-no-pie`.
 - **A Gazelle language that writes `fe_app`.** Keeps the macro, but the repository would own import
   parsing and resolution that the extension already provides.
 
@@ -117,6 +123,8 @@ shrink its consumers' rebuilds. Mops does not use Bubbles. CI was not measured.
   `//tools/gazelle`, with the `llvm` module and the four settings above, to remove the second
   generator.
 - Aspect's runner honours `-mode=diff` from the command line: drop the separate check target.
+- A macro is proposed for Slate's Node packages: decide whether Gazelle generates their targets
+  first, since Gazelle edits only targets it sees in a BUILD file.
 
 ## References
 
