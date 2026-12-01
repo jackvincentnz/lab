@@ -26,6 +26,7 @@ beforeEach(async () => {
     delete: vi.fn(),
     restore: vi.fn(),
     get: vi.fn(),
+    changes: vi.fn(),
   };
   const [clientTransport, serverTransport] =
     InMemoryTransport.createLinkedPair();

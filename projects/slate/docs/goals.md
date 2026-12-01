@@ -33,6 +33,7 @@ It is a personal view. A team backlog tool such as Jira still owns the team's wo
 | Updated     | When it was last changed.                                                                                                         |
 | Done        | When it was marked done. The list shows a done item only on that day.                                                             |
 | Due         | The day it is due, if any. The list shows how close it is until it is done or won't do.                                           |
+| History     | What changed, who changed it, and when.                                                                                           |
 
 ## Non-goals
 

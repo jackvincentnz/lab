@@ -20,6 +20,15 @@ export function dayName(time: Date, now: Date): string {
   });
 }
 
+export function dayAndTime(time: Date, now: Date): string {
+  const day = dayName(time, now);
+  const clock = time.toLocaleTimeString(undefined, {
+    hour: "numeric",
+    minute: "2-digit",
+  });
+  return day === "Today" ? clock : `${day} ${clock}`;
+}
+
 export function daysUntil(day: string, now: Date): number {
   return Math.round((localDay(day).getTime() - startOfDay(now)) / DAY_MS);
 }

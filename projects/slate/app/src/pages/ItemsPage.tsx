@@ -9,6 +9,7 @@ import {
   Text,
 } from "@mantine/core";
 import {
+  skipToken,
   useIsMutating,
   useMutation,
   useQuery,
@@ -76,6 +77,11 @@ export function ItemsPage({ view, search, initialOpenId }: ItemsPageProps) {
   const [deleted, setDeleted] = useState<DeletedItem>();
   const [openId, setOpenId] = useState(initialOpenId);
   const opened = items.data?.find((item) => item.id === openId);
+  const openedChanges = useQuery(
+    trpc.listItemChanges.queryOptions(
+      opened === undefined ? skipToken : { id: opened.id },
+    ),
+  );
   if (openId !== undefined && items.data !== undefined && !opened) {
     setOpenId(undefined);
   }
@@ -273,6 +279,7 @@ export function ItemsPage({ view, search, initialOpenId }: ItemsPageProps) {
         <ItemPanel
           item={opened}
           link={itemLink(opened)}
+          changes={openedChanges.data}
           width={panel.width}
           disabled={disabled}
           saving={saving}

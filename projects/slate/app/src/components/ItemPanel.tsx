@@ -2,8 +2,9 @@ import { useLayoutEffect, useRef } from "react";
 import { ActionIcon, Box, Button, Group, Stack } from "@mantine/core";
 import { useClipboard } from "@mantine/hooks";
 import { IconCheck, IconLink, IconX } from "@tabler/icons-react";
-import type { Item, ItemStatus } from "../api";
+import type { Item, ItemChange, ItemStatus } from "../api";
 import classes from "./ItemPanel.module.css";
+import { ItemChanges } from "./ItemChanges";
 import { ItemDescription } from "./ItemDescription";
 import { ItemDueDate } from "./ItemDueDate";
 import { ItemName } from "./ItemName";
@@ -14,6 +15,7 @@ import type { SaveDraft } from "./useItemDraft";
 interface ItemPanelProps {
   item: Item;
   link: string;
+  changes?: ItemChange[];
   width: number;
   disabled: boolean;
   saving: boolean;
@@ -32,6 +34,7 @@ interface ItemPanelProps {
 export function ItemPanel({
   item,
   link,
+  changes = [],
   width,
   disabled,
   saving,
@@ -136,6 +139,7 @@ export function ItemPanel({
           onSourcesChange={onSourcesChange}
           onSourcesChangeCancel={onSourcesChangeCancel}
         />
+        <ItemChanges changes={changes} />
         <Group mt="auto">
           <Button
             variant="outline"

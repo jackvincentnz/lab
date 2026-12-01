@@ -20,6 +20,7 @@ async function listToolNames(): Promise<string[]> {
     delete: vi.fn(),
     restore: vi.fn(),
     get: vi.fn(),
+    changes: vi.fn(),
   };
   const [clientTransport, serverTransport] =
     InMemoryTransport.createLinkedPair();

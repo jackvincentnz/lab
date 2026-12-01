@@ -24,8 +24,11 @@ import { migrate } from "drizzle-orm/node-sqlite/migrator";
 import { sqliteTable, text } from "drizzle-orm/sqlite-core";
 import { generateKeyBetween } from "fractional-indexing";
 import {
+  type Actor,
   type Item,
+  type ItemChange,
   ItemChangedError,
+  type ItemFieldChanges,
   type ItemSource,
   type ItemStatus,
   type ListItemsInput,
@@ -38,7 +41,7 @@ import {
   type MoveItemInput,
   type UpdateItemInput,
 } from "./item.js";
-import { item } from "./schema.js";
+import { item, itemChange } from "./schema.js";
 
 const itemColumns = {
   id: item.id,
@@ -146,7 +149,7 @@ export function openItemStore(
     backUpDatabase(client, join(dataDir, "backups"), next);
   }
   migrate(database, { migrationsFolder });
-  return new ItemStore(database, now);
+  return new ItemStore(database, now, "user");
 }
 
 function hasTables(database: NodeSQLiteDatabase): boolean {
@@ -244,13 +247,74 @@ function changedSources(
   return withoutRepeats([...changed, ...withIds(addSources)]);
 }
 
+type Transaction = Parameters<
+  Parameters<NodeSQLiteDatabase["transaction"]>[0]
+>[0];
+
+interface RecordedChange extends Pick<ItemChange, "kind"> {
+  changes?: ItemFieldChanges;
+}
+
+function changedFields(previous: Item, changed: Item): ItemFieldChanges {
+  const changes: ItemFieldChanges = {};
+  if (changed.name !== previous.name) {
+    changes.name = { from: previous.name, to: changed.name };
+  }
+  if (changed.description !== previous.description) {
+    changes.description = {
+      from: previous.description,
+      to: changed.description,
+    };
+  }
+  if (JSON.stringify(changed.sources) !== JSON.stringify(previous.sources)) {
+    changes.sources = { from: previous.sources, to: changed.sources };
+  }
+  if (changed.dueDate !== previous.dueDate) {
+    changes.dueDate = { from: previous.dueDate, to: changed.dueDate };
+  }
+  if (changed.status !== previous.status) {
+    changes.status = { from: previous.status, to: changed.status };
+  }
+  return changes;
+}
+
 export class ItemStore {
   readonly #database: NodeSQLiteDatabase;
   readonly #now: () => Date;
+  readonly #actor: Actor;
 
-  constructor(database: NodeSQLiteDatabase, now: () => Date) {
+  constructor(database: NodeSQLiteDatabase, now: () => Date, actor: Actor) {
     this.#database = database;
     this.#now = now;
+    this.#actor = actor;
+  }
+
+  by(actor: Actor): ItemStore {
+    return new ItemStore(this.#database, this.#now, actor);
+  }
+
+  changes(id: string): ItemChange[] | undefined {
+    const found = this.#database
+      .select({ id: item.id })
+      .from(item)
+      .where(eq(item.id, id))
+      .get();
+    if (!found) {
+      return undefined;
+    }
+
+    return this.#database
+      .select({
+        id: itemChange.id,
+        at: itemChange.at,
+        actor: itemChange.actor,
+        kind: itemChange.kind,
+        changes: itemChange.changes,
+      })
+      .from(itemChange)
+      .where(eq(itemChange.itemId, id))
+      .orderBy(desc(itemChange.at))
+      .all();
   }
 
   list(input: ListItemsInput = {}): Item[] {
@@ -297,7 +361,10 @@ export class ItemStore {
       dueDate,
     };
 
-    this.#database.insert(item).values(added).run();
+    this.#database.transaction((transaction) => {
+      transaction.insert(item).values(added).run();
+      this.#record(transaction, added, { kind: "added" });
+    });
     return added;
   }
 
@@ -322,10 +389,15 @@ export class ItemStore {
       removeSources,
       replaceSource,
     });
+    const changed = { ...found, ...changes, sources };
+    const fields = changedFields(found, changed);
     const saved = this.#save(
       found,
-      { ...found, ...changes, sources },
+      changed,
       updatedAt,
+      Object.keys(fields).length === 0
+        ? undefined
+        : { kind: "updated", changes: fields },
     );
     if (!saved) {
       throw new ItemChangedError(id);
@@ -348,27 +420,35 @@ export class ItemStore {
       position === "before"
         ? generateKeyBetween(next, neighbour.rank)
         : generateKeyBetween(neighbour.rank, next);
-    return this.#save(moving, { ...moving, rank }, moving.updatedAt);
+    return this.#save(moving, { ...moving, rank }, moving.updatedAt, {
+      kind: "moved",
+    });
   }
 
   delete(id: string): Item | undefined {
-    return this.#database
-      .update(item)
-      .set({ deleted: true, updatedAt: this.#now().toISOString() })
-      .where(and(eq(item.id, id), listed))
-      .returning(itemColumns)
-      .get();
+    return this.#database.transaction((transaction) => {
+      const deleted = transaction
+        .update(item)
+        .set({ deleted: true, updatedAt: this.#now().toISOString() })
+        .where(and(eq(item.id, id), listed))
+        .returning(itemColumns)
+        .get();
+      this.#record(transaction, deleted, { kind: "deleted" });
+      return deleted;
+    });
   }
 
   restore(id: string): Item | undefined {
-    return (
-      this.#database
+    return this.#database.transaction((transaction) => {
+      const restored = transaction
         .update(item)
         .set({ deleted: false, updatedAt: this.#now().toISOString() })
         .where(and(eq(item.id, id), eq(item.deleted, true)))
         .returning(itemColumns)
-        .get() ?? this.#find(id)
-    );
+        .get();
+      this.#record(transaction, restored, { kind: "restored" });
+      return restored ?? this.#find(id);
+    });
   }
 
   get(id: string): StoredItem | undefined {
@@ -410,6 +490,7 @@ export class ItemStore {
     previous: Item,
     changed: Item,
     seenUpdatedAt: string,
+    recorded: RecordedChange | undefined,
   ): Item | undefined {
     const now = this.#now().toISOString();
     const { id, ...fields } = changed;
@@ -418,11 +499,35 @@ export class ItemStore {
         ? {}
         : { doneAt: changed.status === "done" ? now : null };
 
-    return this.#database
-      .update(item)
-      .set({ ...fields, ...doneAt, updatedAt: now })
-      .where(and(eq(item.id, id), listed, eq(item.updatedAt, seenUpdatedAt)))
-      .returning(itemColumns)
-      .get();
+    return this.#database.transaction((transaction) => {
+      const saved = transaction
+        .update(item)
+        .set({ ...fields, ...doneAt, updatedAt: now })
+        .where(and(eq(item.id, id), listed, eq(item.updatedAt, seenUpdatedAt)))
+        .returning(itemColumns)
+        .get();
+      this.#record(transaction, saved, recorded);
+      return saved;
+    });
+  }
+
+  #record(
+    transaction: Transaction,
+    changed: Item | undefined,
+    recorded: RecordedChange | undefined,
+  ) {
+    if (!changed || !recorded) {
+      return;
+    }
+    transaction
+      .insert(itemChange)
+      .values({
+        id: randomUUID(),
+        itemId: changed.id,
+        at: changed.updatedAt,
+        actor: this.#actor,
+        ...recorded,
+      })
+      .run();
   }
 }
