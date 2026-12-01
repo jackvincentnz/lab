@@ -287,10 +287,12 @@ export interface ItemChangeDetails extends ItemFieldChanges {
   relatedId?: string;
 }
 
-export type ItemChange = Omit<typeof itemChange.$inferSelect, "itemId"> & {
-  /** The current name of the item in relatedId. */
+export interface ItemChange extends Omit<
+  typeof itemChange.$inferSelect,
+  "itemId"
+> {
   relatedName: string | null;
-};
+}
 
 export type Actor = ItemChange["actor"];
 

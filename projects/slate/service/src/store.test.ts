@@ -1383,15 +1383,23 @@ describe("changes", () => {
     store.relate({ id: a.id, relatedId: b.id });
     time = new Date("2026-11-21T10:01:00.000Z");
 
-    store.unrelate({ id: b.id, relatedId: a.id });
+    store.by("agent").unrelate({ id: b.id, relatedId: a.id });
 
-    expect(store.changes(a.id)?.[0]).toMatchObject({
+    expect(store.changes(a.id)?.[0]).toEqual({
+      id: expect.any(String),
+      at: "2026-11-21T10:01:00.000Z",
+      actor: "agent",
       kind: "unrelated",
       changes: { relatedId: b.id },
+      relatedName: "B",
     });
-    expect(store.changes(b.id)?.[0]).toMatchObject({
+    expect(store.changes(b.id)?.[0]).toEqual({
+      id: expect.any(String),
+      at: "2026-11-21T10:01:00.000Z",
+      actor: "agent",
       kind: "unrelated",
       changes: { relatedId: a.id },
+      relatedName: "A",
     });
   });
 
@@ -1423,19 +1431,25 @@ describe("related items", () => {
     expect(store.related(b.id)).toEqual([a]);
   });
 
-  it("changes both items' updated time when they are related or unrelated", () => {
+  it("changes both items' updated time when they are related", () => {
     const [a, b] = ["A", "B"].map(addItem);
     time = new Date("2026-11-21T10:00:00.000Z");
 
     const related = store.relate({ id: a.id, relatedId: b.id });
-    const relatedB = store.get(b.id);
-    time = new Date("2026-11-21T10:01:00.000Z");
-    const unrelated = store.unrelate({ id: b.id, relatedId: a.id });
 
     expect(related?.updatedAt).toBe("2026-11-21T10:00:00.000Z");
-    expect(relatedB?.updatedAt).toBe("2026-11-21T10:00:00.000Z");
-    expect(unrelated?.updatedAt).toBe(time.toISOString());
-    expect(store.get(a.id)?.updatedAt).toBe(time.toISOString());
+    expect(store.get(b.id)?.updatedAt).toBe("2026-11-21T10:00:00.000Z");
+  });
+
+  it("changes both items' updated time when they are unrelated", () => {
+    const [a, b] = ["A", "B"].map(addItem);
+    store.relate({ id: a.id, relatedId: b.id });
+    time = new Date("2026-11-21T10:00:00.000Z");
+
+    const unrelated = store.unrelate({ id: b.id, relatedId: a.id });
+
+    expect(unrelated?.updatedAt).toBe("2026-11-21T10:00:00.000Z");
+    expect(store.get(a.id)?.updatedAt).toBe("2026-11-21T10:00:00.000Z");
   });
 
   it("lists related items in priority order, whatever their status", () => {
