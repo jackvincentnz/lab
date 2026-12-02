@@ -41,14 +41,14 @@ runner and its JS extension, for web apps, Node packages, libraries, and e2e sui
   generator ignores. The root disables the language and each TypeScript package enables it.
 
 Two prototypes back this. The [web prototype][web] generated Mops, the Organizer apps, and Bubbles.
-Hand-written dep labels in those apps fell from 65 to 3. A clean Mops bundle took 25.9 s by hand and
-26.0 s generated, and a component change ran the same actions. The [Slate prototype][slate]
-generated the service, desktop, extension, and e2e packages, every Slate test passed, and
-type-checking the e2e suite found a type error in its setup. In the web prototype and Slate's
-service, adding, moving, and deleting files and changing imports needed only a Gazelle run, and an
-unknown package failed Gazelle with its name. Neither prototype covered the WIDE and Slate web apps,
-Slate's launcher, icons, and root package, `libs/test-utils`, `tools/bazel/vitest`, the Mops and
-Organizer e2e suites, or CI timings.
+Hand-written dep labels across the frontend BUILD files fell from 65 to 3. A clean Mops bundle took
+25.9 s by hand and 26.0 s generated, and a component change ran the same actions. The [Slate
+prototype][slate] generated the service, desktop, extension, and e2e packages, every Slate test
+passed, and type-checking the e2e suite found a type error in its setup. In the web prototype and
+Slate's service, adding, moving, and deleting files and changing imports needed only a Gazelle run,
+and an unknown package failed Gazelle with its name. Neither prototype covered the WIDE and Slate
+web apps, Slate's launcher, icons, and root package, `libs/test-utils`, `tools/bazel/vitest`, the
+Mops and Organizer e2e suites, or CI timings.
 
 ## Consequences
 
