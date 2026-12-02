@@ -2,7 +2,8 @@ name: wide
 
 services:
   postgres:
-    # A new major version cannot open this volume's data directory: move the data before merging a major bump.
+    # A new major version cannot open an older one's data directory, so each major gets its own volume:
+    # on a major bump, rename the volume and move the data as in docs/postgres-upgrade.md.
     image: postgres:19.0@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e
     restart: unless-stopped
     ports:
@@ -12,7 +13,7 @@ services:
       POSTGRES_USER: wide
       POSTGRES_PASSWORD: wide-local
     volumes:
-      - wide-db:/var/lib/postgresql/data
+      - wide-db-19:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U wide -d wide"]
       interval: 2s
@@ -20,4 +21,4 @@ services:
       retries: 20
 
 volumes:
-  wide-db:
+  wide-db-19:
