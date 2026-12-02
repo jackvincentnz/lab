@@ -1,4 +1,5 @@
 load("@bazel_skylib//:bzl_library.bzl", "bzl_library")
+load("//tools/bazel:sh.bzl", "sh_test")
 
 config_setting(
     name = "coverage_enabled",
@@ -96,6 +97,13 @@ bzl_library(
         "@aspect_rules_ts//ts:defs",
         "@bazel_skylib//lib:partial",
     ],
+)
+
+sh_test(
+    name = "output_workspace_status_test",
+    size = "small",
+    srcs = ["output_workspace_status_test.sh"],
+    data = ["output_workspace_status.sh"],
 )
 
 exports_files(glob(["*.bzl"]))
