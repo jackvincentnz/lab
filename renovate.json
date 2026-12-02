@@ -122,6 +122,11 @@
       "separateMajorMinor": false
     },
     {
+      "description": "Skip drizzle's hash-suffixed feature-branch builds, such as 1.0.0-rc.5-ab785fc, so that Renovate does not propose them as upgrades over the release candidates they sort above; remove once drizzle 1.0 is stable (https://github.com/jackvincentnz/lab/issues/1363)",
+      "matchPackageNames": ["drizzle-orm", "drizzle-kit"],
+      "allowedVersions": "!/-[0-9a-f]{7}$/"
+    },
+    {
       "description": "Group Docker image digest-only updates separately from version updates",
       "matchDatasources": ["docker"],
       "matchUpdateTypes": ["digest"],
