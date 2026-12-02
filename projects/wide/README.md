@@ -47,9 +47,10 @@ defaults match the compose file. Without that profile they are required.
 
 ### Data
 
-Records persist in the Docker volume `wide_wide-db` across service restarts and
+Records persist in the Docker volume `wide_wide-db-19` across service restarts and
 `docker compose down`; `docker compose down -v` deletes them. Flyway applies migrations when the
-service starts.
+service starts. To move the records after a Postgres major upgrade, see
+[Postgres upgrades](docs/postgres-upgrade.md).
 
 ## Connect an agent
 
@@ -140,4 +141,5 @@ loopback only. There is no authentication and no model API key.
 
 - [WIDE App](app/README.md).
 - [Design](docs/design.md).
+- [Postgres upgrades](docs/postgres-upgrade.md).
 - [Contributor rules](AGENTS.md).
