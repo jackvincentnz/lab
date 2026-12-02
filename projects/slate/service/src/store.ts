@@ -21,12 +21,13 @@ import {
 import { readMigrationFiles } from "drizzle-orm/migrator";
 import { drizzle, type NodeSQLiteDatabase } from "drizzle-orm/node-sqlite";
 import { migrate } from "drizzle-orm/node-sqlite/migrator";
-import { sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { alias, sqliteTable, text } from "drizzle-orm/sqlite-core";
 import { generateKeyBetween } from "fractional-indexing";
 import {
   type Actor,
   type Item,
   type ItemChange,
+  type ItemChangeDetails,
   ItemChangedError,
   type ItemFieldChanges,
   type ItemSource,
@@ -254,8 +255,10 @@ type Transaction = Parameters<
 >[0];
 
 interface RecordedChange extends Pick<ItemChange, "kind"> {
-  changes?: ItemFieldChanges;
+  changes?: ItemChangeDetails;
 }
+
+const relatedItem = alias(item, "related_item");
 
 function changedFields(previous: Item, changed: Item): ItemFieldChanges {
   const changes: ItemFieldChanges = {};
@@ -318,8 +321,13 @@ export class ItemStore {
         actor: itemChange.actor,
         kind: itemChange.kind,
         changes: itemChange.changes,
+        relatedName: relatedItem.name,
       })
       .from(itemChange)
+      .leftJoin(
+        relatedItem,
+        eq(relatedItem.id, sql`${itemChange.changes} ->> '$.relatedId'`),
+      )
       .where(eq(itemChange.itemId, id))
       .orderBy(desc(itemChange.at))
       .all();
@@ -474,32 +482,44 @@ export class ItemStore {
         return undefined;
       }
 
-      transaction
+      const related = transaction
         .insert(itemRelation)
         .values(relationPair(id, relatedId))
         .onConflictDoNothing()
-        .run();
-      return found;
+        .returning()
+        .get();
+      if (!related) {
+        return found;
+      }
+
+      return this.#relationChanged(transaction, id, relatedId, "related");
     });
   }
 
   unrelate({ id, relatedId }: UnrelateItemsInput): Item | undefined {
-    const found = this.#find(id);
-    if (!found) {
-      return undefined;
-    }
+    return this.#database.transaction((transaction) => {
+      const found = this.#find(id);
+      if (!found || !this.#find(relatedId)) {
+        return undefined;
+      }
 
-    const pair = relationPair(id, relatedId);
-    this.#database
-      .delete(itemRelation)
-      .where(
-        and(
-          eq(itemRelation.itemId, pair.itemId),
-          eq(itemRelation.relatedId, pair.relatedId),
-        ),
-      )
-      .run();
-    return found;
+      const pair = relationPair(id, relatedId);
+      const unrelated = transaction
+        .delete(itemRelation)
+        .where(
+          and(
+            eq(itemRelation.itemId, pair.itemId),
+            eq(itemRelation.relatedId, pair.relatedId),
+          ),
+        )
+        .returning()
+        .get();
+      if (!unrelated) {
+        return found;
+      }
+
+      return this.#relationChanged(transaction, id, relatedId, "unrelated");
+    });
   }
 
   related(id: string): Item[] | undefined {
@@ -572,6 +592,31 @@ export class ItemStore {
       this.#record(transaction, saved, recorded);
       return saved;
     });
+  }
+
+  #relationChanged(
+    transaction: Transaction,
+    id: string,
+    relatedId: string,
+    kind: "related" | "unrelated",
+  ): Item | undefined {
+    const now = this.#now().toISOString();
+    const touch = (changedId: string, otherId: string) => {
+      const changed = transaction
+        .update(item)
+        .set({ updatedAt: now })
+        .where(eq(item.id, changedId))
+        .returning(itemColumns)
+        .get();
+      this.#record(transaction, changed, {
+        kind,
+        changes: { relatedId: otherId },
+      });
+      return changed;
+    };
+
+    touch(relatedId, id);
+    return touch(id, relatedId);
   }
 
   #record(

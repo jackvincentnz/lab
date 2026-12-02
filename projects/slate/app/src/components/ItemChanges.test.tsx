@@ -22,6 +22,7 @@ function aChange(change: Partial<ItemChange>): ItemChange {
     actor: "user",
     kind: "added",
     changes: {},
+    relatedName: null,
     ...change,
   };
 }
@@ -96,6 +97,25 @@ describe("ItemChanges", () => {
     );
 
     expect(screen.getByText(/You removed the due date/)).toBeInTheDocument();
+  });
+
+  it.each([
+    ["related", "related to “Book travel”"],
+    ["unrelated", "unrelated from “Book travel”"],
+  ] as const)("names the other item in a %s change", (kind, words) => {
+    render(
+      <ItemChanges
+        changes={[
+          aChange({
+            kind,
+            changes: { relatedId: crypto.randomUUID() },
+            relatedName: "Book travel",
+          }),
+        ]}
+      />,
+    );
+
+    expect(screen.getByText(new RegExp(`You ${words}`))).toBeInTheDocument();
   });
 
   it("shows nothing without changes", () => {

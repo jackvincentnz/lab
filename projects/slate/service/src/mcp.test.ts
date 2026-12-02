@@ -668,6 +668,18 @@ describe("createSlateMcpServer", () => {
     expect(result.content).toEqual(text(item));
   });
 
+  it("names both ids when unrelating finds no item", async () => {
+    const id = crypto.randomUUID();
+    const relatedId = crypto.randomUUID();
+
+    const result = await call("unrelate_items", { id, relatedId });
+
+    expect(result).toMatchObject({
+      isError: true,
+      content: [{ text: expect.stringContaining(`${id} or ${relatedId}`) }],
+    });
+  });
+
   it("lists an item's related items", async () => {
     const id = crypto.randomUUID();
     const relatedItems = [anItem()];

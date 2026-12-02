@@ -489,6 +489,7 @@ describe("ItemsPage", () => {
         actor: "agent",
         kind: "moved",
         changes: {},
+        relatedName: null,
       },
     ]);
     render(<ItemsPage view="today" />, { wrapper: withSlateApi(api) });

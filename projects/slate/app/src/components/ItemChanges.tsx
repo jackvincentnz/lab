@@ -54,6 +54,10 @@ function what(change: ItemChange): string {
       return "deleted it";
     case "restored":
       return "restored it";
+    case "related":
+      return `related to “${change.relatedName}”`;
+    case "unrelated":
+      return `unrelated from “${change.relatedName}”`;
   }
 }
 
