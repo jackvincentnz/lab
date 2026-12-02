@@ -499,7 +499,7 @@ export class ItemStore {
   unrelate({ id, relatedId }: UnrelateItemsInput): Item | undefined {
     return this.#database.transaction((transaction) => {
       const found = this.#find(id);
-      if (!found) {
+      if (!found || !this.#find(relatedId)) {
         return undefined;
       }
 

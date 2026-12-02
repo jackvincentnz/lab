@@ -1347,17 +1347,11 @@ describe("changes", () => {
     expect(kinds(item.id)).toEqual(["added"]);
   });
 
-  it("records relating two items on both, with the other item's current name", () => {
+  it("records relating two items on both", () => {
     const [a, b] = ["A", "B"].map(addItem);
     time = new Date("2026-11-21T10:00:00.000Z");
 
     store.by("agent").relate({ id: a.id, relatedId: b.id });
-    time = new Date("2026-11-21T10:01:00.000Z");
-    store.update({
-      id: b.id,
-      name: "Book travel",
-      updatedAt: store.get(b.id)!.updatedAt,
-    });
 
     expect(store.changes(a.id)?.[0]).toEqual({
       id: expect.any(String),
@@ -1365,9 +1359,9 @@ describe("changes", () => {
       actor: "agent",
       kind: "related",
       changes: { relatedId: b.id },
-      relatedName: "Book travel",
+      relatedName: "B",
     });
-    expect(store.changes(b.id)?.[1]).toEqual({
+    expect(store.changes(b.id)?.[0]).toEqual({
       id: expect.any(String),
       at: "2026-11-21T10:00:00.000Z",
       actor: "agent",
@@ -1375,6 +1369,21 @@ describe("changes", () => {
       changes: { relatedId: a.id },
       relatedName: "A",
     });
+  });
+
+  it("names the other item in a relation by its current name", () => {
+    const [a, b] = ["A", "B"].map(addItem);
+    time = new Date("2026-11-21T10:00:00.000Z");
+    store.relate({ id: a.id, relatedId: b.id });
+    time = new Date("2026-11-21T10:01:00.000Z");
+
+    store.update({
+      id: b.id,
+      name: "Book travel",
+      updatedAt: store.get(b.id)!.updatedAt,
+    });
+
+    expect(store.changes(a.id)?.[0]?.relatedName).toBe("Book travel");
   });
 
   it("records unrelating two items on both", () => {
@@ -1403,16 +1412,23 @@ describe("changes", () => {
     });
   });
 
-  it("records nothing for relating related items or unrelating unrelated ones", () => {
-    const [a, b, c] = ["A", "B", "C"].map(addItem);
+  it("records nothing for relating items that are already related", () => {
+    const [a, b] = ["A", "B"].map(addItem);
     time = new Date("2026-11-21T10:00:00.000Z");
     store.relate({ id: a.id, relatedId: b.id });
 
     store.relate({ id: b.id, relatedId: a.id });
-    store.unrelate({ id: a.id, relatedId: c.id });
 
     expect(kinds(a.id)).toEqual(["related", "added"]);
-    expect(kinds(c.id)).toEqual(["added"]);
+  });
+
+  it("records nothing for unrelating items that are not related", () => {
+    const [a, b] = ["A", "B"].map(addItem);
+
+    store.unrelate({ id: a.id, relatedId: b.id });
+
+    expect(kinds(a.id)).toEqual(["added"]);
+    expect(kinds(b.id)).toEqual(["added"]);
   });
 
   it("returns nothing for an unknown item", () => {
@@ -1501,6 +1517,18 @@ describe("related items", () => {
     expect(result).toBeUndefined();
     store.restore(b.id);
     expect(store.related(a.id)).toEqual([]);
+  });
+
+  it("refuses to unrelate a deleted item", () => {
+    const [a, b] = ["A", "B"].map(addItem);
+    store.relate({ id: a.id, relatedId: b.id });
+    store.delete(b.id);
+
+    const result = store.unrelate({ id: a.id, relatedId: b.id });
+
+    expect(result).toBeUndefined();
+    const restored = store.restore(b.id);
+    expect(store.related(a.id)).toEqual([restored]);
   });
 
   it("refuses to relate an unknown item", () => {

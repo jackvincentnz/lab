@@ -135,7 +135,11 @@ const tools = {
           "Remove the relation between two items on the user's Slate list, using their ids from list_related_items. Unrelating items changes the updatedAt of both, so get the other item before you update it. Unrelating items that are not related changes nothing. Returns the item with the id given as id, with the fields list_items describes.",
         inputSchema: unrelateItems.input,
       },
-      (input) => replyIfFound(unrelateItems.run(store, input), [input.id]),
+      (input) =>
+        replyIfFound(unrelateItems.run(store, input), [
+          input.id,
+          input.relatedId,
+        ]),
     ),
   listRelatedItems: (server, store) =>
     server.registerTool(
