@@ -28,9 +28,9 @@ const PROXY_TARBALL = `${RUNFILES}/_main/infra/local/proxy/load/tarball.tar`;
 const PROXY_INDEX = `${RUNFILES}/_main/infra/local/proxy/index`;
 const PROXY_PORT = 5000;
 const KAFKA_IMAGE =
-  "confluentinc/cp-kafka:8.4.1@sha256:edda4e9ae47bc58b71559e99144f4e4e78233666373036311a946f141ed7b3a4";
+  "confluentinc/cp-kafka:8.4.1@sha256:aacc720b6b59b90ca1e27676dc4524e45e1cf60ae23fe6a149c7958eac2af3f5";
 const SCHEMA_REGISTRY_IMAGE =
-  "confluentinc/cp-schema-registry:8.4.1@sha256:f98a61e99848376ba56fe59e98bf7e04fabfd01739c0f29a39041d3ca7bcf61d";
+  "confluentinc/cp-schema-registry:8.4.1@sha256:fbc6b579ae0df2a978871653f868f6a6c398ebb305e53745a7b36dd13b8adc87";
 
 const DOCKER = new Dockerode();
 
