@@ -1,5 +1,5 @@
 ---
-uses: [libs/packages/client]
+uses: [libs/vite-client]
 ---
 
 # Bubbles
