@@ -16,6 +16,10 @@ if ! description=$(
   exit 1
 fi
 
-# Git's g prefix keeps the SHA alphanumeric, because semver forbids a leading
-# zero in an all-digit pre-release identifier such as 01234567.
-echo "STABLE_VERSION ${description/-/.}"
+year=${description%%.*}
+week_and_rest=${description#*.}
+week=${week_and_rest%%-*}
+
+# Semver forbids leading zeros in numeric identifiers, such as a zero-padded
+# week or an all-digit SHA.
+echo "STABLE_VERSION ${year}.$((10#$week)).${week_and_rest#*-}"

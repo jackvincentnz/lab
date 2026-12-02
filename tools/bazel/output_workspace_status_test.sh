@@ -15,7 +15,7 @@ export GIT_AUTHOR_DATE=2026-11-23T00:00:00Z GIT_COMMITTER_DATE=2026-11-23T00:00:
 # one empty commit for each given message.
 enter_repository_with_commits() {
   cd "$(mktemp -d "$TEST_TMPDIR/repository.XXXXXX")"
-  git init -q
+  git init -q --object-format=sha1
   for message in "$@"; do
     git commit -q --allow-empty -m "$message"
   done
@@ -46,7 +46,7 @@ version_afterWeeklyTag_countsCommitsSinceTag() {
   run_output_workspace_status
 
   assert_equals "exit code" 0 "$exit_code"
-  assert_equals "stdout" "STABLE_VERSION 2026.48.2-g$(git rev-parse --short HEAD)" "$stdout"
+  assert_equals "stdout" "STABLE_VERSION 2026.48.2-g0eb2c64" "$stdout"
 }
 
 # Change 16's SHA, 0589505, is all digits with a leading zero.
@@ -58,6 +58,16 @@ version_withAllDigitSha_keepsShaAlphanumeric() {
 
   assert_equals "exit code" 0 "$exit_code"
   assert_equals "stdout" "STABLE_VERSION 2026.48.1-g0589505" "$stdout"
+}
+
+version_afterZeroPaddedWeeklyTag_dropsLeadingZero() {
+  enter_repository_with_commits "Start week" "Change 1"
+  git tag 2026.08 HEAD~1
+
+  run_output_workspace_status
+
+  assert_equals "exit code" 0 "$exit_code"
+  assert_equals "stdout" "STABLE_VERSION 2026.8.1-g8d938f3" "$stdout"
 }
 
 version_withoutWeeklyTag_failsWithMessage() {
@@ -75,6 +85,7 @@ version_withoutWeeklyTag_failsWithMessage() {
 for test_case in \
   version_afterWeeklyTag_countsCommitsSinceTag \
   version_withAllDigitSha_keepsShaAlphanumeric \
+  version_afterZeroPaddedWeeklyTag_dropsLeadingZero \
   version_withoutWeeklyTag_failsWithMessage; do
   ("$test_case")
   echo "PASS $test_case"
