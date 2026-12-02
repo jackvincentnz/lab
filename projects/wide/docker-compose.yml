@@ -2,8 +2,9 @@ name: wide
 
 services:
   postgres:
-    # A new major version cannot open an older one's data directory, so each major gets its own volume:
-    # on a major bump, rename the volume and move the data as in docs/postgres-upgrade.md.
+    # The image refuses to start a new major on a volume that holds an older major's data, so each
+    # major gets its own volume: on a major bump, rename the volume and move the data as in
+    # docs/postgres-upgrade.md.
     image: postgres:19.0@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e
     restart: unless-stopped
     ports:

@@ -49,8 +49,8 @@ defaults match the compose file. Without that profile they are required.
 
 Records persist in the Docker volume `wide_wide-db-19` across service restarts and
 `docker compose down`; `docker compose down -v` deletes them. Flyway applies migrations when the
-service starts. A Postgres major upgrade starts on a new volume: see
-[Postgres upgrades](docs/postgres-upgrade.md) to move the records.
+service starts. To move the records after a Postgres major upgrade, see
+[Postgres upgrades](docs/postgres-upgrade.md).
 
 ## Connect an agent
 

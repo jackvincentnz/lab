@@ -1,18 +1,19 @@
 # Postgres upgrades
 
-Postgres cannot open a data directory that an older major version wrote. So
+Postgres cannot open a data directory that an older major version wrote, and its image refuses to
+start a new major on a volume that holds an older major's data. So
 [`docker-compose.yml`](../docker-compose.yml) gives each major its own volume, named after it, such
-as `wide_wide-db-19`. After a major bump the service starts on a new, empty volume and leaves the
-old volume as it was. Move the records with the steps below. The old volume then stays as a
-rollback.
+as `wide_wide-db-19`, and a major bump renames the volume. After the bump the service starts
+Postgres on a new, empty volume and leaves the old volume as it was. If the old major's container is
+still running, the service uses it instead. Move the records with the steps below. The old volume
+then stays as a rollback.
 
 ## Move the data
 
 Run these commands in zsh from the repository root, on a checkout that has the bump, with Docker
 running.
 
-1. Stop the WIDE service, so that nothing writes during the move. The service stops its Postgres
-   container on exit.
+1. Stop the WIDE service, so that nothing writes during the move.
 
 2. Set the old major's image, volume and mount from the `docker-compose.yml` before the bump. The
    values below are for a move from Postgres 17, whose image mounts the volume at
@@ -28,9 +29,12 @@ running.
 
    Keep the dump outside the repository, so that real records are never committed.
 
-3. Check that no container uses the old volume. This prints nothing when it is free:
+3. Stop the old major's container, then check that no container uses the old volume. The service
+   leaves the container running when it found it already running. The second command prints
+   nothing when the volume is free:
 
    ```zsh
+   $compose stop
    docker ps --filter volume=$old_volume --format '{{.Names}}'
    ```
 
