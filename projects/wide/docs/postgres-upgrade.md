@@ -29,12 +29,13 @@ running.
 
    Keep the dump outside the repository, so that real records are never committed.
 
-3. Stop the old major's container, then check that no container uses the old volume. The service
-   leaves the container running when it found it already running. The second command prints
-   nothing when the volume is free:
+3. Stop the old major's container, which the service leaves running when it found it already
+   running. Then check that the old volume exists and that no container uses it. The last command
+   prints nothing when the volume is free:
 
    ```zsh
    $compose stop
+   docker volume inspect --format '{{.Name}}' $old_volume
    docker ps --filter volume=$old_volume --format '{{.Names}}'
    ```
 

@@ -141,4 +141,5 @@ loopback only. There is no authentication and no model API key.
 
 - [WIDE App](app/README.md).
 - [Design](docs/design.md).
+- [Postgres upgrades](docs/postgres-upgrade.md).
 - [Contributor rules](AGENTS.md).
