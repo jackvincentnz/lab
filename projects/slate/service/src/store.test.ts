@@ -1527,7 +1527,16 @@ describe("related items", () => {
     const result = store.unrelate({ id: a.id, relatedId: b.id });
 
     expect(result).toBeUndefined();
+  });
+
+  it("keeps a deleted item's relation when unrelating it is refused", () => {
+    const [a, b] = ["A", "B"].map(addItem);
+    store.relate({ id: a.id, relatedId: b.id });
+    store.delete(b.id);
+    store.unrelate({ id: a.id, relatedId: b.id });
+
     const restored = store.restore(b.id);
+
     expect(store.related(a.id)).toEqual([restored]);
   });
 
