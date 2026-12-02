@@ -29,8 +29,8 @@ runner and its JS extension, for web apps, Node packages, libraries, and e2e sui
 - Each package has one source target, `src_ts`, and one test target, `test_ts`, the names `fe_app`
   already uses. A package with a second test group, such as Slate's extension bundle test, names it
   with a directive.
-- Node packages map `ts_project` to `node_ts_project`. Web apps, libraries, and e2e suites use
-  `ts_project`, because e2e specs run DOM code in the page.
+- Node packages map `ts_project` to `node_ts_project`. Web apps and libraries use `ts_project`, and
+  so do e2e suites, because their specs run DOM code in the page.
 - Deps used only at runtime, such as a package's `package.json`, migrations, and icons, are marked
   `# keep`, so that Gazelle leaves them.
 - `fe_app` takes the generated targets and declares only the Vite and Vitest targets.
@@ -44,10 +44,11 @@ Two prototypes back this. The [web prototype][web] generated Mops, the Organizer
 Hand-written dep labels in those apps fell from 65 to 3. A clean Mops bundle took 25.9 s by hand and
 26.0 s generated, and a component change ran the same actions. The [Slate prototype][slate]
 generated the service, desktop, extension, and e2e packages, every Slate test passed, and
-type-checking the e2e suite found a type error in its setup. In the web apps and Slate's service,
-adding, moving, and deleting files and changing imports needed only a Gazelle run, and an unknown
-package failed Gazelle with its name. Neither prototype covered the WIDE or Slate web apps, or CI
-timings.
+type-checking the e2e suite found a type error in its setup. In the web prototype and Slate's
+service, adding, moving, and deleting files and changing imports needed only a Gazelle run, and an
+unknown package failed Gazelle with its name. Neither prototype covered the WIDE and Slate web apps,
+Slate's launcher, icons, and root package, `libs/test-utils`, `tools/bazel/vitest`, the Mops and
+Organizer e2e suites, or CI timings.
 
 ## Consequences
 
@@ -85,8 +86,8 @@ timings.
   seconds: measure per-directory packages again on that app.
 - The repository moves to Go 1.27: build the extension into `//tools/gazelle` to drop the second
   generator.
-- Aspect's runner fails on `-mode=diff` from the command line: run the generators with it instead of
-  `//tools/gazelle:check`.
+- Aspect's runner exits non-zero with `-mode=diff` from the command line when a BUILD file is stale:
+  run the generators with it instead of `//tools/gazelle:check`.
 
 ## References
 
