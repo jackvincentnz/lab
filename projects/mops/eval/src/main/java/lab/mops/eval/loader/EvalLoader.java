@@ -4,7 +4,6 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.InputStream;
 import java.util.List;
-import lab.mops.eval.Main;
 
 public class EvalLoader {
 
@@ -13,7 +12,7 @@ public class EvalLoader {
   static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
 
   public static List<Eval> loadEvals() {
-    return loadEvals(Main.class.getResourceAsStream(EVALS_FILE_NAME));
+    return loadEvals(EvalLoader.class.getResourceAsStream(EVALS_FILE_NAME));
   }
 
   static List<Eval> loadEvals(InputStream evalResource) {

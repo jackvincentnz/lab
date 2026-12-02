@@ -1,0 +1,17 @@
+load("//tools/bazel:java.bzl", "java_library")
+
+java_library(
+    name = "scoring",
+    srcs = [
+        "Response.java",
+        "Score.java",
+        "Scorer.java",
+    ],
+    visibility = ["//projects/mops/eval:__subpackages__"],
+    deps = [
+        "//projects/mops/eval/src/main/java/lab/mops/eval/loader",
+        "@maven//:com_fasterxml_jackson_core_jackson_core",
+        "@maven//:com_fasterxml_jackson_core_jackson_databind",
+        "@maven//:com_google_genai_google_genai",
+    ],
+)

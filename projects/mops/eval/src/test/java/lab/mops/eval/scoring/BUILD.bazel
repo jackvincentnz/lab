@@ -11,7 +11,7 @@ java_test_suite(
     ],
     deps = [
         "//libs/test/src/test/java/lab/test:test-test-lib",
-        "//projects/mops/eval/src/main/java/lab/mops/eval",
+        "//projects/mops/eval/src/main/java/lab/mops/eval/scoring",
         "@maven//:org_assertj_assertj_core",
         "@maven//:org_junit_jupiter_junit_jupiter_api",
     ],

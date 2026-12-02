@@ -34,8 +34,6 @@ CI runs this check before building, and fails when it prints a diff. The
 - Directives in the root [`BUILD.bazel`](../../../BUILD.bazel) map rule kinds to the
   `//tools/bazel:java.bzl` wrappers, and resolve imports Gazelle cannot find on its own: generated
   code, and Java packages that more than one Maven artifact provides.
-- A `# gazelle:` directive in another BUILD file applies to that directory and below, such as
-  `# gazelle:java_module_granularity module` for a target built from subdirectories.
 
 ## Errors
 
