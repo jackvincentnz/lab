@@ -25,6 +25,8 @@ repository.
 
 ## Proposed
 
+- [TypeScript BUILD files](typescript-build-files.md) generates TypeScript `srcs` and `deps` for
+  web, Node, and e2e packages with Aspect's Gazelle runner, checked in CI.
 - [Edge gateway](gateway.md) decides where platform security boundary controls live and the
   minimum shape of each.
 - [Gateway CSRF](gateway-csrf.md) keeps session-backed validation with a fetched token.

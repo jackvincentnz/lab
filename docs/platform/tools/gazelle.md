@@ -4,6 +4,8 @@
 `exports` of Java BUILD targets from the source files and their imports. See the
 [Java BUILD files decision](../../adr/java-build-files.md) for why, and the
 [Bazel contribution guidelines](../../contributing/bazel.md#java-build-files) for what to write by hand.
+TypeScript BUILD files are written by hand; the
+[TypeScript BUILD files decision](../../adr/typescript-build-files.md) proposes generating them too.
 
 ## Running
 
