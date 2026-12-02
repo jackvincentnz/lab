@@ -15,14 +15,16 @@ running.
 
 1. Stop the WIDE service, so that nothing writes during the move.
 
-2. Set the old major's image, volume and mount from the `docker-compose.yml` before the bump. The
-   values below are for a move from Postgres 17, whose image mounts the volume at
-   `/var/lib/postgresql/data`; from Postgres 18 the mount is `/var/lib/postgresql`.
+2. Set the old major's image, volume and mount from the `docker-compose.yml` before the bump, and
+   the new volume from the current one. The values below are for a move from Postgres 17, whose
+   image mounts the volume at `/var/lib/postgresql/data`; from Postgres 18 the mount is
+   `/var/lib/postgresql`.
 
    ```zsh
    old_image=postgres:17.12@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9
    old_volume=wide_wide-db
    old_mount=/var/lib/postgresql/data
+   new_volume=wide_wide-db-19
    dump=$HOME/wide-postgres-upgrade.sql
    compose=(docker compose -f projects/wide/docker-compose.yml)
    ```
@@ -60,7 +62,7 @@ running.
 
    ```zsh
    $compose down
-   docker volume rm wide_wide-db-19
+   docker volume rm $new_volume
    $compose up --detach --wait postgres
    ```
 
