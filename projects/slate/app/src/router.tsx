@@ -133,6 +133,12 @@ async function moveToItemView(
   view: ViewName,
   item: string,
 ): Promise<void> {
+  const list = await context.queryClient
+    .fetchQuery(context.trpc.listItems.queryOptions(views[view].query))
+    .catch(() => []);
+  if (list.some((listed) => listed.id === item)) {
+    return;
+  }
   const itemView = await findItemView(context.queryClient, context.trpc, item);
   if (itemView === view) {
     return;
