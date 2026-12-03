@@ -1,0 +1,64 @@
+import {
+  describe,
+  expect,
+  it,
+  render,
+  screen,
+  userEvent,
+} from "@lab/test-utils";
+import { LinkAddress } from "./LinkAddress";
+
+function renderLinks() {
+  render(
+    <>
+      <a href="obsidian://open?path=%2FUsers%2Fexample%2FMy%20Notes%2Fplan.md">
+        Plan
+      </a>
+      <a href="">Blocked</a>
+      <p>Not a link</p>
+      <LinkAddress />
+    </>,
+  );
+}
+
+const address = "obsidian://open?path=/Users/example/My Notes/plan.md";
+
+describe("LinkAddress", () => {
+  it("shows where a link goes while the pointer is over it", async () => {
+    const user = userEvent.setup();
+    renderLinks();
+
+    await user.hover(screen.getByText("Plan"));
+
+    expect(screen.getByText(address)).toBeInTheDocument();
+  });
+
+  it("hides the address when the pointer moves off the link", async () => {
+    const user = userEvent.setup();
+    renderLinks();
+    await user.hover(screen.getByText("Plan"));
+
+    await user.hover(screen.getByText("Not a link"));
+
+    expect(screen.queryByText(address)).not.toBeInTheDocument();
+  });
+
+  it("shows where a link with focus goes", async () => {
+    const user = userEvent.setup();
+    renderLinks();
+
+    await user.tab();
+
+    expect(screen.getByText(address)).toBeInTheDocument();
+  });
+
+  it("shows no address for a link that goes nowhere", async () => {
+    const user = userEvent.setup();
+    renderLinks();
+    await user.hover(screen.getByText("Plan"));
+
+    await user.hover(screen.getByText("Blocked"));
+
+    expect(screen.queryByText(address)).not.toBeInTheDocument();
+  });
+});
