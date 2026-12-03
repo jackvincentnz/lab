@@ -79,6 +79,10 @@ describe("slateRouter", () => {
       "obsidian://open?path=%2FUsers%2Fexample%2Fnotes%2Fplan.md%23Q1%2FQ2%20goals",
     ],
     [
+      "/notes/plan.md:12#Related.md",
+      "obsidian://open?path=%2Fnotes%2Fplan.md%23Related.md",
+    ],
+    [
       "/notes/C#/plan.md#Next",
       "obsidian://open?path=%2Fnotes%2FC%23%2Fplan.md%23Next",
     ],
@@ -111,6 +115,7 @@ describe("slateRouter", () => {
     "~/notes/TODO.txt",
     "obsidian://new?vault=notes&file=Inbox",
     "Standup",
+    "/notes/\uD800.md",
   ])("opens no link for the reference %s", async (text) => {
     store.list.mockReturnValue([{ ...anItem(), sources: [aReference(text)] }]);
 
