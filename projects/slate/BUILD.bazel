@@ -85,10 +85,7 @@ node_ts_project(
 
 js_binary(
     name = "mac_app_packager",
-    data = [
-        ":mac_app_ts",
-        ":package_json",
-    ],
+    data = [":mac_app_ts"],
     entry_point = "mac_app.js",
 )
 
