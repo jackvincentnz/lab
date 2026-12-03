@@ -151,7 +151,7 @@ async function moveToItemView(
   });
 }
 
-// A list the window already holds is current: a change made anywhere marks it out of date.
+// A list the window holds is current until a change marks it out of date.
 function isListed(
   { queryClient, trpc }: SlateRouterContext,
   view: ViewName,

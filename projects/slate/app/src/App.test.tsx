@@ -557,9 +557,12 @@ test("moves a deleted item's address to the Deleted view", async () => {
   expect(history.location.href).toBe(`/items/deleted?item=${deleted.id}`);
 });
 
-test.each([crypto.randomUUID(), "not-an-id"])(
+test.each([
+  ["an item that does not exist", crypto.randomUUID()],
+  ["a value that is not an item id", "not-an-id"],
+])(
   "shows the view with no item open for the address of %s",
-  async (id) => {
+  async (_label, id) => {
     const history = await renderApp(fakeSlateApi(), `/items/today?item=${id}`);
 
     expect(
