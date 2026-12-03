@@ -20,7 +20,6 @@ node_ts_project(
 js_library(
     name = "desktop",
     srcs = [
-        "package.json",
         "//projects/slate/icons:dock",
         "//projects/slate/icons:menu_bar",
     ],

@@ -17,22 +17,11 @@ node_ts_project(
     deps = ["//:node_modules/@modelcontextprotocol/sdk"],
 )
 
-js_library(
-    name = "package_json",
-    srcs = ["package.json"],
-)
-
-js_library(
-    name = "src",
-    srcs = [":package_json"],
-    deps = [":src_ts"],
-)
-
 js_run_binary(
     name = "server",
     srcs = [
         "bundle.config.ts",
-        ":src",
+        ":src_ts",
         "//:node_modules/vite",
     ],
     outs = ["bundle/server.mjs"],
@@ -113,7 +102,7 @@ node_ts_project(
         exclude = BUNDLE_TEST_SRCS,
     ),
     deps = [
-        ":src",
+        ":src_ts",
         "//:node_modules/@modelcontextprotocol/sdk",
         "//:node_modules/vitest",
     ],
@@ -134,7 +123,6 @@ node_ts_project(
     testonly = True,
     srcs = BUNDLE_TEST_SRCS,
     deps = [
-        ":package_json",
         "//:node_modules/@anthropic-ai/mcpb",
         "//:node_modules/@modelcontextprotocol/sdk",
         "//:node_modules/vitest",

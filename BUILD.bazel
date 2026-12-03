@@ -6,6 +6,12 @@ load("//tools/bazel:ts.bzl", "ts_config")
 npm_link_all_packages(name = "node_modules")
 
 js_library(
+    name = "package_json",
+    srcs = ["package.json"],
+    visibility = [":__subpackages__"],
+)
+
+js_library(
     name = "pnpm_workspace",
     srcs = ["pnpm-workspace.yaml"],
     visibility = ["//tools/bazel/vitest:__pkg__"],
