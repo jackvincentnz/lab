@@ -5,12 +5,12 @@ import {
   Group,
   Select,
   Stack,
-  Text,
   Title,
 } from "@mantine/core";
 import { useState } from "react";
 import { IconX } from "@tabler/icons-react";
 import type { Item } from "../api";
+import { itemLink } from "../itemLink";
 import { StatusBadge } from "./StatusBadge";
 import { claimEscapeWhileOpen } from "./claimEscapeWhileOpen";
 
@@ -55,9 +55,9 @@ export function RelatedItems({
               {relatedItem.name}
             </Anchor>
           ) : (
-            <Text size="sm" flex={1}>
+            <Anchor href={itemLink(relatedItem)} size="sm" flex={1}>
               {relatedItem.name}
-            </Text>
+            </Anchor>
           )}
           <ActionIcon
             variant="subtle"
