@@ -11,7 +11,10 @@ import {
 import Markdown, { defaultUrlTransform } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { Item } from "../api";
-import { descriptionLinkError, opensInSlate } from "../links";
+import {
+  descriptionLinkError,
+  opensInSlate,
+} from "../../../links/src/links.js";
 import { useItemDraft, type SaveDraft } from "./useItemDraft";
 
 interface ItemDescriptionProps {

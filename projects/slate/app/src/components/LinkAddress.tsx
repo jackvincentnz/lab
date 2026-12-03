@@ -47,7 +47,7 @@ export function LinkAddress() {
         position: "fixed",
         left: 0,
         bottom: 0,
-        zIndex: "var(--mantine-z-index-max)",
+        zIndex: "var(--mantine-z-index-popover)",
         pointerEvents: "none",
         borderTopRightRadius: "var(--mantine-radius-sm)",
       }}
@@ -57,33 +57,38 @@ export function LinkAddress() {
   );
 }
 
-// The address leaves out a user name, keeps reserved characters escaped, shows each query value
-// after its own separator, and escapes that separator and text direction marks, so that no part of
-// a link can make it look like it goes somewhere else.
+// So that no part of a link, such as a user name, an escape or a query value, can make its address
+// look like it goes somewhere else.
 function readable(href: string): string {
   const url = URL.parse(href);
   if (url === null) {
-    return shown(decoded(href));
+    return shown(decoded(href, decodeURI));
   }
-  const values = [...url.searchParams].map(
-    ([name, value]) => `${shown(name)}: ${shown(value)}`,
-  );
+  const values = url.search
+    .slice(1)
+    .split("&")
+    .filter((pair) => pair !== "")
+    .map((pair) => {
+      const [name = "", ...value] = pair.split("=");
+      return `${shown(decoded(name))}: ${shown(decoded(value.join("=")))}`;
+    });
   url.username = "";
   url.password = "";
   url.search = "";
-  return [shown(decoded(url.href)), ...values].join(" · ");
+  return [shown(decoded(url.href, decodeURI)), ...values].join(" · ");
 }
 
 function shown(text: string): string {
-  return text.replace(/[·\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, (mark) =>
-    encodeURIComponent(mark),
+  return text.replace(
+    /[·\u061C\u200E\u200F\u202A-\u202E\u2066-\u2069]/g,
+    (mark) => encodeURIComponent(mark),
   );
 }
 
-function decoded(href: string): string {
+function decoded(text: string, decode = decodeURIComponent): string {
   try {
-    return decodeURI(href);
+    return decode(text);
   } catch {
-    return href;
+    return text;
   }
 }

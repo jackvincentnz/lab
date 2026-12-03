@@ -2,13 +2,7 @@ import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
 import { unified } from "unified";
 
-// The service and the desktop app share these rules in service/src/links.ts, which the web UI
-// repeats because it does not bundle service code.
-
-/**
- * Whether Slate opens a link: web pages, Claude Desktop sessions, and notes in Obsidian.
- * Obsidian's other actions can create or overwrite notes, so only its open action is opened.
- */
+/** Obsidian's other actions can create or overwrite notes, so only its open action is opened. */
 export function opensInSlate(url: string): boolean {
   const parsed = URL.parse(url);
   switch (parsed?.protocol) {
@@ -22,8 +16,8 @@ export function opensInSlate(url: string): boolean {
   }
 }
 
-/** Markdown writes a bare web or email address as an http or mailto link, which acts on no app. */
-const actsOnNoApp = new Set(["http:", "mailto:"]);
+/** Markdown also makes these links from bare web, email and chat addresses, and they act on no app. */
+const actsOnNoApp = new Set(["http:", "mailto:", "xmpp:"]);
 
 export function descriptionLinkError(markdown: string): string | undefined {
   const link = linkUrls(

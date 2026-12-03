@@ -1,0 +1,19 @@
+load("//tools/bazel:js.bzl", "js_library")
+load("//tools/bazel:ts.bzl", "ts_project")
+
+ts_project(
+    name = "src_ts",
+    srcs = ["src/links.ts"],
+    deps = [
+        "//:node_modules/remark-gfm",
+        "//:node_modules/remark-parse",
+        "//:node_modules/unified",
+    ],
+)
+
+js_library(
+    name = "links",
+    srcs = ["package.json"],
+    visibility = ["//projects/slate:__subpackages__"],
+    deps = [":src_ts"],
+)

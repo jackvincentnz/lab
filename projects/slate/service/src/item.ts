@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { createSelectSchema } from "drizzle-orm/zod";
-import { unopenedLink } from "./links.js";
+import { descriptionLinkError } from "../../links/src/links.js";
 import { item, type itemChange } from "./schema.js";
 
 const linkSource = z.object({
@@ -80,12 +80,9 @@ export const itemSchema = createSelectSchema(item, {
     description
       .overwrite((value) => value.trimEnd())
       .superRefine((markdown, context) => {
-        const link = unopenedLink(markdown);
-        if (link !== undefined) {
-          context.addIssue({
-            code: "custom",
-            message: `Give a description whose links Slate opens: https://, claude:// or obsidian://open links. Put ${link} in backticks to keep it as text`,
-          });
+        const message = descriptionLinkError(markdown);
+        if (message !== undefined) {
+          context.addIssue({ code: "custom", message });
         }
       }),
   sources: z.array(itemSource),
