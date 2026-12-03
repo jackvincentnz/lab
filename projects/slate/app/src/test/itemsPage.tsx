@@ -1,12 +1,13 @@
 import { type ComponentProps, useState } from "react";
 import { ItemsPage as ControlledItemsPage } from "../pages/ItemsPage";
 
-type ItemsPageProps = Omit<
+interface ItemsPageProps extends Omit<
   ComponentProps<typeof ControlledItemsPage>,
   "openId" | "onOpen" | "onClose"
-> & { initialOpenId?: string };
+> {
+  initialOpenId?: string;
+}
 
-// Holds the open item as App does.
 export function ItemsPage({ initialOpenId, ...props }: ItemsPageProps) {
   const [openId, setOpenId] = useState(initialOpenId);
 
