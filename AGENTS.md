@@ -85,10 +85,16 @@ describe how to work.
 
 ## Handing off
 
-- Before you report a PR ready, make sure that the branch is current with
-  `main`, lockfiles are regenerated, CI has finished green on the latest push,
-  every bot finding is fixed or answered with a reason, and your validation
-  covers every change in the diff, so that the user does not ask for each.
+- Before you report a PR ready, make sure that lockfiles are regenerated, CI
+  has finished green on the latest push, every bot finding is fixed or
+  answered with a reason, and your validation covers every change in the diff,
+  so that the user does not ask for each.
+- Rebase a PR onto `main` only when GitHub reports a conflict or requires the
+  branch to be up to date, or when the new `main` commits touch the PR's
+  files, build config such as `MODULE.bazel`, lockfiles, or shared tooling
+  such as `tools/`. Otherwise leave the branch as it is and say in the report
+  that `main` moved with unrelated commits, so that a rebase that cannot
+  change the result does not rerun CI and delay the handoff.
 - Gate a push on a check's exit code, not on filtered output, and say when
   results came from cache, so that a green report means the checks passed.
 - Run the [pre-review skill](.agents/skills/pre-review/SKILL.md) before you
