@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Text } from "@mantine/core";
 
-/** Lets the user see what a link opens before clicking it, as a browser does. */
 export function LinkAddress() {
   const [address, setAddress] = useState<string>();
 
@@ -79,9 +78,8 @@ function readable(href: string): string {
 }
 
 function shown(text: string): string {
-  return text.replace(
-    /[·\u061C\u200E\u200F\u202A-\u202E\u2066-\u2069]/g,
-    (mark) => encodeURIComponent(mark),
+  return text.replace(/[^\p{L}\p{M}\p{N}\p{Zs}\x21-\x7E]/gu, (mark) =>
+    encodeURIComponent(mark),
   );
 }
 
