@@ -2,13 +2,12 @@ import { on } from "node:events";
 import { type AnyProcedure, initTRPC, TRPCError } from "@trpc/server";
 import { type ListChanges } from "./changes.js";
 import { type Item, ItemChangedError, SourceChangeError } from "./item.js";
-import { webItem } from "./links.js";
+import { webItem } from "./webItem.js";
 import { operations, type Store, type WebOperationName } from "./operations.js";
 
 export interface Context {
   store: Store;
   changes: ListChanges;
-  /** The user's home folder, which a reference's path can start with as ~. */
   home: string;
 }
 

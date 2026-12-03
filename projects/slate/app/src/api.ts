@@ -32,7 +32,7 @@ import type {
 import type {
   WebItem as Item,
   WebSource as ItemSource,
-} from "../../service/src/links.js";
+} from "../../service/src/webItem.js";
 
 export type {
   AddItemInput,

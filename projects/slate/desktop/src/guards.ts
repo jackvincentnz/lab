@@ -1,4 +1,4 @@
-import { opensInSlate } from "../../service/src/links.js";
+import { opensInSlate } from "../../links/src/links.js";
 
 interface GuardedEvent {
   preventDefault(): void;

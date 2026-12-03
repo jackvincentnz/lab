@@ -49,7 +49,7 @@ describe("addItemInput", () => {
     "See [the RFC](https://example.com/rfc)",
     "Back in [the session](claude://claude.ai/epitaxy/local_1)",
     "From [the daily note](obsidian://open?vault=notes&file=daily%2F2026-11-27)",
-    "Docs at www.example.com or ask ops@example.com",
+    "Docs at www.example.com, ask ops@example.com or chat at xmpp:ops@example.com",
     "Plan in [the notes](notes/plan.md)",
     "Make a note with `obsidian://new?file=Inbox`",
   ])("accepts the description %j", (description) => {

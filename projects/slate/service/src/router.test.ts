@@ -75,6 +75,10 @@ describe("slateRouter", () => {
       "obsidian://open?path=%2FUsers%2Fexample%2Fnotes%2FTODO.md",
     ],
     [
+      "/notes/C#/plan.md#Next",
+      "obsidian://open?path=%2Fnotes%2FC%23%2Fplan.md%23Next",
+    ],
+    [
       "~/My Notes/plan.md",
       "obsidian://open?path=%2FUsers%2Fexample%2FMy%20Notes%2Fplan.md",
     ],
