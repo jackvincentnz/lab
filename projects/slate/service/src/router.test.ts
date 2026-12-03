@@ -1,12 +1,18 @@
 import { beforeEach, describe, expect, it, type Mock, vi } from "vitest";
 import { ListChanges } from "./changes.js";
-import { type Item, ItemChangedError, SourceChangeError } from "./item.js";
+import {
+  type Item,
+  ItemChangedError,
+  type ItemSource,
+  SourceChangeError,
+} from "./item.js";
 import { type Store } from "./operations.js";
 import { slateRouter } from "./router.js";
 
 let store: { [K in keyof Store]: Mock<Store[K]> };
 let changes: ListChanges;
 let caller: ReturnType<typeof slateRouter.createCaller>;
+const home = "/Users/example";
 
 beforeEach(() => {
   store = {
@@ -23,7 +29,7 @@ beforeEach(() => {
     related: vi.fn(),
   };
   changes = new ListChanges();
-  caller = slateRouter.createCaller({ store, changes });
+  caller = slateRouter.createCaller({ store, changes, home });
 });
 
 function anItem(): Item {
@@ -41,6 +47,10 @@ function anItem(): Item {
   };
 }
 
+function aReference(text: string): ItemSource {
+  return { id: crypto.randomUUID(), kind: "reference", text, label: "Notes" };
+}
+
 describe("slateRouter", () => {
   it("lists the store's items", async () => {
     const items = [anItem(), anItem()];
@@ -49,6 +59,87 @@ describe("slateRouter", () => {
     const listed = await caller.listItems();
 
     expect(listed).toEqual(items);
+  });
+
+  it.each([
+    [
+      "~/notes/daily/2026-11-27.md#Follow-ups",
+      "obsidian://open?path=%2FUsers%2Fexample%2Fnotes%2Fdaily%2F2026-11-27.md%23Follow-ups",
+    ],
+    [
+      "/Users/example/notes/TODO.md:12",
+      "obsidian://open?path=%2FUsers%2Fexample%2Fnotes%2FTODO.md",
+    ],
+    [
+      "~/notes/TODO.md:12-20",
+      "obsidian://open?path=%2FUsers%2Fexample%2Fnotes%2FTODO.md",
+    ],
+    [
+      "~/notes/plan.md#Q1/Q2 goals",
+      "obsidian://open?path=%2FUsers%2Fexample%2Fnotes%2Fplan.md%23Q1%2FQ2%20goals",
+    ],
+    [
+      "/notes/plan.md:12#Related.md",
+      "obsidian://open?path=%2Fnotes%2Fplan.md%23Related.md",
+    ],
+    [
+      "/notes/C#/plan.md#Next",
+      "obsidian://open?path=%2Fnotes%2FC%23%2Fplan.md%23Next",
+    ],
+    [
+      "~/My Notes/plan.md",
+      "obsidian://open?path=%2FUsers%2Fexample%2FMy%20Notes%2Fplan.md",
+    ],
+  ])("opens the Markdown file %s in Obsidian", async (text, openUrl) => {
+    const item = { ...anItem(), sources: [aReference(text)] };
+    store.list.mockReturnValue([item]);
+
+    const [listed] = await caller.listItems();
+
+    expect(listed?.sources).toEqual([{ ...item.sources[0], openUrl }]);
+  });
+
+  it.each([
+    "claude://claude.ai/epitaxy/local_1",
+    "obsidian://open?vault=notes&file=daily%2F2026-11-27",
+  ])("opens the reference %s as given", async (text) => {
+    store.list.mockReturnValue([{ ...anItem(), sources: [aReference(text)] }]);
+
+    const [listed] = await caller.listItems();
+
+    expect(listed?.sources[0]).toMatchObject({ openUrl: text });
+  });
+
+  it.each([
+    "notes/TODO.md:12",
+    "~/notes/TODO.txt",
+    "obsidian://new?vault=notes&file=Inbox",
+    "Standup",
+    "/notes/\uD800.md",
+  ])("opens no link for the reference %s", async (text) => {
+    store.list.mockReturnValue([{ ...anItem(), sources: [aReference(text)] }]);
+
+    const [listed] = await caller.listItems();
+
+    expect(listed?.sources[0]).toMatchObject({ openUrl: null });
+  });
+
+  it("returns a changed item with the links that open its references", async () => {
+    const item = {
+      ...anItem(),
+      sources: [aReference("~/notes/TODO.md")],
+    };
+    store.update.mockReturnValue(item);
+
+    const updated = await caller.updateItem({
+      id: item.id,
+      name: "Plan",
+      updatedAt: item.updatedAt,
+    });
+
+    expect(updated.sources[0]).toMatchObject({
+      openUrl: "obsidian://open?path=%2FUsers%2Fexample%2Fnotes%2FTODO.md",
+    });
   });
 
   it("lists every item that matches the given query", async () => {
@@ -287,7 +378,7 @@ describe("slateRouter", () => {
   it("stops listening for changes when the subscriber leaves", async () => {
     const leaving = new AbortController();
     const subscription = await slateRouter
-      .createCaller({ store, changes }, { signal: leaving.signal })
+      .createCaller({ store, changes, home }, { signal: leaving.signal })
       .listChanged();
     const next = subscription[Symbol.asyncIterator]().next();
 

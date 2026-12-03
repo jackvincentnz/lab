@@ -11,6 +11,7 @@ SRC_DEPS = [
     "//:node_modules/drizzle-orm",
     "//:node_modules/fractional-indexing",
     "//:node_modules/zod",
+    "//projects/slate/links",
 ]
 
 node_ts_project(

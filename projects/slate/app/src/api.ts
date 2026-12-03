@@ -17,9 +17,7 @@ import type { SlateRouter } from "../../service/src/router.js";
 import type {
   AddItemInput,
   DeleteItemInput,
-  Item,
   ItemChange,
-  ItemSource,
   NewSource,
   ItemStatus,
   RelateItemsInput,
@@ -31,6 +29,10 @@ import type {
   RestoreItemInput,
   UpdateItemInput,
 } from "../../service/src/item.js";
+import type {
+  WebItem as Item,
+  WebSource as ItemSource,
+} from "../../service/src/webItem.js";
 
 export type {
   AddItemInput,

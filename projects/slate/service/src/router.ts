@@ -1,12 +1,14 @@
 import { on } from "node:events";
 import { type AnyProcedure, initTRPC, TRPCError } from "@trpc/server";
 import { type ListChanges } from "./changes.js";
-import { ItemChangedError, SourceChangeError } from "./item.js";
+import { type Item, ItemChangedError, SourceChangeError } from "./item.js";
+import { webItem } from "./webItem.js";
 import { operations, type Store, type WebOperationName } from "./operations.js";
 
 export interface Context {
   store: Store;
   changes: ListChanges;
+  home: string;
 }
 
 export const keepAlive = { pingMs: 5_000, reconnectAfterInactivityMs: 15_000 };
@@ -37,36 +39,50 @@ const {
 const operationProcedures = {
   listItems: t.procedure
     .input(listItems.input.optional())
-    .query(({ ctx, input }) => listItems.run(ctx.store, input)),
+    .query(({ ctx, input }) =>
+      listItems.run(ctx.store, input).map(forWeb(ctx)),
+    ),
   addItem: t.procedure
     .input(addItem.input)
-    .mutation(({ ctx, input }) => addItem.run(ctx.store, input)),
+    .mutation(({ ctx, input }) => forWeb(ctx)(addItem.run(ctx.store, input))),
   updateItem: t.procedure
     .input(updateItem.input)
     .mutation(({ ctx, input }) =>
-      found(unchanged(() => updateItem.run(ctx.store, input))),
+      forWeb(ctx)(found(unchanged(() => updateItem.run(ctx.store, input)))),
     ),
   moveItem: t.procedure
     .input(moveItem.input)
-    .mutation(({ ctx, input }) => found(moveItem.run(ctx.store, input))),
+    .mutation(({ ctx, input }) =>
+      forWeb(ctx)(found(moveItem.run(ctx.store, input))),
+    ),
   deleteItem: t.procedure
     .input(deleteItem.input)
-    .mutation(({ ctx, input }) => found(deleteItem.run(ctx.store, input))),
+    .mutation(({ ctx, input }) =>
+      forWeb(ctx)(found(deleteItem.run(ctx.store, input))),
+    ),
   restoreItem: t.procedure
     .input(restoreItem.input)
-    .mutation(({ ctx, input }) => found(restoreItem.run(ctx.store, input))),
+    .mutation(({ ctx, input }) =>
+      forWeb(ctx)(found(restoreItem.run(ctx.store, input))),
+    ),
   listItemChanges: t.procedure
     .input(listItemChanges.input)
     .query(({ ctx, input }) => found(listItemChanges.run(ctx.store, input))),
   relateItems: t.procedure
     .input(relateItems.input)
-    .mutation(({ ctx, input }) => found(relateItems.run(ctx.store, input))),
+    .mutation(({ ctx, input }) =>
+      forWeb(ctx)(found(relateItems.run(ctx.store, input))),
+    ),
   unrelateItems: t.procedure
     .input(unrelateItems.input)
-    .mutation(({ ctx, input }) => found(unrelateItems.run(ctx.store, input))),
+    .mutation(({ ctx, input }) =>
+      forWeb(ctx)(found(unrelateItems.run(ctx.store, input))),
+    ),
   listRelatedItems: t.procedure
     .input(listRelatedItems.input)
-    .query(({ ctx, input }) => found(listRelatedItems.run(ctx.store, input))),
+    .query(({ ctx, input }) =>
+      found(listRelatedItems.run(ctx.store, input)).map(forWeb(ctx)),
+    ),
 } satisfies Record<WebOperationName, AnyProcedure>;
 
 export const slateRouter = t.router({
@@ -84,6 +100,10 @@ export const slateRouter = t.router({
 });
 
 export type SlateRouter = typeof slateRouter;
+
+function forWeb({ home }: Context) {
+  return (item: Item) => webItem(item, home);
+}
 
 function unchanged<T>(update: () => T): T {
   try {

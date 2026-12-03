@@ -76,18 +76,21 @@ describe("guardApp", () => {
     });
   });
 
-  it.each(["https://example.com/docs", "claude://example/session"])(
-    "opens a window for %s outside the app instead",
-    (url) => {
-      const { contents, openExternally } = guardedContents();
-      const [openWindow] = contents.setWindowOpenHandler.mock.calls[0]!;
+  it.each([
+    "https://example.com/docs",
+    "http://example.com/docs",
+    "mailto:ops@example.com",
+    "claude://example/session",
+    "obsidian://open?vault=notes&file=daily%2F2026-11-27",
+  ])("opens a window for %s outside the app instead", (url) => {
+    const { contents, openExternally } = guardedContents();
+    const [openWindow] = contents.setWindowOpenHandler.mock.calls[0]!;
 
-      const response = openWindow({ url });
+    const response = openWindow({ url });
 
-      expect(response).toEqual({ action: "deny" });
-      expect(openExternally).toHaveBeenCalledWith(url);
-    },
-  );
+    expect(response).toEqual({ action: "deny" });
+    expect(openExternally).toHaveBeenCalledWith(url);
+  });
 
   it("logs a link that nothing could open", async () => {
     const { contents, openExternally, log } = guardedContents();
@@ -106,14 +109,14 @@ describe("guardApp", () => {
   });
 
   it.each([
-    "http://example.com/",
-    "http://127.0.0.1:5297/",
     "file:///Applications/Calculator.app",
     "smb://example.com/share",
     "/Users/example/notes/TODO.md",
     "notes/TODO.md:12",
     "vscode://file/Users/example/notes/TODO.md",
     "claudefoo://example",
+    "obsidian://new?vault=notes&file=Inbox&content=hello&overwrite=true",
+    "obsidian://adv-uri?vault=notes&commandid=editor%3Adelete-paragraph",
   ])("denies a window for %s without opening it", (url) => {
     const { contents, openExternally } = guardedContents();
     const [openWindow] = contents.setWindowOpenHandler.mock.calls[0]!;

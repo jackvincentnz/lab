@@ -1,4 +1,5 @@
 import { createServer, type Server } from "node:http";
+import { homedir } from "node:os";
 import { createHTTPHandler } from "@trpc/server/adapters/standalone";
 import { announceChanges, ListChanges } from "./changes.js";
 import { isLoopbackHost, isServiceOrigin } from "./host.js";
@@ -36,7 +37,7 @@ export function createSlateServer(
   const handleTrpc = createHTTPHandler({
     router: slateRouter,
     basePath: apiPath,
-    createContext: () => ({ store: byUser, changes }),
+    createContext: () => ({ store: byUser, changes, home: homedir() }),
     onError: ({ path, error }) =>
       console.error(`The API request to ${path ?? apiPath} failed:`, error),
   });

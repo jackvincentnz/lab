@@ -16,6 +16,8 @@ It is a personal view. A team backlog tool such as Jira still owns the team's wo
 - Reprioritise in seconds, either by dragging an item in the app or by asking an agent to move it
   through [MCP](https://modelcontextprotocol.io), the protocol agents use to call tools.
 - Do by hand in the app anything that an agent can do through MCP.
+- Open what an item links to in other apps, such as a web page, an agent session or a note, when
+  the link is valid and safe.
 - Keep the data in a local database rather than in notes, so that later features can query it.
 - Start the window, the storage and the agent connection with one command.
 - Stay small, and add a feature only when the daily process shows it is missing.
