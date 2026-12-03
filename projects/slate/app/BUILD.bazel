@@ -32,6 +32,7 @@ fe_app(
         "//:node_modules/@mantine/notifications",
         "//:node_modules/@tabler/icons-react",
         "//:node_modules/@tanstack/react-query",
+        "//:node_modules/@tanstack/react-router",
         "//:node_modules/@trpc/client",
         "//:node_modules/@trpc/tanstack-react-query",
         "//:node_modules/@types/react",

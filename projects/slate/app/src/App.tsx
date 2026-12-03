@@ -1,4 +1,15 @@
-import { useRef, useState } from "react";
+import {
+  type ComponentPropsWithRef,
+  createContext,
+  type Dispatch,
+  type MouseEvent,
+  type SetStateAction,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import {
   AppShell,
   Box,
@@ -10,12 +21,21 @@ import {
   Kbd,
   Loader,
   NavLink,
+  type NavLinkProps,
+  Text,
   TextInput,
   Title,
 } from "@mantine/core";
 import { useDebouncedCallback, useHotkeys } from "@mantine/hooks";
 import { Notifications } from "@mantine/notifications";
 import { IconSearch } from "@tabler/icons-react";
+import {
+  createLink,
+  Outlet,
+  useLocation,
+  useNavigate,
+  useParams,
+} from "@tanstack/react-router";
 // Inlined, it would be a data: URL, which the service's content security policy blocks.
 import mark from "../../icons/slate-mark.svg?no-inline";
 import { linkedItemId, useLinkedItem } from "./itemLink";
@@ -26,18 +46,47 @@ import { type ViewName, views } from "./views";
 const SEARCH_DELAY_MS = 250;
 const MAX_SEARCH_LENGTH = 200;
 
+interface OpenItem {
+  view: ViewName;
+  id: string;
+}
+
+interface ViewPageState {
+  search: string | undefined;
+  open: OpenItem | undefined;
+  setOpen: Dispatch<SetStateAction<OpenItem | undefined>>;
+}
+
+const ViewPageContext = createContext<ViewPageState | undefined>(undefined);
+
 export function App() {
-  const [view, setView] = useState<ViewName>("today");
-  const [linkedId, setLinkedId] = useState(linkedItemId);
-  const [openId, setOpenId] = useState<string>();
-  const linked = useLinkedItem(linkedId);
-  if (linked !== undefined) {
-    setLinkedId(undefined);
-    if (linked.found) {
-      setView(linked.view);
-      setOpenId(linked.id);
+  const { view } = useParams({ strict: false });
+  const navigate = useNavigate();
+  const { searchStr } = useLocation();
+  const [linkedId, setLinkedId] = useState(() => linkedItemId(searchStr));
+  const [open, setOpen] = useState<OpenItem>();
+  const [shownView, setShownView] = useState(view);
+  if (view !== shownView) {
+    setShownView(view);
+    if (open?.view !== view) {
+      setOpen(undefined);
     }
   }
+  const linked = useLinkedItem(linkedId);
+  useEffect(() => {
+    if (linked === undefined) {
+      return;
+    }
+    setLinkedId(undefined);
+    if (linked.found) {
+      setOpen({ view: linked.view, id: linked.id });
+      void navigate({
+        to: "/items/$view",
+        params: { view: linked.view },
+        replace: true,
+      });
+    }
+  }, [linked, navigate]);
   const [narrowNavOpened, setNarrowNavOpened] = useState(false);
   const [searchText, setSearchText] = useState("");
   const [search, setSearch] = useState<string>();
@@ -58,13 +107,9 @@ export function App() {
 
   function showSearch(next: string | undefined) {
     if ((next === undefined) !== (search === undefined)) {
-      setOpenId(undefined);
+      setOpen(undefined);
     }
     setSearch(next);
-  }
-
-  function closeItem(id: string) {
-    setOpenId((current) => (current === id ? undefined : current));
   }
 
   return (
@@ -126,20 +171,17 @@ export function App() {
         </Group>
       </AppShell.Header>
       <AppShell.Navbar p="xs" aria-label="Views">
-        {Object.entries(views).map(([name, { label }]) => (
-          <NavLink
+        {(Object.keys(views) as ViewName[]).map((name) => (
+          <ViewNavLink
             key={name}
-            component="button"
-            label={label}
+            to="/items/$view"
+            params={{ view: name }}
+            label={views[name].label}
             active={search === undefined && name === view}
-            aria-current={
-              search === undefined && name === view ? "page" : undefined
-            }
-            onClick={() => {
-              if (name !== view) {
-                setOpenId(undefined);
+            onClick={(event) => {
+              if (opensElsewhere(event)) {
+                return;
               }
-              setView(name as ViewName);
               changeSearch("");
               setNarrowNavOpened(false);
             }}
@@ -148,16 +190,11 @@ export function App() {
       </AppShell.Navbar>
       <AppShell.Main bg="gray.0">
         {linkedId === undefined ? (
-          <ListUpdates>
-            <ItemsPage
-              key={search === undefined ? view : "search"}
-              view={view}
-              search={search}
-              openId={openId}
-              onOpen={setOpenId}
-              onClose={closeItem}
-            />
-          </ListUpdates>
+          <ViewPageContext value={{ search, open, setOpen }}>
+            <ListUpdates>
+              <Outlet />
+            </ListUpdates>
+          </ViewPageContext>
         ) : (
           <Center p="xl">
             <Loader aria-label="Opening the linked item" />
@@ -173,3 +210,62 @@ export function App() {
     </AppShell>
   );
 }
+
+interface ViewPageProps {
+  view: ViewName;
+}
+
+export function ViewPage({ view }: ViewPageProps) {
+  const { search, open, setOpen } = useContext(ViewPageContext)!;
+  const close = useCallback(
+    (id: string) =>
+      setOpen((current) => (current?.id === id ? undefined : current)),
+    [setOpen],
+  );
+
+  return (
+    <ItemsPage
+      key={search === undefined ? view : "search"}
+      view={view}
+      search={search}
+      openId={open?.view === view ? open.id : undefined}
+      onOpen={(id) => setOpen({ view, id })}
+      onClose={close}
+    />
+  );
+}
+
+function opensElsewhere(event: MouseEvent) {
+  return (
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  );
+}
+
+export function PageNotFound() {
+  return (
+    <Center p="xl">
+      <Text c="dimmed">This page does not exist. Choose a view.</Text>
+    </Center>
+  );
+}
+
+interface ViewNavLinkAnchorProps
+  extends NavLinkProps, Omit<ComponentPropsWithRef<"a">, keyof NavLinkProps> {}
+
+// The router marks the link of the view in the address as the current page, even under a search.
+function ViewNavLinkAnchor({ active, ...props }: ViewNavLinkAnchorProps) {
+  return (
+    <NavLink
+      component="a"
+      active={active}
+      {...props}
+      aria-current={active ? "page" : undefined}
+    />
+  );
+}
+
+const ViewNavLink = createLink(ViewNavLinkAnchor);
