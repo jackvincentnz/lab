@@ -22,14 +22,6 @@ Use this when changing custom managers, package rules, schedules, or other behav
 - Write each `matchStrings` entry to match only the smallest block of text that names the dependency and its version, so that it cannot match unrelated text.
 - Group every copy of one version into one update, so that the update lands in one PR.
 
-The existing custom managers cover:
-
-- Docker image references embedded in project files.
-- `rules_jvm_external` Maven BOMs declared in `MODULE.bazel`.
-- GitHub release assets used by multitool and the OpenTelemetry Java agent.
-- The `rules_playwright` browser version in `MODULE.bazel`, tracked as
-  `@playwright/test` so that it updates in the same PR as the npm package.
-
 ## References
 
 - [Renovate configuration options](https://docs.renovatebot.com/configuration-options/)
