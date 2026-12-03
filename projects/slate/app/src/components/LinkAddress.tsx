@@ -57,18 +57,27 @@ export function LinkAddress() {
   );
 }
 
-// Reserved characters stay escaped and each query value is shown on its own, so that an escaped
-// "/", "@" or "&" cannot make the address look like it goes somewhere else.
+// The address leaves out a user name, keeps reserved characters escaped, shows each query value
+// after its own separator, and escapes that separator and text direction marks, so that no part of
+// a link can make it look like it goes somewhere else.
 function readable(href: string): string {
   const url = URL.parse(href);
-  if (url === null || url.search === "") {
-    return decoded(href);
+  if (url === null) {
+    return shown(decoded(href));
   }
   const values = [...url.searchParams].map(
-    ([name, value]) => `${name}: ${value}`,
+    ([name, value]) => `${shown(name)}: ${shown(value)}`,
   );
+  url.username = "";
+  url.password = "";
   url.search = "";
-  return [decoded(url.href), ...values].join(" · ");
+  return [shown(decoded(url.href)), ...values].join(" · ");
+}
+
+function shown(text: string): string {
+  return text.replace(/[·\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, (mark) =>
+    encodeURIComponent(mark),
+  );
 }
 
 function decoded(href: string): string {
