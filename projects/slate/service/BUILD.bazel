@@ -50,7 +50,6 @@ filegroup(
 js_library(
     name = "src",
     srcs = [
-        "package.json",
         ":migrations",
         "//projects/slate/icons:mcp",
     ],

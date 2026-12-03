@@ -51,7 +51,9 @@ def node_ts_project(name, **kwargs):
     """Compile Node TypeScript using ts_project's shared defaults.
 
     Defaults to `//:tsconfig_node` and SWC with `//:.swcrc.node`, and adds Node type
-    declarations to deps. Configuration and transpiler can be overridden.
+    declarations to deps. Adds the root `package.json` to data, so that Node and
+    Electron load the compiled `.js` files as ES modules without a `package.json`
+    in each package. Configuration and transpiler can be overridden.
 
     Args:
         name: Target name.
@@ -68,6 +70,7 @@ def node_ts_project(name, **kwargs):
             source_maps = kwargs.get("source_map", True),
         )),
         deps = kwargs.pop("deps", []) + ["//:node_modules/@types/node"],
+        data = kwargs.pop("data", []) + ["//:package_json"],
 
         # Allow anything else to be overridden
         **kwargs
