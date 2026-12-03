@@ -79,8 +79,7 @@ hand. Links of the earlier form `/?item=<id>` open Today.
 
 ## Consequences
 
-- A reload, a link or Back and Forward reach a view and, once the item is in the address, an open
-  item.
+- A reload, a link or Back and Forward reach a view or a search, with its open item.
 - Moving within Slate no longer reloads the page.
 - A link with a wrong route or params fails the type check rather than leading nowhere.
 - The service must answer every page path with the app, not only `/`, so a reload or a pasted
