@@ -156,7 +156,7 @@ export function createSlateRouter({
             (next, replace) =>
               void navigate({
                 search: (previous) => ({ ...previous, item: next }),
-                state: true,
+                state: (previous) => previous,
                 replace,
               }),
           )}

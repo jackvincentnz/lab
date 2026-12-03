@@ -41,13 +41,13 @@ const SEARCH_DELAY_MS = 250;
 
 export function App() {
   const { view } = useParams({ strict: false });
-  const { q, item } = useSearch({ strict: false });
+  const { q } = useSearch({ strict: false });
   const { state } = useLocation();
   const navigate = useNavigate();
   const [narrowNavOpened, setNarrowNavOpened] = useState(false);
   const [searchText, setSearchText] = useState(q ?? "");
   const searchLater = useDebouncedCallback(showSearch, SEARCH_DELAY_MS);
-  const address = [view, q, item].join("\n");
+  const address = [view, q].join("\n");
   const [shownAddress, setShownAddress] = useState(address);
   if (address !== shownAddress) {
     setShownAddress(address);
@@ -81,7 +81,7 @@ export function App() {
       void navigate({
         to: "/items/search",
         search: (previous) => ({ ...previous, q: next }),
-        state: true,
+        state: (previous) => previous,
         replace: true,
       });
     }

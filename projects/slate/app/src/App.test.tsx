@@ -448,6 +448,22 @@ test("stays on a view left by Back while its first search waits", async () => {
   expect(history.location.href).toBe("/items/deferred");
 });
 
+test("returns to the view a search started from after opening one of its results", async () => {
+  const user = userEvent.setup();
+  const history = await renderApp(
+    fakeSlateApi([item({ name: "Plan the week" })]),
+    "/items/deferred",
+  );
+  await user.type(searchBox(), "plan");
+  await screen.findByText(/Search results/);
+  await openPlanTheWeek(user);
+  await user.click(screen.getByRole("button", { name: "Close details" }));
+
+  await user.click(screen.getByRole("button", { name: "Clear search" }));
+
+  await waitFor(() => expect(history.location.href).toBe("/items/deferred"));
+});
+
 test("shows the search in the address", async () => {
   await renderApp(fakeSlateApi(), "/items/search?q=domain");
 
