@@ -67,7 +67,8 @@ Back and Forward follow what the user did:
   the app goes back to that entry, so two entries in a row are not alike. Forward then returns to
   the item's address, which opens a deleted item read-only in Deleted and a moved item in its new
   view. In search results the app still replaces the entry, because Forward would find the item
-  missing from the results and close it again.
+  missing from the results and close it again, so there the first Back after a delete still seems
+  to do nothing.
 - Starting a search adds an entry, and typing in it replaces that entry, so Back does not step
   through each keystroke.
 - Clearing a search adds an entry for the view the search started from, so Back returns to the
@@ -76,10 +77,10 @@ Back and Forward follow what the user did:
   replaces the entry with that address.
 
 Slate's header has Back and Forward buttons, with Command [ and Command ] as shortcuts, or Ctrl
-on Windows and Linux. They use
-the browser's [Navigation API](https://developer.mozilla.org/en-US/docs/Web/API/Navigation_API),
-which says whether there is an entry to go back or forward to, so each button is disabled at its
-end of the history. The History API cannot tell, so where the Navigation API is missing both
+on Windows and Linux. They use the browser's
+[Navigation API](https://developer.mozilla.org/en-US/docs/Web/API/Navigation_API), which says
+whether there is an entry to go back or forward to, so each button is disabled at its end of the
+history. The History API cannot tell, so where the Navigation API is missing both
 buttons stay enabled.
 
 This accepts two routers in the repository until Mops and WIDE move, and route trees assembled by

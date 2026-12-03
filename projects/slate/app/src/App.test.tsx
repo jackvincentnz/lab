@@ -51,7 +51,7 @@ async function renderApp(api: FakeSlateApi, path = "/") {
   return history;
 }
 
-async function renderAppInBrowserHistory(api: FakeSlateApi, path = "/") {
+async function renderAppWithNavigationApi(api: FakeSlateApi, path = "/") {
   const { history, router } = startApp(api, { path, navigationApi: true });
   await act(() => router.load());
   return history;
@@ -163,7 +163,7 @@ function forwardButton() {
 }
 
 test("offers neither Back nor Forward at the start of history", async () => {
-  await renderAppInBrowserHistory(fakeSlateApi());
+  await renderAppWithNavigationApi(fakeSlateApi());
 
   expect(backButton()).toBeDisabled();
   expect(forwardButton()).toBeDisabled();
@@ -171,7 +171,7 @@ test("offers neither Back nor Forward at the start of history", async () => {
 
 test("goes back to the previous view with Back", async () => {
   const user = userEvent.setup();
-  await renderAppInBrowserHistory(fakeSlateApi());
+  await renderAppWithNavigationApi(fakeSlateApi());
   await user.click(screen.getByRole("link", { name: "Delegated" }));
   await screen.findByText("Nothing delegated.");
 
@@ -186,7 +186,7 @@ test("goes back to the previous view with Back", async () => {
 
 test("goes forward again with Forward", async () => {
   const user = userEvent.setup();
-  await renderAppInBrowserHistory(fakeSlateApi());
+  await renderAppWithNavigationApi(fakeSlateApi());
   await user.click(screen.getByRole("link", { name: "Delegated" }));
   await user.click(backButton());
   await screen.findByText(/Nothing on your slate yet/);
@@ -199,7 +199,7 @@ test("goes forward again with Forward", async () => {
 
 test("goes back with Command [ from the search box", async () => {
   const user = userEvent.setup();
-  await renderAppInBrowserHistory(fakeSlateApi());
+  await renderAppWithNavigationApi(fakeSlateApi());
   await user.click(screen.getByRole("link", { name: "Delegated" }));
   await screen.findByText("Nothing delegated.");
   await user.click(searchBox());
@@ -213,7 +213,7 @@ test("goes back with Command [ from the search box", async () => {
 
 test("goes forward with Command ] from the search box", async () => {
   const user = userEvent.setup();
-  await renderAppInBrowserHistory(fakeSlateApi());
+  await renderAppWithNavigationApi(fakeSlateApi());
   await user.click(screen.getByRole("link", { name: "Delegated" }));
   await user.click(backButton());
   await screen.findByText(/Nothing on your slate yet/);
@@ -249,7 +249,7 @@ test("goes back rather than repeating an address when an open item is deleted", 
   const plan = item({ name: "Plan the week" });
   const api = fakeSlateApi([plan]);
   api.deleteItem.mockResolvedValue(plan);
-  const history = await renderAppInBrowserHistory(api, "/items/delegated");
+  const history = await renderAppWithNavigationApi(api, "/items/delegated");
   await user.click(screen.getByRole("link", { name: "Today" }));
   await openPlanTheWeek(user);
   api.listItems.mockResolvedValue([]);
@@ -268,7 +268,7 @@ test("replaces the address when an item opened from search results is deleted", 
   const plan = item({ name: "Plan the week" });
   const api = fakeSlateApi([plan]);
   api.deleteItem.mockResolvedValue(plan);
-  const history = await renderAppInBrowserHistory(api);
+  const history = await renderAppWithNavigationApi(api);
   await user.type(searchBox(), "plan");
   await screen.findByText(/Search results/);
   await openPlanTheWeek(user);
