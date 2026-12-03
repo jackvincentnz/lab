@@ -24,7 +24,7 @@ export function webItem(item: Item, home: string): WebItem {
   };
 }
 
-const notePath = /^(~?\/.*\.md)(?::\d+(?:-\d+)?)*(#.*)?$/i;
+const notePath = /^(~?\/.*?\.md)(?::\d+(?:-\d+)?)*(#.*)?$/i;
 
 function referenceOpenUrl(text: string, home: string): string | null {
   if (opensInSlate(text)) {
@@ -36,5 +36,10 @@ function referenceOpenUrl(text: string, home: string): string | null {
   }
   const [, path = "", heading = ""] = note;
   const fullPath = path.startsWith("~/") ? home + path.slice(1) : path;
-  return `obsidian://open?path=${encodeURIComponent(fullPath + heading)}`;
+  try {
+    return `obsidian://open?path=${encodeURIComponent(fullPath + heading)}`;
+  } catch {
+    // A reference can hold half of a surrogate pair, which has no URL encoding.
+    return null;
+  }
 }

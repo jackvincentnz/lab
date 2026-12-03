@@ -78,9 +78,17 @@ function readable(href: string): string {
 }
 
 function shown(text: string): string {
-  return text.replace(/[^\p{L}\p{M}\p{N}\p{Zs}\x21-\x7E]/gu, (mark) =>
-    encodeURIComponent(mark),
+  return text.replace(
+    /[^\p{L}\p{M}\p{N}\p{Zs}\x21-\x7E]|\p{Default_Ignorable_Code_Point}/gu,
+    escaped,
   );
+}
+
+// TextEncoder, unlike encodeURIComponent, does not throw on half of a surrogate pair.
+function escaped(mark: string): string {
+  return [...new TextEncoder().encode(mark)]
+    .map((byte) => `%${byte.toString(16).toUpperCase().padStart(2, "0")}`)
+    .join("");
 }
 
 function decoded(text: string, decode = decodeURIComponent): string {
