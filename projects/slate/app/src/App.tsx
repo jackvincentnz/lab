@@ -1,11 +1,6 @@
 import {
   type ComponentPropsWithRef,
-  createContext,
-  type Dispatch,
   type MouseEvent,
-  type SetStateAction,
-  useCallback,
-  useContext,
   useRef,
   useState,
 } from "react";
@@ -38,58 +33,58 @@ import {
 // Inlined, it would be a data: URL, which the service's content security policy blocks.
 import mark from "../../icons/slate-mark.svg?no-inline";
 import { ListUpdates } from "./ListUpdates";
-import { ItemsPage } from "./pages/ItemsPage";
-import { type ViewName, views } from "./views";
+import { MAX_SEARCH_LENGTH, type ViewName, views } from "./views";
 
 const SEARCH_DELAY_MS = 250;
-const MAX_SEARCH_LENGTH = 200;
-
-interface ViewPageState {
-  search: string | undefined;
-  searchOpenId: string | undefined;
-  setSearchOpenId: Dispatch<SetStateAction<string | undefined>>;
-}
-
-const ViewPageContext = createContext<ViewPageState | undefined>(undefined);
 
 export function App() {
   const { view } = useParams({ strict: false });
-  const { item } = useSearch({ strict: false });
+  const { q } = useSearch({ strict: false });
   const navigate = useNavigate();
   const [narrowNavOpened, setNarrowNavOpened] = useState(false);
-  const [searchText, setSearchText] = useState("");
-  const [search, setSearch] = useState<string>();
-  const [searchOpenId, setSearchOpenId] = useState<string>();
+  const [searchText, setSearchText] = useState(q ?? "");
+  const [shownSearch, setShownSearch] = useState(q);
+  if (q !== shownSearch) {
+    setShownSearch(q);
+    // Typing runs ahead of the address, which holds only the trimmed text once the wait ends.
+    if ((q ?? "") !== searchText.trim()) {
+      setSearchText(q ?? "");
+    }
+  }
+  const [startView, setStartView] = useState<ViewName>(view ?? "today");
+  if (view !== undefined && view !== startView) {
+    setStartView(view);
+  }
   const searchLater = useDebouncedCallback(showSearch, SEARCH_DELAY_MS);
   const searchRef = useRef<HTMLInputElement>(null);
   useHotkeys([["mod+K", () => searchRef.current?.focus()]], []);
-  const [shownItem, setShownItem] = useState(item);
-  if (item !== shownItem) {
-    setShownItem(item);
-    // Only a followed link or Back and Forward open an item from the address during a search.
-    if (item !== undefined && search !== undefined) {
-      changeSearch("");
-    }
-  }
 
   function changeSearch(text: string) {
     setSearchText(text);
     if (text.trim() === "") {
       searchLater.cancel();
-      showSearch(undefined);
+      leaveSearch();
     } else {
       searchLater(text.trim());
     }
   }
 
-  function showSearch(next: string | undefined) {
-    if (next !== undefined && search === undefined && item !== undefined) {
-      void navigate({ to: ".", search: {}, replace: true });
+  function showSearch(next: string) {
+    if (q === undefined) {
+      void navigate({ to: "/items/search", search: { q: next } });
+    } else {
+      void navigate({
+        to: "/items/search",
+        search: (previous) => ({ ...previous, q: next }),
+        replace: true,
+      });
     }
-    if ((next === undefined) !== (search === undefined)) {
-      setSearchOpenId(undefined);
+  }
+
+  function leaveSearch() {
+    if (q !== undefined) {
+      void navigate({ to: "/items/$view", params: { view: startView } });
     }
-    setSearch(next);
   }
 
   return (
@@ -158,23 +153,22 @@ export function App() {
             params={{ view: name }}
             search={name === view ? true : {}}
             label={views[name].label}
-            active={search === undefined && name === view}
+            active={name === view}
             onClick={(event) => {
               if (opensElsewhere(event)) {
                 return;
               }
-              changeSearch("");
+              searchLater.cancel();
+              setSearchText("");
               setNarrowNavOpened(false);
             }}
           />
         ))}
       </AppShell.Navbar>
       <AppShell.Main bg="gray.0">
-        <ViewPageContext value={{ search, searchOpenId, setSearchOpenId }}>
-          <ListUpdates>
-            <Outlet />
-          </ListUpdates>
-        </ViewPageContext>
+        <ListUpdates>
+          <Outlet />
+        </ListUpdates>
       </AppShell.Main>
       {/* Narrow enough to stay clear of the side-by-side item panel at its widest, 60% of the window. */}
       <Notifications
@@ -183,56 +177,6 @@ export function App() {
         containerWidth={360}
       />
     </AppShell>
-  );
-}
-
-interface ViewPageProps {
-  view: ViewName;
-  openId: string | undefined;
-  onOpen(id: string): void;
-  onClose(id: string): void;
-  onItemGone(id: string): void;
-}
-
-// The address names a view, not a search, so an item opened from search results stays in state.
-export function ViewPage({
-  view,
-  openId,
-  onOpen,
-  onClose,
-  onItemGone,
-}: ViewPageProps) {
-  const { search, searchOpenId, setSearchOpenId } =
-    useContext(ViewPageContext)!;
-  const closeSearchItem = useCallback(
-    (id: string) =>
-      setSearchOpenId((current) => (current === id ? undefined : current)),
-    [setSearchOpenId],
-  );
-
-  if (search === undefined) {
-    return (
-      <ItemsPage
-        key={view}
-        view={view}
-        openId={openId}
-        onOpen={onOpen}
-        onClose={onClose}
-        onItemGone={onItemGone}
-      />
-    );
-  }
-
-  return (
-    <ItemsPage
-      key="search"
-      view={view}
-      search={search}
-      openId={searchOpenId}
-      onOpen={setSearchOpenId}
-      onClose={closeSearchItem}
-      onItemGone={closeSearchItem}
-    />
   );
 }
 
@@ -265,16 +209,8 @@ export function PageNotFound() {
 interface ViewNavLinkAnchorProps
   extends NavLinkProps, Omit<ComponentPropsWithRef<"a">, keyof NavLinkProps> {}
 
-// The router marks the link of the view in the address as the current page, even under a search.
-function ViewNavLinkAnchor({ active, ...props }: ViewNavLinkAnchorProps) {
-  return (
-    <NavLink
-      component="a"
-      active={active}
-      {...props}
-      aria-current={active ? "page" : undefined}
-    />
-  );
+function ViewNavLinkAnchor(props: ViewNavLinkAnchorProps) {
+  return <NavLink component="a" {...props} />;
 }
 
 const ViewNavLink = createLink(ViewNavLinkAnchor);
