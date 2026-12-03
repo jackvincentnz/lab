@@ -19,6 +19,7 @@ import {
   item,
   withSlateApi,
 } from "../test/fakes";
+import { TestRouterContext } from "../test/router";
 import { ItemsPage } from "../test/itemsPage";
 import { layOutRowsVertically } from "../test/layout";
 import { ItemsPage as ControlledItemsPage } from "./ItemsPage";
@@ -1961,9 +1962,12 @@ describe("ItemsPage in another view", () => {
     const api = fakeSlateApi([deleted]);
     api.listRelatedItems.mockResolvedValue([item({ name: "Plan the week" })]);
 
-    render(<ItemsPage view="deleted" initialOpenId={deleted.id} />, {
-      wrapper: withSlateApi(api),
-    });
+    render(
+      <TestRouterContext>
+        <ItemsPage view="deleted" initialOpenId={deleted.id} />
+      </TestRouterContext>,
+      { wrapper: withSlateApi(api) },
+    );
 
     const panel = await screen.findByRole("complementary", {
       name: "Item details",

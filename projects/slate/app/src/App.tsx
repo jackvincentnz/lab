@@ -6,7 +6,6 @@ import {
   type SetStateAction,
   useCallback,
   useContext,
-  useEffect,
   useRef,
   useState,
 } from "react";
@@ -32,13 +31,12 @@ import { IconSearch } from "@tabler/icons-react";
 import {
   createLink,
   Outlet,
-  useLocation,
   useNavigate,
   useParams,
+  useSearch,
 } from "@tanstack/react-router";
 // Inlined, it would be a data: URL, which the service's content security policy blocks.
 import mark from "../../icons/slate-mark.svg?no-inline";
-import { linkedItemId, useLinkedItem } from "./itemLink";
 import { ListUpdates } from "./ListUpdates";
 import { ItemsPage } from "./pages/ItemsPage";
 import { type ViewName, views } from "./views";
@@ -46,57 +44,36 @@ import { type ViewName, views } from "./views";
 const SEARCH_DELAY_MS = 250;
 const MAX_SEARCH_LENGTH = 200;
 
-interface OpenItem {
-  view: ViewName;
-  id: string;
-}
-
 interface ViewPageState {
   search: string | undefined;
-  open: OpenItem | undefined;
-  setOpen: Dispatch<SetStateAction<OpenItem | undefined>>;
+  searchOpenId: string | undefined;
+  setSearchOpenId: Dispatch<SetStateAction<string | undefined>>;
 }
 
 const ViewPageContext = createContext<ViewPageState | undefined>(undefined);
 
 export function App() {
   const { view } = useParams({ strict: false });
+  const { item } = useSearch({ strict: false });
   const navigate = useNavigate();
-  const { searchStr } = useLocation();
-  const [linkedId, setLinkedId] = useState(() => linkedItemId(searchStr));
-  const [open, setOpen] = useState<OpenItem>();
-  const [shownView, setShownView] = useState(view);
-  if (view !== shownView) {
-    setShownView(view);
-    if (open?.view !== view) {
-      setOpen(undefined);
-    }
-  }
-  const linked = useLinkedItem(linkedId);
-  useEffect(() => {
-    if (linked === undefined) {
-      return;
-    }
-    setLinkedId(undefined);
-    if (linked.found) {
-      setOpen({ view: linked.view, id: linked.id });
-      void navigate({
-        to: "/items/$view",
-        params: { view: linked.view },
-        replace: true,
-      });
-    }
-  }, [linked, navigate]);
   const [narrowNavOpened, setNarrowNavOpened] = useState(false);
   const [searchText, setSearchText] = useState("");
   const [search, setSearch] = useState<string>();
+  const [searchOpenId, setSearchOpenId] = useState<string>();
   const searchLater = useDebouncedCallback(showSearch, SEARCH_DELAY_MS);
   const searchRef = useRef<HTMLInputElement>(null);
   useHotkeys([["mod+K", () => searchRef.current?.focus()]], []);
+  const [shownItem, setShownItem] = useState(item);
+  if (item !== shownItem) {
+    setShownItem(item);
+    // Only a followed link or Back and Forward open an item from the address during a search.
+    if (item !== undefined && searchText !== "") {
+      changeSearch("");
+    }
+  }
 
   function changeSearch(text: string) {
     setSearchText(text);
-    setLinkedId(undefined);
     if (text.trim() === "") {
       searchLater.cancel();
       showSearch(undefined);
@@ -106,8 +83,11 @@ export function App() {
   }
 
   function showSearch(next: string | undefined) {
+    if (next !== undefined && search === undefined && item !== undefined) {
+      void navigate({ to: ".", search: {}, replace: true });
+    }
     if ((next === undefined) !== (search === undefined)) {
-      setOpen(undefined);
+      setSearchOpenId(undefined);
     }
     setSearch(next);
   }
@@ -176,6 +156,7 @@ export function App() {
             key={name}
             to="/items/$view"
             params={{ view: name }}
+            search={name === view ? true : {}}
             label={views[name].label}
             active={search === undefined && name === view}
             onClick={(event) => {
@@ -189,17 +170,11 @@ export function App() {
         ))}
       </AppShell.Navbar>
       <AppShell.Main bg="gray.0">
-        {linkedId === undefined ? (
-          <ViewPageContext value={{ search, open, setOpen }}>
-            <ListUpdates>
-              <Outlet />
-            </ListUpdates>
-          </ViewPageContext>
-        ) : (
-          <Center p="xl">
-            <Loader aria-label="Opening the linked item" />
-          </Center>
-        )}
+        <ViewPageContext value={{ search, searchOpenId, setSearchOpenId }}>
+          <ListUpdates>
+            <Outlet />
+          </ListUpdates>
+        </ViewPageContext>
       </AppShell.Main>
       {/* Narrow enough to stay clear of the side-by-side item panel at its widest, 60% of the window. */}
       <Notifications
@@ -213,24 +188,50 @@ export function App() {
 
 interface ViewPageProps {
   view: ViewName;
+  openId: string | undefined;
+  onOpen(id: string): void;
+  onClose(id: string): void;
+  onItemGone(id: string): void;
 }
 
-export function ViewPage({ view }: ViewPageProps) {
-  const { search, open, setOpen } = useContext(ViewPageContext)!;
-  const close = useCallback(
+// An item opened from search results stays out of the address until the search has an address of its own.
+export function ViewPage({
+  view,
+  openId,
+  onOpen,
+  onClose,
+  onItemGone,
+}: ViewPageProps) {
+  const { search, searchOpenId, setSearchOpenId } =
+    useContext(ViewPageContext)!;
+  const closeSearchItem = useCallback(
     (id: string) =>
-      setOpen((current) => (current?.id === id ? undefined : current)),
-    [setOpen],
+      setSearchOpenId((current) => (current === id ? undefined : current)),
+    [setSearchOpenId],
   );
+
+  if (search === undefined) {
+    return (
+      <ItemsPage
+        key={view}
+        view={view}
+        openId={openId}
+        onOpen={onOpen}
+        onClose={onClose}
+        onItemGone={onItemGone}
+      />
+    );
+  }
 
   return (
     <ItemsPage
-      key={search === undefined ? view : "search"}
+      key="search"
       view={view}
       search={search}
-      openId={open?.view === view ? open.id : undefined}
-      onOpen={(id) => setOpen({ view, id })}
-      onClose={close}
+      openId={searchOpenId}
+      onOpen={setSearchOpenId}
+      onClose={closeSearchItem}
+      onItemGone={closeSearchItem}
     />
   );
 }
@@ -242,6 +243,14 @@ function opensElsewhere(event: MouseEvent) {
     event.ctrlKey ||
     event.shiftKey ||
     event.altKey
+  );
+}
+
+export function ItemPending() {
+  return (
+    <Center p="xl">
+      <Loader aria-label="Opening the linked item" />
+    </Center>
   );
 }
 
