@@ -3,6 +3,7 @@ import {
   createContext,
   type Dispatch,
   type SetStateAction,
+  useCallback,
   useContext,
   useEffect,
   useRef,
@@ -212,6 +213,11 @@ interface ViewPageProps {
 
 export function ViewPage({ view }: ViewPageProps) {
   const { search, open, setOpen } = useContext(ViewPageContext)!;
+  const close = useCallback(
+    (id: string) =>
+      setOpen((current) => (current?.id === id ? undefined : current)),
+    [setOpen],
+  );
 
   return (
     <ItemsPage
@@ -220,9 +226,7 @@ export function ViewPage({ view }: ViewPageProps) {
       search={search}
       openId={open?.view === view ? open.id : undefined}
       onOpen={(id) => setOpen({ view, id })}
-      onClose={(id) =>
-        setOpen((current) => (current?.id === id ? undefined : current))
-      }
+      onClose={close}
     />
   );
 }
