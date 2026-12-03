@@ -25,7 +25,6 @@ export function opensInSlate(url: string): boolean {
 /** Markdown writes a bare web or email address as an http or mailto link, which acts on no app. */
 const actsOnNoApp = new Set(["http:", "mailto:"]);
 
-/** Why the service would refuse a description, if it links to an app in a way Slate does not open. */
 export function descriptionLinkError(markdown: string): string | undefined {
   const link = linkUrls(
     unified().use(remarkParse).use(remarkGfm).parse(markdown),
