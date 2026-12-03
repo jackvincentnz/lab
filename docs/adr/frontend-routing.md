@@ -45,7 +45,7 @@ then.
   instance, so each test builds its own router on memory history. Front-end tests share modules
   across files, as [front-end tests in Bazel](frontend-tests-in-bazel.md) describes.
 
-Slate's addresses, which it adopts one step at a time, are:
+Slate's addresses are:
 
 | Address                       | Shows                                                                         |
 | ----------------------------- | ----------------------------------------------------------------------------- |
@@ -62,7 +62,10 @@ Back and Forward follow what the user did:
 - A move the app makes on its own replaces the current entry rather than adding one, so Back never
   lands on an address that moves straight on again. That covers `/`, the Copy link address, and
   the item closing after it is deleted or when it leaves the list.
-- Typing a search replaces the entry, so Back does not step through each keystroke.
+- Starting a search adds an entry, and typing in it replaces that entry, so Back does not step
+  through each keystroke.
+- Clearing a search adds an entry for the view the search started from, so Back returns to the
+  search rather than to the same view.
 - An entry whose item has since moved to another view opens the item in the view it is in now, and
   replaces the entry with that address.
 
@@ -72,13 +75,11 @@ whether there is an entry to go back or forward to, so each button can be disabl
 the history. The History API cannot tell.
 
 This accepts two routers in the repository until Mops and WIDE move, and route trees assembled by
-hand. Links of the earlier form `/?item=<id>`
-stop working once an item opens from its address.
+hand. Links of the earlier form `/?item=<id>` open Today.
 
 ## Consequences
 
-- A reload, a link or Back and Forward reach a view and, once the item is in the address, an open
-  item.
+- A reload, a link or Back and Forward reach a view or a search, with its open item.
 - Moving within Slate no longer reloads the page.
 - A link with a wrong route or params fails the type check rather than leading nowhere.
 - The service must answer every page path with the app, not only `/`, so a reload or a pasted

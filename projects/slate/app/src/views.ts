@@ -47,6 +47,8 @@ export const views = {
 
 export type ViewName = keyof typeof views;
 
+export const MAX_SEARCH_LENGTH = 200;
+
 export function searchView(search: string): View {
   return {
     label: "Search results",
