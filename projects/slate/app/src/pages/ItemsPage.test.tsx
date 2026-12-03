@@ -2062,14 +2062,15 @@ describe("ItemsPage with a search", () => {
     const plan = item({ name: "Plan the week" });
     const review = item({ name: "Review the month" });
     const api = fakeSlateApi([plan]);
-    const onClose = vi.fn();
+    const onItemGone = vi.fn();
     const { rerender } = render(
       <ControlledItemsPage
         view="today"
         search="plan"
         openId={plan.id}
         onOpen={vi.fn()}
-        onClose={onClose}
+        onClose={vi.fn()}
+        onItemGone={onItemGone}
       />,
       { wrapper: withSlateApi(api) },
     );
@@ -2082,11 +2083,12 @@ describe("ItemsPage with a search", () => {
         search="review"
         openId={review.id}
         onOpen={vi.fn()}
-        onClose={onClose}
+        onClose={vi.fn()}
+        onItemGone={onItemGone}
       />,
     );
 
-    expect(onClose).not.toHaveBeenCalled();
+    expect(onItemGone).not.toHaveBeenCalled();
   });
 
   it("heads the results with how many items match", async () => {
