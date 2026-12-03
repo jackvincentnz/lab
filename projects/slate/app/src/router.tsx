@@ -58,11 +58,11 @@ function withoutItem(id: string): SearchUpdate {
 
 interface OpenItemAddress {
   openId: string | undefined;
-  closedHref: string;
   change: ChangeOpenItem;
+  closedHref?: string;
 }
 
-function useOpenItemHandlers({ openId, closedHref, change }: OpenItemAddress) {
+function useOpenItemHandlers({ openId, change, closedHref }: OpenItemAddress) {
   const router = useRouter();
   const goingBackFrom = useRef<string>(undefined);
   useEffect(() => {
@@ -76,7 +76,7 @@ function useOpenItemHandlers({ openId, closedHref, change }: OpenItemAddress) {
       if (id !== openId || id === goingBackFrom.current) {
         return;
       }
-      if (previousEntryIs(closedHref)) {
+      if (closedHref !== undefined && previousEntryIs(closedHref)) {
         goingBackFrom.current = id;
         router.history.back();
       } else {
@@ -162,11 +162,11 @@ export function createSlateRouter({
       const router = useRouter();
       const handlers = useOpenItemHandlers({
         openId: item,
+        change,
         closedHref: router.buildLocation({
           to: "/items/$view",
           params: { view },
         }).href,
-        change,
       });
 
       return <ItemsPage key={view} view={view} {...handlers} />;
@@ -198,15 +198,8 @@ export function createSlateRouter({
           }),
         [navigate],
       );
-      const router = useRouter();
-      const handlers = useOpenItemHandlers({
-        openId: item,
-        closedHref: router.buildLocation({
-          to: "/items/search",
-          search: { q },
-        }).href,
-        change,
-      });
+      // Search results leave out a deleted item, so going back to them would leave Forward closing it again.
+      const handlers = useOpenItemHandlers({ openId: item, change });
 
       return <ItemsPage view="today" search={q} {...handlers} />;
     },

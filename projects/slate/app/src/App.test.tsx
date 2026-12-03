@@ -263,6 +263,26 @@ test("goes back rather than repeating an address when an open item is deleted", 
   expect(history.location.href).toBe("/items/today");
 });
 
+test("replaces the address when an item opened from search results is deleted", async () => {
+  const user = userEvent.setup();
+  const plan = item({ name: "Plan the week" });
+  const api = fakeSlateApi([plan]);
+  api.deleteItem.mockResolvedValue(plan);
+  const history = await renderAppInBrowserHistory(api);
+  await user.type(searchBox(), "plan");
+  await screen.findByText(/Search results/);
+  await openPlanTheWeek(user);
+  api.listItems.mockResolvedValue([]);
+
+  await user.click(
+    screen.getByRole("button", { name: "Delete Plan the week" }),
+  );
+
+  await waitFor(() => expect(itemPanel()).not.toBeInTheDocument());
+  expect(history.location.href).toBe("/items/search?q=plan");
+  expect(forwardButton()).toBeDisabled();
+});
+
 // The menu button shows only on a narrow window, and a hidden element has no accessible name.
 function menuButton(label: string) {
   return screen.getByLabelText(label);
