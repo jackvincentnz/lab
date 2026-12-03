@@ -529,6 +529,21 @@ test("moves an item's address to the view it is in now", async () => {
   expect(history.length).toBe(1);
 });
 
+test("moves a deleted item's address to the Deleted view", async () => {
+  const deleted = item({ name: "Order monitors" });
+  const api = fakeSlateApi();
+  api.listItems.mockImplementation((input) =>
+    Promise.resolve(input?.deleted ? [deleted] : []),
+  );
+
+  const history = await renderApp(api, `/items/today?item=${deleted.id}`);
+
+  expect(
+    await screen.findByRole("complementary", { name: "Item details" }),
+  ).toBeInTheDocument();
+  expect(history.location.href).toBe(`/items/deleted?item=${deleted.id}`);
+});
+
 test.each([crypto.randomUUID(), "not-an-id"])(
   "shows the view with no item open for the address of %s",
   async (id) => {
