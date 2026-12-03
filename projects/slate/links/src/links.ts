@@ -32,7 +32,7 @@ export function descriptionLinkError(markdown: string): string | undefined {
   });
   return link === undefined
     ? undefined
-    : `Give a description whose links Slate opens: web, email, claude:// or obsidian://open links. Put ${link} in backticks to keep it as text`;
+    : `Give a description whose links Slate opens: web, email, claude:// or obsidian://open links. Put ${link} in backticks, without link brackets, to keep it as text`;
 }
 
 interface MarkdownNode {
