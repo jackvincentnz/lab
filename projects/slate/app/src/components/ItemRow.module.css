@@ -22,10 +22,6 @@
   z-index: 1;
 }
 
-.name {
-  padding-block: rem(9px);
-}
-
 .open {
   flex: 1;
   align-self: stretch;

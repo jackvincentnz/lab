@@ -55,6 +55,7 @@ export function ItemsPage({ view, search, initialOpenId }: ItemsPageProps) {
   const { label, query, empty } = searching ? searchView(search) : views[view];
   const today = !searching && view === "today";
   const done = !searching && view === "done";
+  const showsDeleted = !searching && view === "deleted";
   const headed = !today && !done;
   const trpc = useTRPC();
   const queryClient = useQueryClient();
@@ -319,6 +320,7 @@ export function ItemsPage({ view, search, initialOpenId }: ItemsPageProps) {
             }
           }}
           width={panel.width}
+          readOnly={showsDeleted}
           disabled={disabled}
           saving={saving}
           onClose={() => {

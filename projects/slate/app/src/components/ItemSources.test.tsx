@@ -44,7 +44,7 @@ function renderSources(shownItem: Item = item({ sources: [session, notes] })) {
     onSourcesChangeCancel: vi.fn<ItemSourcesProps["onSourcesChangeCancel"]>(),
   };
   const sources = (shown: Item, state: ChangeState) => (
-    <ItemSources item={shown} {...state} {...handlers} />
+    <ItemSources item={shown} readOnly={false} {...state} {...handlers} />
   );
   const { rerender } = render(sources(shownItem, idle));
   return {

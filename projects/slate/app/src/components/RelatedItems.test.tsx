@@ -24,6 +24,7 @@ function renderRelated(props: Partial<RelatedItemsProps> = {}) {
       related={[]}
       candidates={[]}
       openableIds={[]}
+      readOnly={false}
       disabled={false}
       {...handlers}
       {...props}
@@ -59,6 +60,18 @@ describe("RelatedItems", () => {
       "href",
       `${window.location.origin}/?item=${relatedItem.id}`,
     );
+  });
+
+  it("names related items without changes when read-only", () => {
+    renderRelated({ related: [item({ name: "Book travel" })], readOnly: true });
+
+    expect(
+      screen.getByRole("link", { name: "Book travel" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("combobox", { name: "Add a related item" }),
+    ).not.toBeInTheDocument();
   });
 
   it("unrelates an item", async () => {

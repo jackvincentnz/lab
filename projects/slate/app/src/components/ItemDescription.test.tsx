@@ -26,7 +26,7 @@ function renderDescription(
     onDescribeCancel: vi.fn<ItemDescriptionProps["onDescribeCancel"]>(),
   };
   const description = (shown: Item, state: ChangeState) => (
-    <ItemDescription item={shown} {...state} {...handlers} />
+    <ItemDescription item={shown} readOnly={false} {...state} {...handlers} />
   );
   const { rerender } = render(description(shownItem, idle));
   return {

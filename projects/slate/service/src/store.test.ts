@@ -1508,6 +1508,25 @@ describe("related items", () => {
     expect(store.related(a.id)).toEqual([restored]);
   });
 
+  it("lists a deleted item's related items", () => {
+    const [a, b] = ["A", "B"].map(addItem);
+    store.relate({ id: a.id, relatedId: b.id });
+
+    store.delete(a.id);
+
+    expect(store.related(a.id)).toEqual([b]);
+  });
+
+  it("leaves out a deleted item's related items that are deleted", () => {
+    const [a, b] = ["A", "B"].map(addItem);
+    store.relate({ id: a.id, relatedId: b.id });
+
+    store.delete(b.id);
+    store.delete(a.id);
+
+    expect(store.related(a.id)).toEqual([]);
+  });
+
   it("refuses to relate a deleted item", () => {
     const [a, b] = ["A", "B"].map(addItem);
     store.delete(b.id);
@@ -1527,6 +1546,27 @@ describe("related items", () => {
     const result = store.unrelate({ id: a.id, relatedId: b.id });
 
     expect(result).toBeUndefined();
+  });
+
+  it("refuses to relate from a deleted item", () => {
+    const [a, b] = ["A", "B"].map(addItem);
+    store.delete(b.id);
+
+    const result = store.relate({ id: b.id, relatedId: a.id });
+
+    expect(result).toBeUndefined();
+    expect(store.related(b.id)).toEqual([]);
+  });
+
+  it("refuses to unrelate from a deleted item", () => {
+    const [a, b] = ["A", "B"].map(addItem);
+    store.relate({ id: a.id, relatedId: b.id });
+    store.delete(b.id);
+
+    const result = store.unrelate({ id: b.id, relatedId: a.id });
+
+    expect(result).toBeUndefined();
+    expect(store.related(b.id)).toEqual([a]);
   });
 
   it("keeps a deleted item's relation when unrelating it is refused", () => {
