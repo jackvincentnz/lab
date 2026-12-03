@@ -10,6 +10,7 @@ import {
   createTRPCOptionsProxy,
   type TRPCOptionsProxy,
 } from "@trpc/tanstack-react-query";
+import { useCallback } from "react";
 import { z } from "zod";
 import type { SlateRouter } from "../../service/src/router.js";
 import type { SlateClient } from "./api";
@@ -31,6 +32,14 @@ interface SlateRouterContext {
 const itemSearch = z.object({
   item: z.uuid().optional().catch(undefined),
 });
+
+type ItemSearch = z.infer<typeof itemSearch>;
+
+// Another item may open before this navigation lands, so the check reads the address then.
+function withoutItem(id: string) {
+  return <Search extends ItemSearch>(previous: Search): Search =>
+    previous.item === id ? { ...previous, item: undefined } : previous;
+}
 
 export function createSlateRouter({
   history,
@@ -94,19 +103,19 @@ export function createSlateRouter({
       const { item } = viewRoute.useSearch();
       const navigate = viewRoute.useNavigate();
 
-      function close(id: string, replace: boolean) {
-        if (id === item) {
-          void navigate({ search: {}, replace });
-        }
-      }
+      const onItemGone = useCallback(
+        (id: string) =>
+          void navigate({ search: withoutItem(id), replace: true }),
+        [navigate],
+      );
 
       return (
         <ViewPage
           view={view}
           openId={item}
           onOpen={(id) => void navigate({ search: { item: id } })}
-          onClose={(id) => close(id, false)}
-          onItemGone={(id) => close(id, true)}
+          onClose={(id) => void navigate({ search: withoutItem(id) })}
+          onItemGone={onItemGone}
         />
       );
     },
