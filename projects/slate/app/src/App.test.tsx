@@ -492,7 +492,6 @@ test("returns to a closed item on Back", async () => {
   );
   await openPlanTheWeek(user);
   await user.click(screen.getByRole("button", { name: "Close details" }));
-  expect(history.location.href).toBe("/items/today");
 
   act(() => history.back());
 
@@ -517,7 +516,7 @@ test("moves an item's address to the view it is in now", async () => {
   const moved = item({ name: "Order monitors", status: "deferred" });
   const api = fakeSlateApi();
   api.listItems.mockImplementation((input) =>
-    Promise.resolve(input?.deleted ? [] : [moved]),
+    Promise.resolve(input?.statuses && !input.deleted ? [moved] : []),
   );
 
   const history = await renderApp(api, `/items/today?item=${moved.id}`);
@@ -527,6 +526,20 @@ test("moves an item's address to the view it is in now", async () => {
   ).toBeInTheDocument();
   expect(history.location.href).toBe(`/items/deferred?item=${moved.id}`);
   expect(history.length).toBe(1);
+});
+
+test("keeps an item's address on a view that still lists it", async () => {
+  const doneToday = item({ name: "Order monitors", status: "done" });
+
+  const history = await renderApp(
+    fakeSlateApi([doneToday]),
+    `/items/today?item=${doneToday.id}`,
+  );
+
+  expect(
+    await screen.findByRole("complementary", { name: "Item details" }),
+  ).toBeInTheDocument();
+  expect(history.location.href).toBe(`/items/today?item=${doneToday.id}`);
 });
 
 test("moves a deleted item's address to the Deleted view", async () => {

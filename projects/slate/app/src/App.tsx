@@ -194,7 +194,7 @@ interface ViewPageProps {
   onItemGone(id: string): void;
 }
 
-// An item opened from search results stays out of the address until the search has an address of its own.
+// The address names a view, not a search, so an item opened from search results stays in state.
 export function ViewPage({
   view,
   openId,
