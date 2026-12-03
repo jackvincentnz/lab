@@ -1,59 +1,46 @@
-import { useQuery } from "@tanstack/react-query";
-import { type Item, useTRPC } from "./api";
+import type { QueryClient } from "@tanstack/react-query";
+import type { TRPCOptionsProxy } from "@trpc/tanstack-react-query";
+import type { SlateRouter } from "../../service/src/router.js";
+import type { Item } from "./api";
 import { everyStatus } from "./statuses";
 import type { ViewName } from "./views";
 
-const ITEM_PARAMETER = "item";
-
 export function itemLink(item: Item): string {
-  const link = new URL("/", window.location.origin);
-  link.searchParams.set(ITEM_PARAMETER, item.id);
+  const link = new URL("/items", window.location.origin);
+  link.searchParams.set("item", item.id);
   return link.href;
 }
 
-export function linkedItemId(search: string): string | undefined {
-  return new URLSearchParams(search).get(ITEM_PARAMETER) ?? undefined;
-}
-
-type LinkedItem =
-  { found: true; view: ViewName; id: string } | { found: false };
-
-export function useLinkedItem(id: string | undefined): LinkedItem | undefined {
-  const trpc = useTRPC();
-  const kept = useQuery({
-    ...trpc.listItems.queryOptions({
-      statuses: everyStatus,
-      doneTodayOnly: false,
-    }),
-    enabled: id !== undefined,
-  });
-  const keptItem = kept.data?.find((item) => item.id === id);
-  const deleted = useQuery({
-    ...trpc.listItems.queryOptions({
-      deleted: true,
-      statuses: everyStatus,
-      doneTodayOnly: false,
-    }),
-    enabled: id !== undefined && kept.isSuccess && keptItem === undefined,
-  });
-  const deletedItem = deleted.data?.find((item) => item.id === id);
-
-  if (id === undefined) {
+export async function findItemView(
+  queryClient: QueryClient,
+  trpc: TRPCOptionsProxy<SlateRouter>,
+  id: string,
+): Promise<ViewName | undefined> {
+  try {
+    const kept = await queryClient.fetchQuery(
+      trpc.listItems.queryOptions({
+        statuses: everyStatus,
+        doneTodayOnly: false,
+      }),
+    );
+    const keptItem = kept.find((item) => item.id === id);
+    if (keptItem !== undefined) {
+      return viewOf(keptItem);
+    }
+    const deleted = await queryClient.fetchQuery(
+      trpc.listItems.queryOptions({
+        deleted: true,
+        statuses: everyStatus,
+        doneTodayOnly: false,
+      }),
+    );
+    return deleted.some((item) => item.id === id) ? "deleted" : undefined;
+  } catch {
     return undefined;
   }
-  if (keptItem !== undefined) {
-    return { found: true, view: viewOf(keptItem), id };
-  }
-  if (deletedItem !== undefined) {
-    return { found: true, view: "deleted", id };
-  }
-  if (kept.isError || deleted.isError || deleted.isSuccess) {
-    return { found: false };
-  }
-  return undefined;
 }
 
-function viewOf(item: Item): ViewName {
+export function viewOf(item: Item): ViewName {
   switch (item.status) {
     case "todo":
     case "in_progress":

@@ -1,16 +1,18 @@
 import {
   ActionIcon,
   Anchor,
+  type AnchorProps,
   Box,
   Group,
   Select,
   Stack,
   Title,
 } from "@mantine/core";
-import { useState } from "react";
+import { type ComponentPropsWithRef, useState } from "react";
 import { IconX } from "@tabler/icons-react";
+import { createLink } from "@tanstack/react-router";
 import type { Item } from "../api";
-import { itemLink } from "../itemLink";
+import { viewOf } from "../itemLink";
 import { StatusBadge } from "./StatusBadge";
 import { claimEscapeWhileOpen } from "./claimEscapeWhileOpen";
 
@@ -61,9 +63,15 @@ export function RelatedItems({
               {relatedItem.name}
             </Anchor>
           ) : (
-            <Anchor href={itemLink(relatedItem)} size="sm" flex={1}>
+            <AnchorLink
+              to="/items/$view"
+              params={{ view: viewOf(relatedItem) }}
+              search={{ item: relatedItem.id }}
+              size="sm"
+              flex={1}
+            >
               {relatedItem.name}
-            </Anchor>
+            </AnchorLink>
           )}
           {!readOnly && (
             <ActionIcon
@@ -109,3 +117,12 @@ export function RelatedItems({
     </Stack>
   );
 }
+
+interface AnchorTagProps
+  extends AnchorProps, Omit<ComponentPropsWithRef<"a">, keyof AnchorProps> {}
+
+function AnchorTag(props: AnchorTagProps) {
+  return <Anchor component="a" {...props} />;
+}
+
+const AnchorLink = createLink(AnchorTag);
