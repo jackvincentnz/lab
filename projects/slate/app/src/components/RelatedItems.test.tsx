@@ -50,13 +50,15 @@ describe("RelatedItems", () => {
     expect(onOpen).toHaveBeenCalledWith(relatedItem.id);
   });
 
-  it("names a related item that is not on the list without opening it", () => {
-    renderRelated({ related: [item({ name: "Book travel", status: "done" })] });
+  it("links to a related item that is not on the list", () => {
+    const relatedItem = item({ name: "Book travel", status: "done" });
 
-    expect(screen.getByText("Book travel")).toBeInTheDocument();
-    expect(
-      screen.queryByRole("button", { name: "Book travel" }),
-    ).not.toBeInTheDocument();
+    renderRelated({ related: [relatedItem] });
+
+    expect(screen.getByRole("link", { name: "Book travel" })).toHaveAttribute(
+      "href",
+      `${window.location.origin}/?item=${relatedItem.id}`,
+    );
   });
 
   it("unrelates an item", async () => {
