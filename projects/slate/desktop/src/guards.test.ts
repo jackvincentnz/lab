@@ -78,6 +78,8 @@ describe("guardApp", () => {
 
   it.each([
     "https://example.com/docs",
+    "http://example.com/docs",
+    "mailto:ops@example.com",
     "claude://example/session",
     "obsidian://open?vault=notes&file=daily%2F2026-11-27",
   ])("opens a window for %s outside the app instead", (url) => {
@@ -107,8 +109,6 @@ describe("guardApp", () => {
   });
 
   it.each([
-    "http://example.com/",
-    "http://127.0.0.1:5297/",
     "file:///Applications/Calculator.app",
     "smb://example.com/share",
     "/Users/example/notes/TODO.md",

@@ -7,6 +7,8 @@ export function opensInSlate(url: string): boolean {
   const parsed = URL.parse(url);
   switch (parsed?.protocol) {
     case "https:":
+    case "http:":
+    case "mailto:":
     case "claude:":
       return true;
     case "obsidian:":
@@ -16,8 +18,8 @@ export function opensInSlate(url: string): boolean {
   }
 }
 
-/** Markdown also makes these links from bare web, email and chat addresses, and they act on no app. */
-const actsOnNoApp = new Set(["http:", "mailto:", "xmpp:"]);
+/** Markdown makes these links from bare chat addresses, which Slate shows as text. */
+const shownAsText = new Set(["xmpp:"]);
 
 export function descriptionLinkError(markdown: string): string | undefined {
   const link = linkUrls(
@@ -25,12 +27,12 @@ export function descriptionLinkError(markdown: string): string | undefined {
   ).find((url) => {
     const protocol = URL.parse(url)?.protocol;
     return (
-      protocol !== undefined && !actsOnNoApp.has(protocol) && !opensInSlate(url)
+      protocol !== undefined && !shownAsText.has(protocol) && !opensInSlate(url)
     );
   });
   return link === undefined
     ? undefined
-    : `Give a description whose links Slate opens: https://, claude:// or obsidian://open links. Put ${link} in backticks to keep it as text`;
+    : `Give a description whose links Slate opens: web, email, claude:// or obsidian://open links. Put ${link} in backticks to keep it as text`;
 }
 
 interface MarkdownNode {

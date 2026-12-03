@@ -218,11 +218,14 @@ function Description({ markdown }: DescriptionProps) {
           opensInSlate(url) ? url : defaultUrlTransform(url)
         }
         components={{
-          a: ({ href, children }) => (
-            <a href={href} target="_blank" rel="noreferrer">
-              {children}
-            </a>
-          ),
+          a: ({ href, children }) =>
+            href !== undefined && opensInSlate(href) ? (
+              <a href={href} target="_blank" rel="noreferrer">
+                {children}
+              </a>
+            ) : (
+              children
+            ),
         }}
       >
         {markdown}
