@@ -372,6 +372,26 @@ test("closes the open item when another view is chosen", async () => {
   expect(itemPanel()).not.toBeInTheDocument();
 });
 
+test("closes the open item when Back leaves its view", async () => {
+  const user = userEvent.setup();
+  const api = fakeSlateApi();
+  api.listItems.mockImplementation((input) =>
+    Promise.resolve(input?.statuses ? [] : [item({ name: "Plan the week" })]),
+  );
+  const history = await renderApp(api, "/items/delegated");
+  await user.click(screen.getByRole("link", { name: "Today" }));
+  await openPlanTheWeek(user);
+  act(() => history.back());
+  await screen.findByText("Nothing delegated.");
+
+  act(() => history.forward());
+
+  expect(
+    await screen.findByRole("button", { name: "Open Plan the week" }),
+  ).toBeInTheDocument();
+  expect(itemPanel()).not.toBeInTheDocument();
+});
+
 test("focuses the search with Command K from another text box", async () => {
   const user = userEvent.setup();
   await renderApp(fakeSlateApi());

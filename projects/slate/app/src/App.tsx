@@ -63,6 +63,13 @@ export function App() {
   const { searchStr } = useLocation();
   const [linkedId, setLinkedId] = useState(() => linkedItemId(searchStr));
   const [open, setOpen] = useState<OpenItem>();
+  const [shownView, setShownView] = useState(view);
+  if (view !== shownView) {
+    setShownView(view);
+    if (open?.view !== view) {
+      setOpen(undefined);
+    }
+  }
   const linked = useLinkedItem(linkedId);
   useEffect(() => {
     if (linked === undefined) {
@@ -170,9 +177,6 @@ export function App() {
             label={views[name].label}
             active={search === undefined && name === view}
             onClick={() => {
-              if (name !== view) {
-                setOpen(undefined);
-              }
               changeSearch("");
               setNarrowNavOpened(false);
             }}

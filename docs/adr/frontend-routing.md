@@ -89,7 +89,7 @@ stop working once an item opens from its address.
 
 ## Alternatives considered
 
-- **React Router in declarative mode**, as Mops and WIDE use it. Params are untyped strings, so each
+- **React Router in declarative mode.** Mops and WIDE use it. Params are untyped strings, so each
   component would parse and check them.
 - **React Router in data mode.** Adds loaders and actions, but params are still untyped strings.
 - **React Router in framework mode.** Types path params, but needs its Vite plugin and route
