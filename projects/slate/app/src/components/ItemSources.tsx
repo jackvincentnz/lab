@@ -438,7 +438,6 @@ function sourceTargetError({ kind, target }: SourceDraft): string | undefined {
     : undefined;
 }
 
-/** The desktop app opens only https links in the browser. */
 function isSourceLink(url: string): boolean {
   return URL.parse(url)?.protocol === "https:";
 }

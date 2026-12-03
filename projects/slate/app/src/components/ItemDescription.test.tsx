@@ -136,7 +136,7 @@ describe("ItemDescription", () => {
     expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
     expect(
       screen.getByText(
-        "Give a description whose links Slate opens: web, email, claude:// or obsidian://open links. Put obsidian://new?file=Inbox in backticks to keep it as text",
+        "Give a description whose links Slate opens: web, email, claude:// or obsidian://open links. Put obsidian://new?file=Inbox in backticks, without link brackets, to keep it as text",
       ),
     ).toBeInTheDocument();
   });
