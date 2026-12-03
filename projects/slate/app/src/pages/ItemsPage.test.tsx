@@ -19,8 +19,8 @@ import {
   item,
   withSlateApi,
 } from "../test/fakes";
+import { ItemsPage } from "../test/itemsPage";
 import { layOutRowsVertically } from "../test/layout";
-import { ItemsPage } from "./ItemsPage";
 import { Notifications } from "@mantine/notifications";
 import { onlineManager } from "@tanstack/react-query";
 import { TRPCError } from "@trpc/server";

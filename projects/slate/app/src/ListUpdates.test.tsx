@@ -12,13 +12,13 @@ import {
 } from "@lab/test-utils";
 import type { Item } from "./api";
 import { ListUpdates } from "./ListUpdates";
-import { ItemsPage } from "./pages/ItemsPage";
 import {
   type FakeSlateApi,
   fakeSlateApi,
   item,
   withSlateApi,
 } from "./test/fakes";
+import { ItemsPage } from "./test/itemsPage";
 import { layOutRowsVertically } from "./test/layout";
 
 async function showList(api: FakeSlateApi) {
