@@ -90,7 +90,7 @@ test("opens a claude reference outside the app when its label is clicked", async
 });
 
 async function addItem(serviceUrl: string, item: object): Promise<void> {
-  const response = await fetch(new URL("mcp", serviceUrl), {
+  const response = await fetch(new URL("/mcp", serviceUrl), {
     method: "POST",
     headers: {
       "content-type": "application/json",

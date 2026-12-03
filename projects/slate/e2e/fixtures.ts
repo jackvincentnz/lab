@@ -10,7 +10,7 @@ import {
 
 const appDir = "projects/slate/app_dir";
 
-const serviceUrl = /^http:\/\/127\.0\.0\.1:\d+\/$/;
+const todayUrl = /^http:\/\/127\.0\.0\.1:\d+\/items\/today$/;
 
 interface SlateFixtures {
   slate: ElectronApplication;
@@ -28,7 +28,7 @@ export const test = base.extend<SlateFixtures>({
       },
     });
     // firstWindow() returns before the window has loaded the web UI.
-    await (await slate.firstWindow()).waitForURL(serviceUrl);
+    await (await slate.firstWindow()).waitForURL(todayUrl);
 
     await use(slate);
 

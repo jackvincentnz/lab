@@ -22,6 +22,8 @@ repository.
   one worker for each Bazel test, so front-end tests run beside other tests.
 - [Slate local service](slate-local-service.md) has one local process own Slate's database, with the
   window and agents as its clients.
+- [Frontend routing](frontend-routing.md) routes frontend apps with TanStack Router, with routes and
+  validated params defined in code.
 
 ## Proposed
 
