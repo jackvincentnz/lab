@@ -9,6 +9,7 @@ import {
 } from "@lab/test-utils";
 import type { Item } from "../api";
 import { item } from "../test/fakes";
+import { TestRouterContext } from "../test/router";
 import { RelatedItems } from "./RelatedItems";
 
 type RelatedItemsProps = Parameters<typeof RelatedItems>[0];
@@ -29,6 +30,7 @@ function renderRelated(props: Partial<RelatedItemsProps> = {}) {
       {...handlers}
       {...props}
     />,
+    { wrapper: TestRouterContext },
   );
   return handlers;
 }
@@ -58,7 +60,7 @@ describe("RelatedItems", () => {
 
     expect(screen.getByRole("link", { name: "Book travel" })).toHaveAttribute(
       "href",
-      `${window.location.origin}/?item=${relatedItem.id}`,
+      `/items/done?item=${relatedItem.id}`,
     );
   });
 
