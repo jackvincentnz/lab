@@ -17,6 +17,7 @@ function renderLinks() {
       <a href="">Blocked</a>
       <a href="https://good.example%2F@evil.example/">Docs</a>
       <a href="obsidian://open?vault=a%26file%3Db">Vault</a>
+      <a href="obsidian://open?file=x%20%C2%B7%20path%3A%20%2Fgood.md">File</a>
       <p>Not a link</p>
       <LinkAddress />
     </>,
@@ -55,19 +56,17 @@ describe("LinkAddress", () => {
   });
 
   it.each([
-    ["Docs", "https://good.example%2F@evil.example/"],
+    ["Docs", "https://evil.example/"],
     ["Vault", "obsidian://open · vault: a&file=b"],
-  ])(
-    "keeps the escapes that would change where %s seems to go",
-    async (name, shown) => {
-      const user = userEvent.setup();
-      renderLinks();
+    ["File", "obsidian://open · file: x %C2%B7 path: /good.md"],
+  ])("shows where the %s link really goes", async (name, shown) => {
+    const user = userEvent.setup();
+    renderLinks();
 
-      await user.hover(screen.getByText(name));
+    await user.hover(screen.getByText(name));
 
-      expect(screen.getByText(shown)).toBeInTheDocument();
-    },
-  );
+    expect(screen.getByText(shown)).toBeInTheDocument();
+  });
 
   it("shows no address for a link that goes nowhere", async () => {
     const user = userEvent.setup();

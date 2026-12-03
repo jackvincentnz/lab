@@ -72,7 +72,7 @@ export function webItem(item: Item, home: string): WebItem {
   };
 }
 
-const notePath = /^(~?\/[^#]*?\.md)(?::\d+)*(#.*)?$/i;
+const notePath = /^(~?\/[^#]*?\.md)(?::\d+(?:-\d+)?)*(#.*)?$/i;
 
 function referenceOpenUrl(text: string, home: string): string | null {
   if (opensInSlate(text)) {

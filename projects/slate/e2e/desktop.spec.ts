@@ -56,38 +56,45 @@ function isRunning(pid: number): boolean {
   }
 }
 
-test("opens a claude reference outside the app when its label is clicked", async ({
-  slate,
-  window,
-}) => {
-  await slate.evaluate(({ shell }) => {
-    const opened: string[] = [];
-    Object.assign(globalThis, { opened });
-    shell.openExternal = async (url) => {
-      opened.push(url);
-    };
-  });
-  await addItem(window.url(), {
-    name: "Pick up the session",
-    sources: [
-      {
-        kind: "reference",
-        text: "claude://example/session",
-        label: "Claude Desktop session",
-      },
-    ],
-  });
+for (const { text, label, opens } of [
+  {
+    text: "claude://example/session",
+    label: "Claude Desktop session",
+    opens: "claude://example/session",
+  },
+  {
+    text: "/notes/daily/2026-11-27.md",
+    label: "Daily note",
+    opens: "obsidian://open?path=%2Fnotes%2Fdaily%2F2026-11-27.md",
+  },
+]) {
+  test(`opens the ${label} reference outside the app when its label is clicked`, async ({
+    slate,
+    window,
+  }) => {
+    await slate.evaluate(({ shell }) => {
+      const opened: string[] = [];
+      Object.assign(globalThis, { opened });
+      shell.openExternal = async (url) => {
+        opened.push(url);
+      };
+    });
+    await addItem(window.url(), {
+      name: "Pick up the work",
+      sources: [{ kind: "reference", text, label }],
+    });
 
-  await window.getByText("Pick up the session").click();
-  await window.getByRole("link", { name: "Claude Desktop session" }).click();
+    await window.getByText("Pick up the work").click();
+    await window.getByRole("link", { name: label }).click();
 
-  await expect
-    .poll(() =>
-      slate.evaluate(() => (globalThis as { opened?: string[] }).opened),
-    )
-    .toEqual(["claude://example/session"]);
-  expect(slate.windows()).toHaveLength(1);
-});
+    await expect
+      .poll(() =>
+        slate.evaluate(() => (globalThis as { opened?: string[] }).opened),
+      )
+      .toEqual([opens]);
+    expect(slate.windows()).toHaveLength(1);
+  });
+}
 
 async function addItem(serviceUrl: string, item: object): Promise<void> {
   const response = await fetch(new URL("mcp", serviceUrl), {
