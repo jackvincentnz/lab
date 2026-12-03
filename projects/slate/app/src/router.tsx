@@ -10,13 +10,13 @@ import {
   createTRPCOptionsProxy,
   type TRPCOptionsProxy,
 } from "@trpc/tanstack-react-query";
-import { useCallback } from "react";
 import { z } from "zod";
 import type { SlateRouter } from "../../service/src/router.js";
 import type { SlateClient } from "./api";
-import { App, ItemPending, PageNotFound, ViewPage } from "./App";
+import { App, ItemPending, PageNotFound } from "./App";
 import { findItemView } from "./itemLink";
-import { type ViewName, views } from "./views";
+import { ItemsPage } from "./pages/ItemsPage";
+import { MAX_SEARCH_LENGTH, type ViewName, views } from "./views";
 
 interface SlateRouterOptions {
   history: RouterHistory;
@@ -33,12 +33,25 @@ const itemSearch = z.object({
   item: z.uuid().optional().catch(undefined),
 });
 
-type ItemSearch = z.infer<typeof itemSearch>;
+const textSearch = itemSearch.extend({
+  q: z.string().trim().min(1).max(MAX_SEARCH_LENGTH).catch(""),
+});
 
-// Another item may open before this navigation lands, so the check reads the address then.
-function withoutItem(id: string) {
-  return <Search extends ItemSearch>(previous: Search): Search =>
-    previous.item === id ? { ...previous, item: undefined } : previous;
+type ChangeOpenItem = (item: string | undefined, replace: boolean) => void;
+
+function openItemHandlers(openId: string | undefined, change: ChangeOpenItem) {
+  function close(id: string, replace: boolean) {
+    if (id === openId) {
+      change(undefined, replace);
+    }
+  }
+
+  return {
+    openId,
+    onOpen: (id: string) => change(id, false),
+    onClose: (id: string) => close(id, false),
+    onItemGone: (id: string) => close(id, true),
+  };
 }
 
 export function createSlateRouter({
@@ -103,26 +116,61 @@ export function createSlateRouter({
       const { item } = viewRoute.useSearch();
       const navigate = viewRoute.useNavigate();
 
-      const onItemGone = useCallback(
-        (id: string) =>
-          void navigate({ search: withoutItem(id), replace: true }),
-        [navigate],
+      return (
+        <ItemsPage
+          key={view}
+          view={view}
+          {...openItemHandlers(
+            item,
+            (next, replace) =>
+              void navigate({ search: { item: next }, replace }),
+          )}
+        />
       );
+    },
+  });
+
+  const searchRoute = createRoute({
+    getParentRoute: () => rootRoute,
+    path: "items/search",
+    validateSearch: textSearch,
+    beforeLoad: ({ search: { q } }) => {
+      if (q === "") {
+        throw redirect({
+          to: "/items/$view",
+          params: { view: "today" },
+          replace: true,
+        });
+      }
+    },
+    component: function SearchRoute() {
+      const { q, item } = searchRoute.useSearch();
+      const navigate = searchRoute.useNavigate();
 
       return (
-        <ViewPage
-          view={view}
-          openId={item}
-          onOpen={(id) => void navigate({ search: { item: id } })}
-          onClose={(id) => void navigate({ search: withoutItem(id) })}
-          onItemGone={onItemGone}
+        <ItemsPage
+          view="today"
+          search={q}
+          {...openItemHandlers(
+            item,
+            (next, replace) =>
+              void navigate({
+                search: (previous) => ({ ...previous, item: next }),
+                replace,
+              }),
+          )}
         />
       );
     },
   });
 
   return createRouter({
-    routeTree: rootRoute.addChildren([startRoute, itemRoute, viewRoute]),
+    routeTree: rootRoute.addChildren([
+      startRoute,
+      itemRoute,
+      viewRoute,
+      searchRoute,
+    ]),
     history,
     context: {
       queryClient,
