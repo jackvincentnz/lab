@@ -5,6 +5,7 @@ import {
   useState,
 } from "react";
 import {
+  ActionIcon,
   AppShell,
   Box,
   Burger,
@@ -22,17 +23,19 @@ import {
 } from "@mantine/core";
 import { useDebouncedCallback, useHotkeys } from "@mantine/hooks";
 import { Notifications } from "@mantine/notifications";
-import { IconSearch } from "@tabler/icons-react";
+import { IconArrowLeft, IconArrowRight, IconSearch } from "@tabler/icons-react";
 import {
   createLink,
   Outlet,
   useLocation,
   useNavigate,
   useParams,
+  useRouter,
   useSearch,
 } from "@tanstack/react-router";
 // Inlined, it would be a data: URL, which the service's content security policy blocks.
 import mark from "../../icons/slate-mark.svg?no-inline";
+import { useHistoryAvailability } from "./historyEntries";
 import { ListUpdates } from "./ListUpdates";
 import { MAX_SEARCH_LENGTH, type ViewName, views } from "./views";
 
@@ -57,7 +60,28 @@ export function App() {
     }
   }
   const searchRef = useRef<HTMLInputElement>(null);
-  useHotkeys([["mod+K", () => searchRef.current?.focus()]], []);
+  const router = useRouter();
+  const { canGoBack, canGoForward } = useHistoryAvailability();
+  useHotkeys(
+    [
+      ["mod+K", () => searchRef.current?.focus()],
+      ["mod+[", goBack],
+      ["mod+]", goForward],
+    ],
+    [],
+  );
+
+  function goBack() {
+    if (canGoBack) {
+      router.history.back();
+    }
+  }
+
+  function goForward() {
+    if (canGoForward) {
+      router.history.forward();
+    }
+  }
 
   function changeSearch(text: string) {
     setSearchText(text);
@@ -114,6 +138,24 @@ export function App() {
               size="sm"
               aria-label={narrowNavOpened ? "Hide views" : "Show views"}
             />
+            <ActionIcon
+              variant="subtle"
+              color="gray"
+              aria-label="Back"
+              disabled={!canGoBack}
+              onClick={goBack}
+            >
+              <IconArrowLeft size={18} />
+            </ActionIcon>
+            <ActionIcon
+              variant="subtle"
+              color="gray"
+              aria-label="Forward"
+              disabled={!canGoForward}
+              onClick={goForward}
+            >
+              <IconArrowRight size={18} />
+            </ActionIcon>
             <Image src={mark} alt="" w={28} h={28} />
             <Title order={1} fz="lg" fw={700}>
               Slate

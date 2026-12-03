@@ -62,6 +62,8 @@ Back and Forward follow what the user did:
 - A move the app makes on its own replaces the current entry rather than adding one, so Back never
   lands on an address that moves straight on again. That covers `/`, the Copy link address, and
   the item closing after it is deleted or when it leaves the list.
+- When the item closes on its own and the entry before it already has the address without the
+  item, the app goes back to that entry instead, so no two entries in a row are alike.
 - Starting a search adds an entry, and typing in it replaces that entry, so Back does not step
   through each keystroke.
 - Clearing a search adds an entry for the view the search started from, so Back returns to the
@@ -69,10 +71,11 @@ Back and Forward follow what the user did:
 - An entry whose item has since moved to another view opens the item in the view it is in now, and
   replaces the entry with that address.
 
-Slate's header will get Back and Forward buttons that use the browser's
-[Navigation API](https://developer.mozilla.org/en-US/docs/Web/API/Navigation_API), which says
-whether there is an entry to go back or forward to, so each button can be disabled at its end of
-the history. The History API cannot tell.
+Slate's header has Back and Forward buttons, with Command [ and Command ] as shortcuts. They use
+the browser's [Navigation API](https://developer.mozilla.org/en-US/docs/Web/API/Navigation_API),
+which says whether there is an entry to go back or forward to, so each button is disabled at its
+end of the history. The History API cannot tell, so where the Navigation API is missing both
+buttons stay enabled.
 
 This accepts two routers in the repository until Mops and WIDE move, and route trees assembled by
 hand. Links of the earlier form `/?item=<id>` open Today.

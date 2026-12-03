@@ -14,6 +14,7 @@ import { createMemoryHistory, RouterProvider } from "@tanstack/react-router";
 import type { Item, ItemStatus } from "./api";
 import { createSlateRouter } from "./router";
 import { SlateProvider } from "./SlateProvider";
+import { installFakeNavigation } from "./test/navigation";
 import {
   type FakeSlateApi,
   fakeSlateApi,
@@ -35,6 +36,20 @@ function startApp(api: FakeSlateApi, path: string) {
 
 async function renderApp(api: FakeSlateApi, path = "/") {
   const { history, router } = startApp(api, path);
+  await act(() => router.load());
+  return history;
+}
+
+async function renderAppInBrowserHistory(api: FakeSlateApi, path = "/") {
+  const history = createMemoryHistory({ initialEntries: [path] });
+  installFakeNavigation(history);
+  const clients = fakeSlateClients(api);
+  const router = createSlateRouter({ history, ...clients });
+  render(
+    <SlateProvider {...clients}>
+      <RouterProvider router={router} />
+    </SlateProvider>,
+  );
   await act(() => router.load());
   return history;
 }
@@ -135,6 +150,91 @@ test.each(["/items/someday", "/items/wontDo", "/elsewhere"])(
     ).toBeInTheDocument();
   },
 );
+
+function backButton() {
+  return screen.getByRole("button", { name: "Back" });
+}
+
+function forwardButton() {
+  return screen.getByRole("button", { name: "Forward" });
+}
+
+test("offers neither Back nor Forward at the start of history", async () => {
+  await renderAppInBrowserHistory(fakeSlateApi());
+
+  expect(backButton()).toBeDisabled();
+  expect(forwardButton()).toBeDisabled();
+});
+
+test("goes back to the previous view with Back", async () => {
+  const user = userEvent.setup();
+  await renderAppInBrowserHistory(fakeSlateApi());
+  await user.click(screen.getByRole("link", { name: "Delegated" }));
+  await screen.findByText("Nothing delegated.");
+
+  await user.click(backButton());
+
+  expect(
+    await screen.findByText(/Nothing on your slate yet/),
+  ).toBeInTheDocument();
+  expect(backButton()).toBeDisabled();
+  expect(forwardButton()).toBeEnabled();
+});
+
+test("goes forward again with Forward", async () => {
+  const user = userEvent.setup();
+  await renderAppInBrowserHistory(fakeSlateApi());
+  await user.click(screen.getByRole("link", { name: "Delegated" }));
+  await user.click(backButton());
+  await screen.findByText(/Nothing on your slate yet/);
+
+  await user.click(forwardButton());
+
+  expect(await screen.findByText("Nothing delegated.")).toBeInTheDocument();
+  expect(forwardButton()).toBeDisabled();
+});
+
+test("goes back and forward with Command [ and ] from the search box", async () => {
+  const user = userEvent.setup();
+  await renderAppInBrowserHistory(fakeSlateApi());
+  await user.click(screen.getByRole("link", { name: "Delegated" }));
+  await screen.findByText("Nothing delegated.");
+  await user.click(
+    screen.getByRole("searchbox", { name: "Search every item" }),
+  );
+
+  await user.keyboard("{Meta>}[[{/Meta}");
+  await screen.findByText(/Nothing on your slate yet/);
+  await user.keyboard("{Meta>}]{/Meta}");
+
+  expect(await screen.findByText("Nothing delegated.")).toBeInTheDocument();
+});
+
+test("offers Back and Forward when the browser cannot tell where history ends", async () => {
+  await renderApp(fakeSlateApi());
+
+  expect(backButton()).toBeEnabled();
+  expect(forwardButton()).toBeEnabled();
+});
+
+test("goes back rather than repeating an address when an open item is deleted", async () => {
+  const user = userEvent.setup();
+  const plan = item({ name: "Plan the week" });
+  const api = fakeSlateApi([plan]);
+  api.deleteItem.mockResolvedValue(plan);
+  const history = await renderAppInBrowserHistory(api, "/items/delegated");
+  await user.click(screen.getByRole("link", { name: "Today" }));
+  await openPlanTheWeek(user);
+  api.listItems.mockResolvedValue([]);
+
+  await user.click(
+    screen.getByRole("button", { name: "Delete Plan the week" }),
+  );
+
+  await waitFor(() => expect(forwardButton()).toBeEnabled());
+  expect(itemPanel()).not.toBeInTheDocument();
+  expect(history.location.href).toBe("/items/today");
+});
 
 // The menu button shows only on a narrow window, and a hidden element has no accessible name.
 function menuButton(label: string) {
