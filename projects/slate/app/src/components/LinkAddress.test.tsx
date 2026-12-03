@@ -15,13 +15,15 @@ function renderLinks() {
         Plan
       </a>
       <a href="">Blocked</a>
+      <a href="https://good.example%2F@evil.example/">Docs</a>
+      <a href="obsidian://open?vault=a%26file%3Db">Vault</a>
       <p>Not a link</p>
       <LinkAddress />
     </>,
   );
 }
 
-const address = "obsidian://open?path=/Users/example/My Notes/plan.md";
+const address = "obsidian://open · path: /Users/example/My Notes/plan.md";
 
 describe("LinkAddress", () => {
   it("shows where a link goes while the pointer is over it", async () => {
@@ -51,6 +53,21 @@ describe("LinkAddress", () => {
 
     expect(screen.getByText(address)).toBeInTheDocument();
   });
+
+  it.each([
+    ["Docs", "https://good.example%2F@evil.example/"],
+    ["Vault", "obsidian://open · vault: a&file=b"],
+  ])(
+    "keeps the escapes that would change where %s seems to go",
+    async (name, shown) => {
+      const user = userEvent.setup();
+      renderLinks();
+
+      await user.hover(screen.getByText(name));
+
+      expect(screen.getByText(shown)).toBeInTheDocument();
+    },
+  );
 
   it("shows no address for a link that goes nowhere", async () => {
     const user = userEvent.setup();

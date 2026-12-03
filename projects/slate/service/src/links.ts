@@ -23,7 +23,6 @@ export function opensInSlate(url: string): boolean {
 /** Markdown writes a bare web or email address as an http or mailto link, which acts on no app. */
 const actsOnNoApp = new Set(["http:", "mailto:"]);
 
-/** The first link in some Markdown that could act on another app but that Slate does not open. */
 export function unopenedLink(markdown: string): string | undefined {
   return linkUrls(
     unified().use(remarkParse).use(remarkGfm).parse(markdown),
@@ -52,11 +51,15 @@ function linkUrls(node: MarkdownNode): string[] {
 
 type Reference = Extract<ItemSource, { kind: "reference" }>;
 
-/** A source as the web UI gets it: a reference has the link that opens it, or null. */
-export type WebSource =
-  Exclude<ItemSource, Reference> | (Reference & { openUrl: string | null });
+export interface WebReference extends Reference {
+  openUrl: string | null;
+}
 
-export type WebItem = Omit<Item, "sources"> & { sources: WebSource[] };
+export type WebSource = Exclude<ItemSource, Reference> | WebReference;
+
+export interface WebItem extends Omit<Item, "sources"> {
+  sources: WebSource[];
+}
 
 export function webItem(item: Item, home: string): WebItem {
   return {
@@ -69,7 +72,6 @@ export function webItem(item: Item, home: string): WebItem {
   };
 }
 
-/** A full path to a Markdown file, with an optional line and column, then an optional heading. */
 const notePath = /^(~?\/[^#]*?\.md)(?::\d+)*(#.*)?$/i;
 
 function referenceOpenUrl(text: string, home: string): string | null {

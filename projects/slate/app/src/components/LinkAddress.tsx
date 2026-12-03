@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Text } from "@mantine/core";
 
-/** Shows where the link under the pointer, or with focus, goes, as a browser does. */
+/** Lets the user see what a link opens before clicking it, as a browser does. */
 export function LinkAddress() {
   const [address, setAddress] = useState<string>();
 
@@ -57,9 +57,23 @@ export function LinkAddress() {
   );
 }
 
+// Reserved characters stay escaped and each query value is shown on its own, so that an escaped
+// "/", "@" or "&" cannot make the address look like it goes somewhere else.
 function readable(href: string): string {
+  const url = URL.parse(href);
+  if (url === null || url.search === "") {
+    return decoded(href);
+  }
+  const values = [...url.searchParams].map(
+    ([name, value]) => `${name}: ${value}`,
+  );
+  url.search = "";
+  return [decoded(url.href), ...values].join(" · ");
+}
+
+function decoded(href: string): string {
   try {
-    return decodeURIComponent(href);
+    return decodeURI(href);
   } catch {
     return href;
   }
