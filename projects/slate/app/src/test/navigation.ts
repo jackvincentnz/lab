@@ -42,8 +42,8 @@ class FakeNavigation extends EventTarget {
     return { index: this.#index };
   }
 
-  entries(): { url: string }[] {
-    return this.#urls.map((url) => ({ url }));
+  entries(): { url: string; sameDocument: boolean }[] {
+    return this.#urls.map((url) => ({ url, sameDocument: true }));
   }
 }
 

@@ -24,9 +24,10 @@ export function previousEntryIs(href: string): boolean {
   if (navigation === undefined || index < 1) {
     return false;
   }
+  const previous = navigation.entries()[index - 1];
   return (
-    navigation.entries()[index - 1]?.url ===
-    new URL(href, window.location.origin).href
+    previous?.sameDocument === true &&
+    previous.url === new URL(href, window.location.origin).href
   );
 }
 

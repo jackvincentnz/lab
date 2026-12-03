@@ -62,10 +62,12 @@ Back and Forward follow what the user did:
 - A move the app makes on its own replaces the current entry rather than adding one, so Back never
   lands on an address that moves straight on again. That covers `/`, the Copy link address, and
   the item closing after it is deleted or when it leaves the list.
-- The one exception is an item closing on its own when the entry before it already has the address
-  without the item: where the browser has the Navigation API, the app goes back to that entry, so
-  two entries in a row are not alike. Forward then returns to the item's address, which opens a
-  deleted item read-only in Deleted and a moved item in its new view.
+- The one exception is an item in a view closing on its own when the entry before it, from the same
+  page load, already has the address without the item: where the browser has the Navigation API,
+  the app goes back to that entry, so two entries in a row are not alike. Forward then returns to
+  the item's address, which opens a deleted item read-only in Deleted and a moved item in its new
+  view. In search results the app still replaces the entry, because Forward would find the item
+  missing from the results and close it again.
 - Starting a search adds an entry, and typing in it replaces that entry, so Back does not step
   through each keystroke.
 - Clearing a search adds an entry for the view the search started from, so Back returns to the
