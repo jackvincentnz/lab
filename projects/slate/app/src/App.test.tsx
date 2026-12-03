@@ -262,6 +262,21 @@ test("shows a view chosen in the sidebar during a search", async () => {
   expect(await screen.findByText("Nothing delegated.")).toBeInTheDocument();
 });
 
+test("keeps the search when a view opens in a new window", async () => {
+  const user = userEvent.setup();
+  await renderApp(fakeSlateApi());
+  const search = screen.getByRole("searchbox", { name: "Search every item" });
+  await user.type(search, "domain");
+  await screen.findByText(/No items match/);
+
+  fireEvent.click(screen.getByRole("link", { name: "Delegated" }), {
+    metaKey: true,
+  });
+
+  expect(search).toHaveValue("domain");
+  expect(screen.getByText(/No items match/)).toBeInTheDocument();
+});
+
 test("focuses the search with Command K", async () => {
   const user = userEvent.setup();
   await renderApp(fakeSlateApi());

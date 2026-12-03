@@ -2,6 +2,7 @@ import {
   type ComponentPropsWithRef,
   createContext,
   type Dispatch,
+  type MouseEvent,
   type SetStateAction,
   useCallback,
   useContext,
@@ -177,7 +178,10 @@ export function App() {
             params={{ view: name }}
             label={views[name].label}
             active={search === undefined && name === view}
-            onClick={() => {
+            onClick={(event) => {
+              if (opensElsewhere(event)) {
+                return;
+              }
               changeSearch("");
               setNarrowNavOpened(false);
             }}
@@ -228,6 +232,16 @@ export function ViewPage({ view }: ViewPageProps) {
       onOpen={(id) => setOpen({ view, id })}
       onClose={close}
     />
+  );
+}
+
+function opensElsewhere(event: MouseEvent) {
+  return (
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
   );
 }
 
