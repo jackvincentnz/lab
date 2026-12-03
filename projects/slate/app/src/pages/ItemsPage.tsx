@@ -47,10 +47,18 @@ const SLOW_SAVE_MS = 300;
 interface ItemsPageProps {
   view: ViewName;
   search?: string;
-  initialOpenId?: string | undefined;
+  openId: string | undefined;
+  onOpen: (id: string) => void;
+  onClose: (id: string) => void;
 }
 
-export function ItemsPage({ view, search, initialOpenId }: ItemsPageProps) {
+export function ItemsPage({
+  view,
+  search,
+  openId,
+  onOpen,
+  onClose,
+}: ItemsPageProps) {
   const searching = search !== undefined;
   const { label, query, empty } = searching ? searchView(search) : views[view];
   const today = !searching && view === "today";
@@ -86,7 +94,6 @@ export function ItemsPage({ view, search, initialOpenId }: ItemsPageProps) {
   const panel = useResizablePanel();
   const changedElsewhere = isChangedElsewhere(updateItem.error);
   const [deleted, setDeleted] = useState<DeletedItem>();
-  const [openId, setOpenId] = useState(initialOpenId);
   const opened = items.data?.find((item) => item.id === openId);
   const openedChanges = useQuery(
     trpc.listItemChanges.queryOptions(
@@ -98,9 +105,13 @@ export function ItemsPage({ view, search, initialOpenId }: ItemsPageProps) {
       opened === undefined ? skipToken : { id: opened.id },
     ),
   );
-  if (openId !== undefined && items.data !== undefined && !opened) {
-    setOpenId(undefined);
-  }
+  const unlistedOpenId =
+    items.data !== undefined && opened === undefined ? openId : undefined;
+  useEffect(() => {
+    if (unlistedOpenId !== undefined) {
+      onClose(unlistedOpenId);
+    }
+  }, [unlistedOpenId, onClose]);
   useDeletedItemNotice(deleted, {
     disabled,
     restoring: restoreItem.isPending,
@@ -253,7 +264,7 @@ export function ItemsPage({ view, search, initialOpenId }: ItemsPageProps) {
                 openId={opened?.id}
                 onOpen={(item) => {
                   clearSaveError();
-                  setOpenId(item.id);
+                  onOpen(item.id);
                 }}
                 onStatusChange={changeStatus}
                 {...(view === "deleted" && {
@@ -280,7 +291,7 @@ export function ItemsPage({ view, search, initialOpenId }: ItemsPageProps) {
                 }}
                 onOpen={(item) => {
                   clearSaveError();
-                  setOpenId(item.id);
+                  onOpen(item.id);
                 }}
                 onStatusChange={changeStatus}
               />
@@ -307,7 +318,7 @@ export function ItemsPage({ view, search, initialOpenId }: ItemsPageProps) {
           openableIds={items.data?.map((listed) => listed.id)}
           onOpenRelated={(id) => {
             clearSaveError();
-            setOpenId(id);
+            onOpen(id);
           }}
           onRelate={(relatedId) => {
             if (startChange()) {
@@ -325,7 +336,7 @@ export function ItemsPage({ view, search, initialOpenId }: ItemsPageProps) {
           saving={saving}
           onClose={() => {
             clearSaveError();
-            setOpenId(undefined);
+            onClose(opened.id);
           }}
           onRename={(editedFrom, name, callbacks) =>
             saveEdit(editedFrom, { name }, callbacks)
@@ -349,9 +360,7 @@ export function ItemsPage({ view, search, initialOpenId }: ItemsPageProps) {
               { id: opened.id },
               {
                 onSuccess: (item) => {
-                  setOpenId((current) =>
-                    current === item.id ? undefined : current,
-                  );
+                  onClose(item.id);
                   setDeleted({ item, withKeyboard });
                 },
               },

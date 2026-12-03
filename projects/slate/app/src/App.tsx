@@ -41,20 +41,30 @@ export function App() {
   const [narrowNavOpened, setNarrowNavOpened] = useState(false);
   const [searchText, setSearchText] = useState("");
   const [search, setSearch] = useState<string>();
-  const searchLater = useDebouncedCallback(setSearch, SEARCH_DELAY_MS);
+  const searchLater = useDebouncedCallback(showSearch, SEARCH_DELAY_MS);
   const searchRef = useRef<HTMLInputElement>(null);
   useHotkeys([["mod+K", () => searchRef.current?.focus()]], []);
 
   function changeSearch(text: string) {
     setSearchText(text);
-    setOpenId(undefined);
     setLinkedId(undefined);
     if (text.trim() === "") {
       searchLater.cancel();
-      setSearch(undefined);
+      showSearch(undefined);
     } else {
       searchLater(text.trim());
     }
+  }
+
+  function showSearch(next: string | undefined) {
+    if ((next === undefined) !== (search === undefined)) {
+      setOpenId(undefined);
+    }
+    setSearch(next);
+  }
+
+  function closeItem(id: string) {
+    setOpenId((current) => (current === id ? undefined : current));
   }
 
   return (
@@ -126,8 +136,10 @@ export function App() {
               search === undefined && name === view ? "page" : undefined
             }
             onClick={() => {
+              if (name !== view) {
+                setOpenId(undefined);
+              }
               setView(name as ViewName);
-              setOpenId(undefined);
               changeSearch("");
               setNarrowNavOpened(false);
             }}
@@ -141,7 +153,9 @@ export function App() {
               key={search === undefined ? view : "search"}
               view={view}
               search={search}
-              initialOpenId={search === undefined ? openId : undefined}
+              openId={openId}
+              onOpen={setOpenId}
+              onClose={closeItem}
             />
           </ListUpdates>
         ) : (

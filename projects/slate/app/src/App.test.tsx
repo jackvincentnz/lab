@@ -226,6 +226,99 @@ test("shows the view, not the last results, while a new search waits", async () 
   expect(screen.getByText(/Nothing on your slate yet/)).toBeInTheDocument();
 });
 
+async function openPlanTheWeek(user: ReturnType<typeof userEvent.setup>) {
+  await user.click(
+    await screen.findByRole("button", { name: "Open Plan the week" }),
+  );
+}
+
+function itemPanel() {
+  return screen.queryByRole("complementary", { name: "Item details" });
+}
+
+test("keeps an item open while its search changes", async () => {
+  const user = userEvent.setup();
+  const api = fakeSlateApi([item({ name: "Plan the week" })]);
+  render(<App />, { wrapper: withSlateApi(api) });
+  const search = screen.getByRole("searchbox", { name: "Search every item" });
+  await user.type(search, "plan");
+  await screen.findByText(/Search results/);
+  await openPlanTheWeek(user);
+
+  await user.type(search, " week");
+
+  await waitFor(() =>
+    expect(api.listItems).toHaveBeenCalledWith(
+      expect.objectContaining({ search: "plan week" }),
+    ),
+  );
+  expect(itemPanel()).toBeInTheDocument();
+});
+
+test("closes the open item when a search starts", async () => {
+  const user = userEvent.setup();
+  render(<App />, {
+    wrapper: withSlateApi(fakeSlateApi([item({ name: "Plan the week" })])),
+  });
+  await openPlanTheWeek(user);
+
+  await user.type(
+    screen.getByRole("searchbox", { name: "Search every item" }),
+    "plan",
+  );
+
+  await screen.findByText(/Search results/);
+  expect(itemPanel()).not.toBeInTheDocument();
+});
+
+test("returns to the view with no item open when the search is cleared", async () => {
+  const user = userEvent.setup();
+  render(<App />, {
+    wrapper: withSlateApi(fakeSlateApi([item({ name: "Plan the week" })])),
+  });
+  await openPlanTheWeek(user);
+  await user.type(
+    screen.getByRole("searchbox", { name: "Search every item" }),
+    "plan",
+  );
+  await screen.findByText(/Search results/);
+
+  await user.click(screen.getByRole("button", { name: "Clear search" }));
+
+  await waitFor(() =>
+    expect(screen.queryByText(/Search results/)).not.toBeInTheDocument(),
+  );
+  expect(
+    screen.getByRole("button", { name: "Open Plan the week" }),
+  ).toBeInTheDocument();
+  expect(itemPanel()).not.toBeInTheDocument();
+});
+
+test("keeps an item open when its view is chosen again", async () => {
+  const user = userEvent.setup();
+  render(<App />, {
+    wrapper: withSlateApi(fakeSlateApi([item({ name: "Plan the week" })])),
+  });
+  await openPlanTheWeek(user);
+
+  await user.click(screen.getByRole("button", { name: "Today" }));
+
+  expect(itemPanel()).toBeInTheDocument();
+});
+
+test("closes the open item when another view is chosen", async () => {
+  const user = userEvent.setup();
+  render(<App />, {
+    wrapper: withSlateApi(fakeSlateApi([item({ name: "Plan the week" })])),
+  });
+  await openPlanTheWeek(user);
+
+  await user.click(screen.getByRole("button", { name: "Delegated" }));
+
+  await screen.findByRole("heading", { name: "Delegated" });
+  expect(itemPanel()).not.toBeInTheDocument();
+});
+
 test("focuses the search with Command K from another text box", async () => {
   const user = userEvent.setup();
   render(<App />, { wrapper: withSlateApi(fakeSlateApi()) });
