@@ -19,6 +19,9 @@ function renderLinks() {
       <a href="obsidian://open?vault=a%26file%3Db">Vault</a>
       <a href="obsidian://open?file=x%20%C2%B7%20path%3A%20%2Fgood.md">File</a>
       <a href="obsidian://open?vault=notes&file=C++">Plus</a>
+      <a href="obsidian://open?file=x%20%CE%87%20path%3A%20%2Fgood.md">
+        Teleia
+      </a>
       <p>Not a link</p>
       <LinkAddress />
     </>,
@@ -61,6 +64,7 @@ describe("LinkAddress", () => {
     ["Vault", "obsidian://open · vault: a&file=b"],
     ["File", "obsidian://open · file: x %C2%B7 path: /good.md"],
     ["Plus", "obsidian://open · vault: notes · file: C++"],
+    ["Teleia", "obsidian://open · file: x %CE%87 path: /good.md"],
   ])("shows where the %s link really goes", async (name, shown) => {
     const user = userEvent.setup();
     renderLinks();

@@ -22,19 +22,19 @@ It is a personal view. A team backlog tool such as Jira still owns the team's wo
 
 ## An item
 
-| Field       | Meaning                                                                                                                                                                                         |
-| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Name        | What the work is.                                                                                                                                                                               |
-| Description | Context that belongs with it, such as notes, links or why it matters. Markdown.                                                                                                                 |
-| Sources     | Where it came from, such as the agent session that captured it: https links or references such as a file path, each with a label. A Claude Desktop session or a Markdown note opens in its app. |
-| Related     | Other Slate items it relates to, shown on both items, whatever their status.                                                                                                                    |
-| Status      | To do, in progress, done, deferred, won't do, or delegated. The list leaves out the last three.                                                                                                 |
-| Rank        | Its place in the one global priority order.                                                                                                                                                     |
-| Created     | When it was added.                                                                                                                                                                              |
-| Updated     | When it was last changed.                                                                                                                                                                       |
-| Done        | When it was marked done. The list shows a done item only on that day.                                                                                                                           |
-| Due         | The day it is due, if any. The list shows how close it is until it is done or won't do.                                                                                                         |
-| History     | What changed, who changed it, and when.                                                                                                                                                         |
+| Field       | Meaning                                                                                                                                                                                                                                              |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Name        | What the work is.                                                                                                                                                                                                                                    |
+| Description | Context that belongs with it, such as notes, links or why it matters. Markdown. Links open when they go to a web page, a Claude Desktop session or a note in Obsidian; a link to any other app is refused.                                           |
+| Sources     | Where it came from, such as the agent session that captured it: https links or references such as a file path, each with a label. A Claude Desktop session, an Obsidian link, or a full path to a Markdown file opens in Claude Desktop or Obsidian. |
+| Related     | Other Slate items it relates to, shown on both items, whatever their status.                                                                                                                                                                         |
+| Status      | To do, in progress, done, deferred, won't do, or delegated. The list leaves out the last three.                                                                                                                                                      |
+| Rank        | Its place in the one global priority order.                                                                                                                                                                                                          |
+| Created     | When it was added.                                                                                                                                                                                                                                   |
+| Updated     | When it was last changed.                                                                                                                                                                                                                            |
+| Done        | When it was marked done. The list shows a done item only on that day.                                                                                                                                                                                |
+| Due         | The day it is due, if any. The list shows how close it is until it is done or won't do.                                                                                                                                                              |
+| History     | What changed, who changed it, and when.                                                                                                                                                                                                              |
 
 ## Non-goals
 
