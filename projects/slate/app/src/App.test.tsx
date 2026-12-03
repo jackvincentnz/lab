@@ -390,8 +390,9 @@ test("closes the open item when another view is chosen", async () => {
 test("shows no item open on returning with Forward to a view that Back left", async () => {
   const user = userEvent.setup();
   const api = fakeSlateApi();
+  const plan = item({ name: "Plan the week" });
   api.listItems.mockImplementation((input) =>
-    Promise.resolve(input?.statuses ? [] : [item({ name: "Plan the week" })]),
+    Promise.resolve(input?.statuses ? [] : [plan]),
   );
   const history = await renderApp(api, "/items/delegated");
   await user.click(screen.getByRole("link", { name: "Today" }));
