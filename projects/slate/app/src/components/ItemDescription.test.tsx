@@ -70,6 +70,8 @@ describe("ItemDescription", () => {
   });
 
   it.each([
+    "http://example.com/docs",
+    "mailto:ops@example.com",
     "claude://example/session",
     "obsidian://open?vault=notes&file=daily%2F2026-11-27",
   ])("links to %s, which Slate opens", (url) => {
@@ -80,14 +82,15 @@ describe("ItemDescription", () => {
     expect(link).toHaveAttribute("href", url);
   });
 
-  it("links to no other app's link, which may act in that app", () => {
-    renderDescription(
-      item({ description: "Write [a note](obsidian://new?file=Inbox)" }),
-    );
+  it.each([
+    "obsidian://new?file=Inbox",
+    "notes/plan.md",
+    "xmpp:ops@example.com",
+  ])("shows a link to %s, which Slate does not open, as text", (url) => {
+    renderDescription(item({ description: `See [the source](${url})` }));
 
-    const link = screen.getByText("a note").closest("a");
-
-    expect(link).toHaveAttribute("href", "");
+    expect(screen.getByText("See the source")).toBeInTheDocument();
+    expect(screen.queryByRole("link")).not.toBeInTheDocument();
   });
 
   it("leaves out raw HTML", () => {
@@ -133,7 +136,7 @@ describe("ItemDescription", () => {
     expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
     expect(
       screen.getByText(
-        "Give a description whose links Slate opens: https://, claude:// or obsidian://open links. Put obsidian://new?file=Inbox in backticks to keep it as text",
+        "Give a description whose links Slate opens: web, email, claude:// or obsidian://open links. Put obsidian://new?file=Inbox in backticks to keep it as text",
       ),
     ).toBeInTheDocument();
   });

@@ -69,7 +69,7 @@ describe("addItemInput", () => {
     const result = addItemInput.safeParse({ name: "Plan", description });
 
     expect(result.error?.issues[0]?.message).toBe(
-      `Give a description whose links Slate opens: https://, claude:// or obsidian://open links. Put ${link} in backticks to keep it as text`,
+      `Give a description whose links Slate opens: web, email, claude:// or obsidian://open links. Put ${link} in backticks to keep it as text`,
     );
   });
 
