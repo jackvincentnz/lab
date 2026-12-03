@@ -45,7 +45,7 @@ then.
   instance, so each test builds its own router on memory history. Front-end tests share modules
   across files, as [front-end tests in Bazel](frontend-tests-in-bazel.md) describes.
 
-Slate's addresses are:
+Slate's addresses, which it adopts one step at a time, are:
 
 | Address                       | Shows                                                                         |
 | ----------------------------- | ----------------------------------------------------------------------------- |
@@ -72,7 +72,7 @@ whether there is an entry to go back or forward to, so each button can be disabl
 the history. The History API cannot tell.
 
 This accepts two routers in the repository until Mops and WIDE move, and route trees assembled by
-hand, which TanStack's file-based examples do not show. Links of the earlier form `/?item=<id>`
+hand. Links of the earlier form `/?item=<id>`
 stop working once an item opens from its address.
 
 ## Consequences

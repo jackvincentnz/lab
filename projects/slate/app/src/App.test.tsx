@@ -89,7 +89,7 @@ test("shows the address of the view chosen in the sidebar", async () => {
   expect(history.location.href).toBe("/items/wont-do");
 });
 
-test("shows the view in the address", async () => {
+test("shows the view at its address", async () => {
   await renderApp(fakeSlateApi(), "/items/wont-do");
 
   expect(
@@ -372,7 +372,7 @@ test("closes the open item when another view is chosen", async () => {
   expect(itemPanel()).not.toBeInTheDocument();
 });
 
-test("closes the open item when Back leaves its view", async () => {
+test("shows no item open on returning with Forward to a view that Back left", async () => {
   const user = userEvent.setup();
   const api = fakeSlateApi();
   api.listItems.mockImplementation((input) =>
