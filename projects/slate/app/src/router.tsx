@@ -10,6 +10,7 @@ import {
   createTRPCOptionsProxy,
   type TRPCOptionsProxy,
 } from "@trpc/tanstack-react-query";
+import { useCallback } from "react";
 import { z } from "zod";
 import type { SlateRouter } from "../../service/src/router.js";
 import type { SlateClient } from "./api";
@@ -37,20 +38,36 @@ const textSearch = itemSearch.extend({
   q: z.string().trim().min(1).max(MAX_SEARCH_LENGTH).catch(""),
 });
 
-type ChangeOpenItem = (item: string | undefined, replace: boolean) => void;
+type ItemSearch = z.infer<typeof itemSearch>;
 
-function openItemHandlers(openId: string | undefined, change: ChangeOpenItem) {
-  function close(id: string, replace: boolean) {
-    if (id === openId) {
-      change(undefined, replace);
-    }
-  }
+type SearchUpdate = <Search extends ItemSearch>(previous: Search) => Search;
+
+type ChangeOpenItem = (update: SearchUpdate, replace: boolean) => void;
+
+function withItem(id: string): SearchUpdate {
+  return (previous) => ({ ...previous, item: id });
+}
+
+// Another item may open before this navigation lands, so the check reads the address then.
+function withoutItem(id: string): SearchUpdate {
+  return (previous) =>
+    previous.item === id ? { ...previous, item: undefined } : previous;
+}
+
+function useOpenItemHandlers(
+  openId: string | undefined,
+  change: ChangeOpenItem,
+) {
+  const onItemGone = useCallback(
+    (id: string) => change(withoutItem(id), true),
+    [change],
+  );
 
   return {
     openId,
-    onOpen: (id: string) => change(id, false),
-    onClose: (id: string) => close(id, false),
-    onItemGone: (id: string) => close(id, true),
+    onOpen: (id: string) => change(withItem(id), false),
+    onClose: (id: string) => change(withoutItem(id), false),
+    onItemGone,
   };
 }
 
@@ -115,18 +132,13 @@ export function createSlateRouter({
       const { view } = viewRoute.useParams();
       const { item } = viewRoute.useSearch();
       const navigate = viewRoute.useNavigate();
-
-      return (
-        <ItemsPage
-          key={view}
-          view={view}
-          {...openItemHandlers(
-            item,
-            (next, replace) =>
-              void navigate({ search: { item: next }, replace }),
-          )}
-        />
+      const change = useCallback<ChangeOpenItem>(
+        (update, replace) => void navigate({ search: update, replace }),
+        [navigate],
       );
+      const handlers = useOpenItemHandlers(item, change);
+
+      return <ItemsPage key={view} view={view} {...handlers} />;
     },
   });
 
@@ -146,22 +158,18 @@ export function createSlateRouter({
     component: function SearchRoute() {
       const { q, item } = searchRoute.useSearch();
       const navigate = searchRoute.useNavigate();
-
-      return (
-        <ItemsPage
-          view="today"
-          search={q}
-          {...openItemHandlers(
-            item,
-            (next, replace) =>
-              void navigate({
-                search: (previous) => ({ ...previous, item: next }),
-                state: (previous) => previous,
-                replace,
-              }),
-          )}
-        />
+      const change = useCallback<ChangeOpenItem>(
+        (update, replace) =>
+          void navigate({
+            search: update,
+            state: (previous) => previous,
+            replace,
+          }),
+        [navigate],
       );
+      const handlers = useOpenItemHandlers(item, change);
+
+      return <ItemsPage view="today" search={q} {...handlers} />;
     },
   });
 
