@@ -271,7 +271,7 @@ export function ItemsPage({
                   onOpen(item.id);
                 }}
                 onStatusChange={changeStatus}
-                {...(view === "deleted" && {
+                {...(showsDeleted && {
                   onRestore: (item: Item) => {
                     if (!startChange()) {
                       return;

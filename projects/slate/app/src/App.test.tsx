@@ -418,6 +418,36 @@ test("returns to the view a search started from after visiting another view", as
   expect(await screen.findByText("Nothing deferred.")).toBeInTheDocument();
 });
 
+test("returns to the view an earlier search started from when it is cleared", async () => {
+  const user = userEvent.setup();
+  const history = await renderApp(fakeSlateApi(), "/items/deferred");
+  await user.type(searchBox(), "domain");
+  await screen.findByText("No items match “domain”.");
+  await user.click(screen.getByRole("link", { name: "Done" }));
+  await user.type(searchBox(), "zebra");
+  await screen.findByText("No items match “zebra”.");
+  act(() => history.go(-2));
+  await screen.findByText("No items match “domain”.");
+
+  await user.click(screen.getByRole("button", { name: "Clear search" }));
+
+  expect(await screen.findByText("Nothing deferred.")).toBeInTheDocument();
+});
+
+test("stays on a view left by Back while its first search waits", async () => {
+  const user = userEvent.setup();
+  const history = await renderApp(fakeSlateApi(), "/items/deferred");
+  await user.click(screen.getByRole("link", { name: "Done" }));
+  await screen.findByText("Nothing done yet.");
+  await user.type(searchBox(), "domain");
+
+  act(() => history.back());
+
+  expect(await screen.findByText("Nothing deferred.")).toBeInTheDocument();
+  await act(() => new Promise((resolve) => setTimeout(resolve, 300)));
+  expect(history.location.href).toBe("/items/deferred");
+});
+
 test("shows the search in the address", async () => {
   await renderApp(fakeSlateApi(), "/items/search?q=domain");
 
