@@ -22,6 +22,8 @@ js_run_binary(
     srcs = [
         "bundle.config.ts",
         ":src_ts",
+        # Vite loads a `.ts` config as an ES module only under a `"type": "module"` package.json.
+        "//:package_json",
         "//:node_modules/vite",
     ],
     outs = ["bundle/server.mjs"],
