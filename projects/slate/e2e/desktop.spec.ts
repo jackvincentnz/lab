@@ -39,9 +39,9 @@ test("goes back and forward between an open item and the list", async ({
   const details = window.getByRole("complementary", { name: "Item details" });
   await window.getByText("Plan the week").click();
   await expect(details).toBeVisible();
-
   await window.getByRole("button", { name: "Back" }).click();
   await expect(details).toBeHidden();
+
   await window.getByRole("button", { name: "Forward" }).click();
 
   await expect(details).toBeVisible();

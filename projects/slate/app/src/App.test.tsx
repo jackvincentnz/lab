@@ -22,8 +22,19 @@ import {
   item,
 } from "./test/fakes";
 
-function startApp(api: FakeSlateApi, path: string) {
+interface AppOptions {
+  path?: string;
+  navigationApi?: boolean;
+}
+
+function startApp(
+  api: FakeSlateApi,
+  { path = "/", navigationApi = false }: AppOptions = {},
+) {
   const history = createMemoryHistory({ initialEntries: [path] });
+  if (navigationApi) {
+    installFakeNavigation(history);
+  }
   const clients = fakeSlateClients(api);
   const router = createSlateRouter({ history, ...clients });
   render(
@@ -35,21 +46,13 @@ function startApp(api: FakeSlateApi, path: string) {
 }
 
 async function renderApp(api: FakeSlateApi, path = "/") {
-  const { history, router } = startApp(api, path);
+  const { history, router } = startApp(api, { path });
   await act(() => router.load());
   return history;
 }
 
 async function renderAppInBrowserHistory(api: FakeSlateApi, path = "/") {
-  const history = createMemoryHistory({ initialEntries: [path] });
-  installFakeNavigation(history);
-  const clients = fakeSlateClients(api);
-  const router = createSlateRouter({ history, ...clients });
-  render(
-    <SlateProvider {...clients}>
-      <RouterProvider router={router} />
-    </SlateProvider>,
-  );
+  const { history, router } = startApp(api, { path, navigationApi: true });
   await act(() => router.load());
   return history;
 }
@@ -194,17 +197,28 @@ test("goes forward again with Forward", async () => {
   expect(forwardButton()).toBeDisabled();
 });
 
-test("goes back and forward with Command [ and ] from the search box", async () => {
+test("goes back with Command [ from the search box", async () => {
   const user = userEvent.setup();
   await renderAppInBrowserHistory(fakeSlateApi());
   await user.click(screen.getByRole("link", { name: "Delegated" }));
   await screen.findByText("Nothing delegated.");
-  await user.click(
-    screen.getByRole("searchbox", { name: "Search every item" }),
-  );
+  await user.click(searchBox());
 
   await user.keyboard("{Meta>}[[{/Meta}");
+
+  expect(
+    await screen.findByText(/Nothing on your slate yet/),
+  ).toBeInTheDocument();
+});
+
+test("goes forward with Command ] from the search box", async () => {
+  const user = userEvent.setup();
+  await renderAppInBrowserHistory(fakeSlateApi());
+  await user.click(screen.getByRole("link", { name: "Delegated" }));
+  await user.click(backButton());
   await screen.findByText(/Nothing on your slate yet/);
+  await user.click(searchBox());
+
   await user.keyboard("{Meta>}]{/Meta}");
 
   expect(await screen.findByText("Nothing delegated.")).toBeInTheDocument();
@@ -215,6 +229,19 @@ test("offers Back and Forward when the browser cannot tell where history ends", 
 
   expect(backButton()).toBeEnabled();
   expect(forwardButton()).toBeEnabled();
+});
+
+test("goes back with Back when the browser cannot tell where history ends", async () => {
+  const user = userEvent.setup();
+  await renderApp(fakeSlateApi());
+  await user.click(screen.getByRole("link", { name: "Delegated" }));
+  await screen.findByText("Nothing delegated.");
+
+  await user.click(backButton());
+
+  expect(
+    await screen.findByText(/Nothing on your slate yet/),
+  ).toBeInTheDocument();
 });
 
 test("goes back rather than repeating an address when an open item is deleted", async () => {
@@ -968,7 +995,7 @@ function findLinkedItemSlowly() {
 
 test("shows the view chosen while a linked item is still being found", async () => {
   const user = userEvent.setup();
-  startApp(findLinkedItemSlowly(), linkTo(crypto.randomUUID()));
+  startApp(findLinkedItemSlowly(), { path: linkTo(crypto.randomUUID()) });
 
   await user.click(await screen.findByRole("link", { name: "Deferred" }));
 
@@ -977,7 +1004,7 @@ test("shows the view chosen while a linked item is still being found", async () 
 
 test("shows a search made while a linked item is still being found", async () => {
   const user = userEvent.setup();
-  startApp(findLinkedItemSlowly(), linkTo(crypto.randomUUID()));
+  startApp(findLinkedItemSlowly(), { path: linkTo(crypto.randomUUID()) });
 
   await user.type(
     await screen.findByRole("searchbox", { name: "Search every item" }),

@@ -25,9 +25,6 @@ class FakeNavigation extends EventTarget {
         case "FORWARD":
           this.#index += 1;
           break;
-        case "GO":
-          this.#index += action.index;
-          break;
       }
       this.dispatchEvent(new Event("currententrychange"));
     });
