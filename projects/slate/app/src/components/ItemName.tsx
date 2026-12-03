@@ -13,6 +13,7 @@ import { useItemDraft, type SaveDraft } from "./useItemDraft";
 
 interface ItemNameProps {
   item: Item;
+  readOnly: boolean;
   disabled: boolean;
   saving: boolean;
   onRename: SaveDraft;
@@ -21,6 +22,7 @@ interface ItemNameProps {
 
 export function ItemName({
   item,
+  readOnly,
   disabled,
   saving,
   onRename,
@@ -42,6 +44,14 @@ export function ItemName({
       onRenameCancel();
       cancel();
     }
+  }
+
+  if (readOnly) {
+    return (
+      <Title order={2} size="h3">
+        {item.name}
+      </Title>
+    );
   }
 
   if (draft === undefined) {

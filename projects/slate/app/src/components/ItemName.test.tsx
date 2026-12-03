@@ -24,7 +24,7 @@ function renderName(shownItem: Item = item({ name: "Plan the week" })) {
     onRenameCancel: vi.fn<ItemNameProps["onRenameCancel"]>(),
   };
   const name = (shown: Item, state: ChangeState) => (
-    <ItemName item={shown} {...state} {...handlers} />
+    <ItemName item={shown} readOnly={false} {...state} {...handlers} />
   );
   const { rerender } = render(name(shownItem, idle));
   return {

@@ -18,6 +18,7 @@ interface RelatedItemsProps {
   related: Item[];
   candidates: Item[];
   openableIds: string[];
+  readOnly: boolean;
   disabled: boolean;
   onOpen(id: string): void;
   onRelate(relatedId: string): void;
@@ -28,6 +29,7 @@ export function RelatedItems({
   related,
   candidates,
   openableIds,
+  readOnly,
   disabled,
   onOpen,
   onRelate,
@@ -35,6 +37,10 @@ export function RelatedItems({
 }: RelatedItemsProps) {
   const [search, setSearch] = useState("");
   const [opened, setOpened] = useState(false);
+
+  if (readOnly && related.length === 0) {
+    return null;
+  }
 
   return (
     <Stack gap="xs">
@@ -59,43 +65,47 @@ export function RelatedItems({
               {relatedItem.name}
             </Anchor>
           )}
-          <ActionIcon
-            variant="subtle"
-            color="gray"
-            size="sm"
-            aria-label={`Remove ${relatedItem.name} from related items`}
-            disabled={disabled}
-            onClick={() => onUnrelate(relatedItem.id)}
-          >
-            <IconX size={14} />
-          </ActionIcon>
+          {!readOnly && (
+            <ActionIcon
+              variant="subtle"
+              color="gray"
+              size="sm"
+              aria-label={`Remove ${relatedItem.name} from related items`}
+              disabled={disabled}
+              onClick={() => onUnrelate(relatedItem.id)}
+            >
+              <IconX size={14} />
+            </ActionIcon>
+          )}
         </Group>
       ))}
-      <Box onKeyDownCapture={claimEscapeWhileOpen(opened)}>
-        <Select
-          aria-label="Add a related item"
-          placeholder="Add a related item"
-          size="xs"
-          searchable
-          selectFirstOptionOnChange
-          searchValue={search}
-          onSearchChange={setSearch}
-          value={null}
-          onDropdownOpen={() => setOpened(true)}
-          onDropdownClose={() => setOpened(false)}
-          disabled={disabled}
-          data={candidates.map((candidate) => ({
-            value: candidate.id,
-            label: candidate.name,
-          }))}
-          onChange={(relatedId) => {
-            if (relatedId !== null) {
-              setSearch("");
-              onRelate(relatedId);
-            }
-          }}
-        />
-      </Box>
+      {!readOnly && (
+        <Box onKeyDownCapture={claimEscapeWhileOpen(opened)}>
+          <Select
+            aria-label="Add a related item"
+            placeholder="Add a related item"
+            size="xs"
+            searchable
+            selectFirstOptionOnChange
+            searchValue={search}
+            onSearchChange={setSearch}
+            value={null}
+            onDropdownOpen={() => setOpened(true)}
+            onDropdownClose={() => setOpened(false)}
+            disabled={disabled}
+            data={candidates.map((candidate) => ({
+              value: candidate.id,
+              label: candidate.name,
+            }))}
+            onChange={(relatedId) => {
+              if (relatedId !== null) {
+                setSearch("");
+                onRelate(relatedId);
+              }
+            }}
+          />
+        </Box>
+      )}
     </Stack>
   );
 }

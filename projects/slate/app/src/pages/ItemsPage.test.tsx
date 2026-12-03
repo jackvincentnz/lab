@@ -1934,6 +1934,47 @@ describe("ItemsPage in another view", () => {
     expect(api.restoreItem).toHaveBeenCalledWith({ id: deleted.id });
     expect(await screen.findByText("Nothing deleted.")).toBeInTheDocument();
   });
+
+  it("opens a deleted item read-only from its row", async () => {
+    const user = userEvent.setup();
+    render(<ItemsPage view="deleted" />, {
+      wrapper: withSlateApi(
+        fakeSlateApi([item({ name: "Try weekly digests" })]),
+      ),
+    });
+
+    const panel = await openItem(user, "Try weekly digests");
+
+    expect(
+      within(panel).getByRole("heading", { name: "Try weekly digests" }),
+    ).toBeInTheDocument();
+    expect(
+      within(panel).queryByRole("button", {
+        name: "Delete Try weekly digests",
+      }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("opens a linked deleted item read-only with its related items", async () => {
+    const deleted = item({ name: "Try weekly digests" });
+    const api = fakeSlateApi([deleted]);
+    api.listRelatedItems.mockResolvedValue([item({ name: "Plan the week" })]);
+
+    render(<ItemsPage view="deleted" initialOpenId={deleted.id} />, {
+      wrapper: withSlateApi(api),
+    });
+
+    const panel = await screen.findByRole("complementary", {
+      name: "Item details",
+    });
+    expect(await within(panel).findByText("Plan the week")).toBeInTheDocument();
+    expect(api.listRelatedItems).toHaveBeenCalledWith({ id: deleted.id });
+    expect(
+      within(panel).queryByRole("button", {
+        name: "Delete Try weekly digests",
+      }),
+    ).not.toBeInTheDocument();
+  });
 });
 
 describe("ItemsPage with a search", () => {

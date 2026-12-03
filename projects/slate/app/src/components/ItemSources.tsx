@@ -25,6 +25,7 @@ export type SourcesChange = Pick<
 
 interface ItemSourcesProps {
   item: Item;
+  readOnly: boolean;
   disabled: boolean;
   saving: boolean;
   onSourcesChange: SaveDraft<SourcesChange>;
@@ -54,6 +55,22 @@ export function ItemSources(props: ItemSourcesProps) {
       addForm.current?.querySelector("input")?.focus();
     }
   }
+
+  if (props.readOnly) {
+    return (
+      props.item.sources.length > 0 && (
+        <Stack gap="xs">
+          <Title order={3} size="xs" c="dimmed" tt="uppercase">
+            Sources
+          </Title>
+          {props.item.sources.map((source) => (
+            <SourceView key={source.id} source={source} />
+          ))}
+        </Stack>
+      )
+    );
+  }
+
   return (
     <Stack gap="xs">
       <Title order={3} size="xs" c="dimmed" tt="uppercase">

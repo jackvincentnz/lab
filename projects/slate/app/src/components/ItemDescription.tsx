@@ -15,6 +15,7 @@ import { useItemDraft, type SaveDraft } from "./useItemDraft";
 
 interface ItemDescriptionProps {
   item: Item;
+  readOnly: boolean;
   disabled: boolean;
   saving: boolean;
   onDescribe: SaveDraft;
@@ -23,6 +24,7 @@ interface ItemDescriptionProps {
 
 export function ItemDescription({
   item,
+  readOnly,
   disabled,
   saving,
   onDescribe,
@@ -60,6 +62,19 @@ export function ItemDescription({
         button.focus();
       }
     }
+  }
+
+  if (readOnly) {
+    return (
+      item.description !== "" && (
+        <Stack gap="xs">
+          <Title order={3} size="xs" c="dimmed" tt="uppercase">
+            Description
+          </Title>
+          <Description markdown={item.description} />
+        </Stack>
+      )
+    );
   }
 
   if (draft === undefined) {

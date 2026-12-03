@@ -147,7 +147,7 @@ const tools = {
       {
         title: "List related items",
         description:
-          "List the items related to an item on the user's Slate list, in priority order and whatever their status, using its id from list_items. Each has the fields list_items describes, such as status and dueDate. A deleted item is left out while it is deleted, and comes back with its relations when restored.",
+          "List the items related to an item on the user's Slate list, in priority order and whatever their status, using its id from list_items. A deleted item keeps its relations, so this lists a deleted item's related items too. Each has the fields list_items describes, such as status and dueDate. A related item that is deleted is left out while it is deleted, and comes back with its relations when restored.",
         inputSchema: listRelatedItems.input,
       },
       (input) => replyIfFound(listRelatedItems.run(store, input), [input.id]),

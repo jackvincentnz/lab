@@ -523,7 +523,7 @@ export class ItemStore {
   }
 
   related(id: string): Item[] | undefined {
-    if (!this.#find(id)) {
+    if (!this.get(id)) {
       return undefined;
     }
 

@@ -45,6 +45,8 @@ export function ViewList({
           key={item.id}
           item={item}
           disabled={disabled}
+          open={item.id === openId}
+          onOpen={() => onOpen(item)}
           onRestore={() => onRestore(item)}
         />
       ),

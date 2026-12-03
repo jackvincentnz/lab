@@ -6,10 +6,12 @@ import type { Item, ItemChange, ItemStatus } from "../api";
 import classes from "./ItemPanel.module.css";
 import { ItemChanges } from "./ItemChanges";
 import { ItemDescription } from "./ItemDescription";
+import { DueBadge } from "./DueBadge";
 import { ItemDueDate } from "./ItemDueDate";
 import { RelatedItems } from "./RelatedItems";
 import { ItemName } from "./ItemName";
 import { ItemSources, type SourcesChange } from "./ItemSources";
+import { StatusBadge } from "./StatusBadge";
 import { StatusMenu } from "./StatusMenu";
 import type { SaveDraft } from "./useItemDraft";
 
@@ -24,6 +26,7 @@ interface ItemPanelProps {
   onRelate(relatedId: string): void;
   onUnrelate(relatedId: string): void;
   width: number;
+  readOnly: boolean;
   disabled: boolean;
   saving: boolean;
   onClose(): void;
@@ -49,6 +52,7 @@ export function ItemPanel({
   onRelate,
   onUnrelate,
   width,
+  readOnly,
   disabled,
   saving,
   onClose,
@@ -104,18 +108,27 @@ export function ItemPanel({
     >
       <Stack flex={1}>
         <Group justify="space-between" wrap="nowrap">
-          <Group gap="xs" wrap="nowrap">
-            <StatusMenu
-              status={item.status}
-              disabled={disabled}
-              onChange={onStatusChange}
-            />
-            <ItemDueDate
-              dueDate={item.dueDate}
-              disabled={disabled}
-              onChange={onDueDateChange}
-            />
-          </Group>
+          {readOnly ? (
+            <Group gap="xs" wrap="nowrap">
+              <StatusBadge status={item.status} />
+              {item.dueDate !== null && (
+                <DueBadge dueDate={item.dueDate} now={new Date()} />
+              )}
+            </Group>
+          ) : (
+            <Group gap="xs" wrap="nowrap">
+              <StatusMenu
+                status={item.status}
+                disabled={disabled}
+                onChange={onStatusChange}
+              />
+              <ItemDueDate
+                dueDate={item.dueDate}
+                disabled={disabled}
+                onChange={onDueDateChange}
+              />
+            </Group>
+          )}
           <Group gap="xs" wrap="nowrap">
             <CopyLinkButton key={link} link={link} />
             <ActionIcon
@@ -131,6 +144,7 @@ export function ItemPanel({
         <ItemName
           key={item.id}
           item={item}
+          readOnly={readOnly}
           disabled={disabled}
           saving={saving}
           onRename={onRename}
@@ -139,6 +153,7 @@ export function ItemPanel({
         <ItemDescription
           key={`${item.id}-description`}
           item={item}
+          readOnly={readOnly}
           disabled={disabled}
           saving={saving}
           onDescribe={onDescribe}
@@ -147,6 +162,7 @@ export function ItemPanel({
         <ItemSources
           key={`${item.id}-sources`}
           item={item}
+          readOnly={readOnly}
           disabled={disabled}
           saving={saving}
           onSourcesChange={onSourcesChange}
@@ -156,24 +172,27 @@ export function ItemPanel({
           related={related}
           candidates={relatedCandidates}
           openableIds={openableIds}
+          readOnly={readOnly}
           disabled={disabled}
           onOpen={onOpenRelated}
           onRelate={onRelate}
           onUnrelate={onUnrelate}
         />
         <ItemChanges changes={changes} />
-        <Group mt="auto">
-          <Button
-            variant="outline"
-            color="red"
-            aria-label={`Delete ${item.name}`}
-            disabled={disabled}
-            // A click from Enter or Space has no click count.
-            onClick={(event) => onDelete(event.detail === 0)}
-          >
-            Delete
-          </Button>
-        </Group>
+        {!readOnly && (
+          <Group mt="auto">
+            <Button
+              variant="outline"
+              color="red"
+              aria-label={`Delete ${item.name}`}
+              disabled={disabled}
+              // A click from Enter or Space has no click count.
+              onClick={(event) => onDelete(event.detail === 0)}
+            >
+              Delete
+            </Button>
+          </Group>
+        )}
       </Stack>
     </Box>
   );

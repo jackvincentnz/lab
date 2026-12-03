@@ -154,21 +154,39 @@ export function ItemRow({
 interface DeletedItemRowProps {
   item: Item;
   disabled: boolean;
+  open: boolean;
+  onOpen(): void;
   onRestore(): void;
 }
 
 export function DeletedItemRow({
   item,
   disabled,
+  open,
+  onOpen,
   onRestore,
 }: DeletedItemRowProps) {
   return (
     <List.Item>
-      <Group className={classes["row"]} wrap="nowrap" gap="sm" px="sm">
-        <Text span flex={1} size="sm" fw={500} className={classes["name"]}>
-          {item.name}
-        </Text>
+      <Group
+        className={classes["row"]}
+        mod={{ open }}
+        wrap="nowrap"
+        gap="sm"
+        px="sm"
+      >
+        <UnstyledButton
+          className={classes["open"]}
+          aria-label={`Open ${item.name}`}
+          aria-expanded={open}
+          onClick={onOpen}
+        >
+          <Text span flex={1} size="sm" fw={500}>
+            {item.name}
+          </Text>
+        </UnstyledButton>
         <Button
+          className={classes["control"]}
           variant="default"
           size="compact-sm"
           aria-label={`Restore ${item.name}`}
