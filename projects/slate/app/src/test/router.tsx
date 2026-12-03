@@ -6,7 +6,7 @@ import {
   RouterContextProvider,
 } from "@tanstack/react-router";
 
-// Gives links a router without rendering routes, which happens only after the router loads.
+// Rendering routes waits for the router to load, which would make every component test wait.
 export function TestRouterContext({ children }: PropsWithChildren) {
   const [router] = useState(() =>
     createRouter({
