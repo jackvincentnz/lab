@@ -67,8 +67,9 @@ the page itself, or names a folder without a published README.
   cases, so that a reader can follow it without working at it.
 - Update every doc statement about behavior you change in the same PR, so that
   the docs stay true.
-- State goals and behavior in the user's terms, not the rules or configuration
-  that implement them, so that docs stay true when the implementation changes.
+- State goals and behavior in the user's terms, not the rules, configuration, or
+  list of cases that implement them, so that docs stay true when the
+  implementation changes.
 - Link to the document that owns a topic instead of repeating it, so that each
   fact has one place to update.
 - Describe the current state, without change history or completed work, so that
