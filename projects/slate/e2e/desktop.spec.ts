@@ -30,6 +30,23 @@ test("lists an item added in the web UI", async ({ window }) => {
   await expect(items).toContainText("Plan the week");
 });
 
+test("goes back and forward between an open item and the list", async ({
+  window,
+}) => {
+  const name = window.getByRole("textbox", { name: "New item" });
+  await name.fill("Plan the week");
+  await name.press("Enter");
+  const details = window.getByRole("complementary", { name: "Item details" });
+  await window.getByText("Plan the week").click();
+  await expect(details).toBeVisible();
+  await window.getByRole("button", { name: "Back" }).click();
+  await expect(details).toBeHidden();
+
+  await window.getByRole("button", { name: "Forward" }).click();
+
+  await expect(details).toBeVisible();
+});
+
 test("stops every process it started on quit", async ({ slate }) => {
   const main = slate.process();
   const processes = await slate.evaluate(({ app }) => app.getAppMetrics());
