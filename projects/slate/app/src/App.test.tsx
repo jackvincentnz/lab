@@ -387,6 +387,37 @@ test("shows a search again on Back after it is cleared", async () => {
   expect(searchBox()).toHaveValue("domain");
 });
 
+test("leaves a search on Back while a change to it waits", async () => {
+  const user = userEvent.setup();
+  const history = await renderApp(fakeSlateApi());
+  await user.type(searchBox(), "dom");
+  await screen.findByText("No items match “dom”.");
+  await user.type(searchBox(), "ain");
+
+  act(() => history.back());
+
+  expect(
+    await screen.findByText(/Nothing on your slate yet/),
+  ).toBeInTheDocument();
+  await act(() => new Promise((resolve) => setTimeout(resolve, 300)));
+  expect(history.location.href).toBe("/items/today");
+});
+
+test("returns to the view a search started from after visiting another view", async () => {
+  const user = userEvent.setup();
+  const history = await renderApp(fakeSlateApi(), "/items/deferred");
+  await user.type(searchBox(), "domain");
+  await screen.findByText("No items match “domain”.");
+  await user.click(screen.getByRole("link", { name: "Done" }));
+  await screen.findByText("Nothing done yet.");
+  act(() => history.back());
+  await screen.findByText("No items match “domain”.");
+
+  await user.click(screen.getByRole("button", { name: "Clear search" }));
+
+  expect(await screen.findByText("Nothing deferred.")).toBeInTheDocument();
+});
+
 test("shows the search in the address", async () => {
   await renderApp(fakeSlateApi(), "/items/search?q=domain");
 

@@ -62,7 +62,10 @@ Back and Forward follow what the user did:
 - A move the app makes on its own replaces the current entry rather than adding one, so Back never
   lands on an address that moves straight on again. That covers `/`, the Copy link address, and
   the item closing after it is deleted or when it leaves the list.
-- Typing a search replaces the entry, so Back does not step through each keystroke.
+- Starting a search adds an entry, and typing in it replaces that entry, so Back does not step
+  through each keystroke.
+- Clearing a search adds an entry for the view the search started from, so Back returns to the
+  search rather than to the same view.
 - An entry whose item has since moved to another view opens the item in the view it is in now, and
   replaces the entry with that address.
 

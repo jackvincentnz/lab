@@ -43,19 +43,17 @@ export function App() {
   const navigate = useNavigate();
   const [narrowNavOpened, setNarrowNavOpened] = useState(false);
   const [searchText, setSearchText] = useState(q ?? "");
+  const [startView, setStartView] = useState<ViewName>(view ?? "today");
+  const searchLater = useDebouncedCallback(showSearch, SEARCH_DELAY_MS);
   const [shownSearch, setShownSearch] = useState(q);
   if (q !== shownSearch) {
     setShownSearch(q);
     // Typing runs ahead of the address, which holds only the trimmed text once the wait ends.
     if ((q ?? "") !== searchText.trim()) {
+      searchLater.cancel();
       setSearchText(q ?? "");
     }
   }
-  const [startView, setStartView] = useState<ViewName>(view ?? "today");
-  if (view !== undefined && view !== startView) {
-    setStartView(view);
-  }
-  const searchLater = useDebouncedCallback(showSearch, SEARCH_DELAY_MS);
   const searchRef = useRef<HTMLInputElement>(null);
   useHotkeys([["mod+K", () => searchRef.current?.focus()]], []);
 
@@ -71,6 +69,7 @@ export function App() {
 
   function showSearch(next: string) {
     if (q === undefined) {
+      setStartView(view ?? startView);
       void navigate({ to: "/items/search", search: { q: next } });
     } else {
       void navigate({
