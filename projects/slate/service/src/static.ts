@@ -13,15 +13,17 @@ const contentTypes: Record<string, string> = {
 
 export async function serveFile(
   folder: string,
+  method: string | undefined,
   pathname: string,
   response: ServerResponse,
 ): Promise<void> {
   const root = resolve(folder);
-  const file = join(
-    root,
-    decodePath(pathname === "/" ? "/index.html" : pathname),
-  );
-  const stats = file.startsWith(root + sep)
+  const path = decodePath(pathname);
+  const requested = join(root, path);
+  const isPage =
+    (method === "GET" || method === "HEAD") && extname(path) === "";
+  const file = isPage ? join(root, "index.html") : requested;
+  const stats = requested.startsWith(root + sep)
     ? await stat(file).catch(() => undefined)
     : undefined;
 

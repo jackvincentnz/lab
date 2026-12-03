@@ -49,13 +49,14 @@ interface Response {
 }
 
 interface Request {
+  method?: string;
   body?: string;
   headers?: OutgoingHttpHeaders;
 }
 
 function send(
   path: string,
-  { body, headers }: Request = {},
+  { method, body, headers }: Request = {},
 ): Promise<Response> {
   const { port } = server.address() as AddressInfo;
   return new Promise((resolve, reject) => {
@@ -64,7 +65,7 @@ function send(
         host: "127.0.0.1",
         port,
         path,
-        method: body === undefined ? "GET" : "POST",
+        method: method ?? (body === undefined ? "GET" : "POST"),
         headers: {
           host: "localhost:5197",
           "content-type": "application/json",
@@ -419,6 +420,49 @@ describe("createSlateServer", () => {
         "frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
     );
   });
+
+  it("serves the web UI's page at a view's path", async () => {
+    await start({ webDir });
+
+    const response = await send("/items/today");
+
+    expect(response).toMatchObject({
+      status: 200,
+      headers: { "content-type": "text/html; charset=utf-8" },
+      body: "<h1>Slate</h1>",
+    });
+  });
+
+  it("answers a HEAD request for a view's path like the page", async () => {
+    await start({ webDir });
+
+    const response = await send("/items/today", { method: "HEAD" });
+
+    expect(response).toMatchObject({
+      status: 200,
+      headers: { "content-type": "text/html; charset=utf-8" },
+      body: "",
+    });
+  });
+
+  it("answers a write to a view's path with not found", async () => {
+    await start({ webDir });
+
+    const response = await send("/items/today", { body: "{}" });
+
+    expect(response.status).toBe(404);
+  });
+
+  it.each(["/api", "/mcp/items"])(
+    "answers %s with not found instead of the web UI's page",
+    async (path) => {
+      await start({ webDir });
+
+      const response = await send(path);
+
+      expect(response.status).toBe(404);
+    },
+  );
 
   it("answers a missing file with not found", async () => {
     await start({ webDir });

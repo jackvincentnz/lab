@@ -65,8 +65,12 @@ export function createSlateServer(
       handleTrpc(request, response);
     } else if (pathname === mcpPath) {
       void handleMcpRequest(byAgent, request, response);
-    } else if (webDir) {
-      void serveFile(webDir, pathname, response);
+    } else if (
+      webDir &&
+      pathname !== "/api" &&
+      !pathname.startsWith(`${mcpPath}/`)
+    ) {
+      void serveFile(webDir, request.method, pathname, response);
     } else {
       response.writeHead(404).end();
     }
