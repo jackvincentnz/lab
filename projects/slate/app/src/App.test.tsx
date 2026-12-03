@@ -11,7 +11,7 @@ import {
   within,
 } from "@lab/test-utils";
 import { createMemoryHistory, RouterProvider } from "@tanstack/react-router";
-import type { ItemStatus } from "./api";
+import type { Item, ItemStatus } from "./api";
 import { createSlateRouter } from "./router";
 import { SlateProvider } from "./SlateProvider";
 import {
@@ -515,6 +515,33 @@ test("keeps an item open while its search changes", async () => {
     ),
   );
   expect(itemPanel()).toBeInTheDocument();
+});
+
+test("keeps the item in a search's address while its results load", async () => {
+  const plan = item({ name: "Plan the week" });
+  const review = item({ name: "Review the month" });
+  let showReviewResults!: (items: Item[]) => void;
+  const reviewResults = new Promise<Item[]>(
+    (resolve) => (showReviewResults = resolve),
+  );
+  const api = fakeSlateApi();
+  api.listItems.mockImplementation((input) =>
+    input?.search === "review" ? reviewResults : Promise.resolve([plan]),
+  );
+  const history = await renderApp(api, `/items/search?q=plan&item=${plan.id}`);
+  await screen.findByRole("complementary", { name: "Item details" });
+  act(() => history.push(`/items/search?q=review&item=${review.id}`));
+
+  await act(async () => showReviewResults([review]));
+
+  expect(
+    within(
+      await screen.findByRole("complementary", { name: "Item details" }),
+    ).getByRole("button", { name: "Delete Review the month" }),
+  ).toBeInTheDocument();
+  expect(history.location.href).toBe(
+    `/items/search?q=review&item=${review.id}`,
+  );
 });
 
 test("closes the open item when a search starts", async () => {
