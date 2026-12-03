@@ -40,6 +40,8 @@ fe_app(
         "//:node_modules/react-dom",
         "//:node_modules/react-markdown",
         "//:node_modules/remark-gfm",
+        "//:node_modules/remark-parse",
+        "//:node_modules/unified",
         "//:node_modules/vite",
         "//projects/slate/service:types",
     ],

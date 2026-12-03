@@ -30,6 +30,7 @@ const notes = {
   kind: "reference" as const,
   text: "notes/TODO.md:12",
   label: "TODO list",
+  openUrl: null,
 };
 
 function newSource(source: Source): NewSource {
@@ -118,23 +119,27 @@ describe("ItemSources", () => {
     });
   });
 
-  it("opens a claude reference in a new window without a referrer", () => {
+  it("opens a reference at its link in a new window without a referrer", () => {
     renderSources(
       item({
         sources: [
           {
             id: crypto.randomUUID(),
             kind: "reference",
-            text: "claude://example/session",
-            label: "Claude Desktop session",
+            text: "~/notes/daily/2026-11-27.md",
+            label: "Daily note",
+            openUrl: "obsidian://open?path=%2FUsers%2Fexample%2Fnotes",
           },
         ],
       }),
     );
 
-    const link = screen.getByRole("link", { name: "Claude Desktop session" });
+    const link = screen.getByRole("link", { name: "Daily note" });
 
-    expect(link).toHaveAttribute("href", "claude://example/session");
+    expect(link).toHaveAttribute(
+      "href",
+      "obsidian://open?path=%2FUsers%2Fexample%2Fnotes",
+    );
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveAttribute("rel", "noreferrer");
   });

@@ -45,6 +45,34 @@ describe("addItemInput", () => {
     expect(input.description).toBe("");
   });
 
+  it.each([
+    "See [the RFC](https://example.com/rfc)",
+    "Back in [the session](claude://claude.ai/epitaxy/local_1)",
+    "From [the daily note](obsidian://open?vault=notes&file=daily%2F2026-11-27)",
+    "Docs at www.example.com or ask ops@example.com",
+    "Plan in [the notes](notes/plan.md)",
+    "Make a note with `obsidian://new?file=Inbox`",
+  ])("accepts the description %j", (description) => {
+    const input = addItemInput.parse({ name: "Plan", description });
+
+    expect(input.description).toBe(description);
+  });
+
+  it.each([
+    ["Write [a note](obsidian://new?file=Inbox)", "obsidian://new?file=Inbox"],
+    ["Write <obsidian://new?file=Inbox>", "obsidian://new?file=Inbox"],
+    [
+      "Open [the file][file]\n\n[file]: vscode://file/plan.md",
+      "vscode://file/plan.md",
+    ],
+  ])("rejects the description %j", (description, link) => {
+    const result = addItemInput.safeParse({ name: "Plan", description });
+
+    expect(result.error?.issues[0]?.message).toBe(
+      `Give a description whose links Slate opens: https://, claude:// or obsidian://open links. Put ${link} in backticks to keep it as text`,
+    );
+  });
+
   it("trims the source's link and label", () => {
     const input = addItemInput.parse({
       name: "Plan",

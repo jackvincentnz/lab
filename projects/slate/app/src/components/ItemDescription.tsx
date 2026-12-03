@@ -8,9 +8,10 @@ import {
   Title,
   Typography,
 } from "@mantine/core";
-import Markdown from "react-markdown";
+import Markdown, { defaultUrlTransform } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { Item } from "../api";
+import { descriptionLinkError, opensInSlate } from "../links";
 import { useItemDraft, type SaveDraft } from "./useItemDraft";
 
 interface ItemDescriptionProps {
@@ -37,9 +38,14 @@ export function ItemDescription({
   );
   const returnFocus = useRef(false);
 
+  const linkError =
+    draft === undefined ? undefined : descriptionLinkError(draft.value);
+
   function submitDescription(event: FormEvent) {
     event.preventDefault();
-    submit();
+    if (linkError === undefined) {
+      submit();
+    }
   }
 
   function cancelDescription() {
@@ -144,6 +150,7 @@ export function ItemDescription({
         <Textarea
           label="Markdown"
           value={draft.value}
+          error={linkError}
           onChange={(event) => change(event.currentTarget.value)}
           onKeyDown={(event) => {
             if (event.key === "Enter" && event.metaKey) {
@@ -162,6 +169,7 @@ export function ItemDescription({
           <Button
             type="submit"
             size="xs"
+            disabled={linkError !== undefined}
             data-disabled={disabled || undefined}
             aria-disabled={disabled}
           >
@@ -203,6 +211,9 @@ function Description({ markdown }: DescriptionProps) {
       <Markdown
         remarkPlugins={[remarkGfm]}
         skipHtml
+        urlTransform={(url) =>
+          opensInSlate(url) ? url : defaultUrlTransform(url)
+        }
         components={{
           a: ({ href, children }) => (
             <a href={href} target="_blank" rel="noreferrer">

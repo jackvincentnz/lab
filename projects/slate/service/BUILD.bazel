@@ -10,6 +10,9 @@ SRC_DEPS = [
     "//:node_modules/@trpc/server",
     "//:node_modules/drizzle-orm",
     "//:node_modules/fractional-indexing",
+    "//:node_modules/remark-gfm",
+    "//:node_modules/remark-parse",
+    "//:node_modules/unified",
     "//:node_modules/zod",
 ]
 

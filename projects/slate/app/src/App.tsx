@@ -18,6 +18,7 @@ import { Notifications } from "@mantine/notifications";
 import { IconSearch } from "@tabler/icons-react";
 // Inlined, it would be a data: URL, which the service's content security policy blocks.
 import mark from "../../icons/slate-mark.svg?no-inline";
+import { LinkAddress } from "./components/LinkAddress";
 import { linkedItemId, useLinkedItem } from "./itemLink";
 import { ListUpdates } from "./ListUpdates";
 import { ItemsPage } from "./pages/ItemsPage";
@@ -156,6 +157,7 @@ export function App() {
         layout="stacked"
         containerWidth={360}
       />
+      <LinkAddress />
     </AppShell>
   );
 }

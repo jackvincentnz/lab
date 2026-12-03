@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { createSelectSchema } from "drizzle-orm/zod";
+import { unopenedLink } from "./links.js";
 import { item, type itemChange } from "./schema.js";
 
 const linkSource = z.object({
@@ -21,7 +22,7 @@ const referenceSource = z.object({
     .max(1000, "Give a reference of at most 1000 characters")
     .refine((text) => !/[\r\n]/.test(text), "Give a reference on one line")
     .describe(
-      "Where the item came from, on one line, kept as given: a file path, with a line or heading if it helps, a claude:// link to a Claude Desktop session, or anything else.",
+      "Where the item came from, on one line, kept as given: a file path, with a line or heading if it helps, a claude:// link to a Claude Desktop session, an obsidian://open link to a note, or anything else.",
     ),
   label: sourceLabel("reference").describe(
     "A few words that say what the reference is.",
@@ -76,7 +77,17 @@ export const itemSchema = createSelectSchema(item, {
   id: z.uuid(),
   name: (name) => name.trim().min(1, "Give a name that is not blank"),
   description: (description) =>
-    description.overwrite((value) => value.trimEnd()),
+    description
+      .overwrite((value) => value.trimEnd())
+      .superRefine((markdown, context) => {
+        const link = unopenedLink(markdown);
+        if (link !== undefined) {
+          context.addIssue({
+            code: "custom",
+            message: `Give a description whose links Slate opens: https://, claude:// or obsidian://open links. Put ${link} in backticks to keep it as text`,
+          });
+        }
+      }),
   sources: z.array(itemSource),
   dueDate: z.iso.date("Give a due date as YYYY-MM-DD").nullable(),
 }).omit({ deleted: true });
@@ -90,7 +101,10 @@ export type ItemStatus = z.infer<typeof itemStatus>;
 const { id, name, description, dueDate } = itemSchema.shape;
 
 const sourceKinds =
-  'A source is a link, {"kind": "link", "url", "label"}, whose url starts with https://, or a reference, {"kind": "reference", "text", "label"}, for anything without an https link, such as a file path or a claude:// link, kept as given. The user can copy a reference, and open a claude:// one in Claude Desktop. For example a pull request: {"kind": "link", "url": "https://example.com/pull/12", "label": "Pull request"}. A line in a notes file: {"kind": "reference", "text": "~/notes/TODO.md:12", "label": "TODO list"}. A heading in a daily note: {"kind": "reference", "text": "~/notes/daily/2026-11-27.md#Follow-ups", "label": "Daily note"}. The Claude Desktop session that captured the item: {"kind": "reference", "text": "claude://claude.ai/epitaxy/local_0b6e4c1a-5d2f-4e8a-9c7b-3f1d2a6e8b40", "label": "Claude Desktop session"}. A session in the Code tab of the Claude desktop app finds its own link as link in the result of its get_session tool called with "self".';
+  'A source is a link, {"kind": "link", "url", "label"}, whose url starts with https://, or a reference, {"kind": "reference", "text", "label"}, for anything without an https link, such as a file path, a claude:// link or an obsidian://open link, kept as given. The user can copy a reference. A claude:// link opens in Claude Desktop, and an obsidian://open link or a full path to a .md file, starting with / or ~/, opens in Obsidian. For example a pull request: {"kind": "link", "url": "https://example.com/pull/12", "label": "Pull request"}. A line in a notes file: {"kind": "reference", "text": "~/notes/TODO.md:12", "label": "TODO list"}. A heading in a daily note: {"kind": "reference", "text": "~/notes/daily/2026-11-27.md#Follow-ups", "label": "Daily note"}. The Claude Desktop session that captured the item: {"kind": "reference", "text": "claude://claude.ai/epitaxy/local_0b6e4c1a-5d2f-4e8a-9c7b-3f1d2a6e8b40", "label": "Claude Desktop session"}. A session in the Code tab of the Claude desktop app finds its own link as link in the result of its get_session tool called with "self".';
+
+const descriptionLinks =
+  "A link opens when it goes to an https:// page, a claude:// link to a Claude Desktop session, or an obsidian://open link to a note, such as [Daily note](obsidian://open?vault=notes&file=daily%2F2026-11-27). A link to any other app, such as obsidian://new, is refused; put its address in backticks to keep it as text.";
 
 const sourceKeyInput = z
   .string()
@@ -151,7 +165,7 @@ export const addItemInput = z.object({
   description: description
     .default("")
     .describe(
-      "Context that belongs with the item, such as notes, links or why it matters. Markdown.",
+      `Context that belongs with the item, such as notes, links or why it matters. Markdown. ${descriptionLinks}`,
     ),
   dueDate: dueDate
     .default(null)
@@ -175,7 +189,7 @@ export const updateItemInput = z
     description: description
       .optional()
       .describe(
-        "The item's new description, which replaces the old one. Markdown. Give an empty one to remove it.",
+        `The item's new description, which replaces the old one. Markdown. Give an empty one to remove it. ${descriptionLinks}`,
       ),
     dueDate: dueDate
       .optional()
