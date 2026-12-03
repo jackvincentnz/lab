@@ -156,6 +156,7 @@ export function createSlateRouter({
             (next, replace) =>
               void navigate({
                 search: (previous) => ({ ...previous, item: next }),
+                state: true,
                 replace,
               }),
           )}
@@ -182,6 +183,10 @@ export function createSlateRouter({
 declare module "@tanstack/react-router" {
   interface Register {
     router: ReturnType<typeof createSlateRouter>;
+  }
+
+  interface HistoryState {
+    startView?: ViewName;
   }
 }
 

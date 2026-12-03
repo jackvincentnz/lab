@@ -26,6 +26,7 @@ import { IconSearch } from "@tabler/icons-react";
 import {
   createLink,
   Outlet,
+  useLocation,
   useNavigate,
   useParams,
   useSearch,
@@ -39,15 +40,16 @@ const SEARCH_DELAY_MS = 250;
 
 export function App() {
   const { view } = useParams({ strict: false });
-  const { q } = useSearch({ strict: false });
+  const { q, item } = useSearch({ strict: false });
+  const { state } = useLocation();
   const navigate = useNavigate();
   const [narrowNavOpened, setNarrowNavOpened] = useState(false);
   const [searchText, setSearchText] = useState(q ?? "");
-  const [startView, setStartView] = useState<ViewName>(view ?? "today");
   const searchLater = useDebouncedCallback(showSearch, SEARCH_DELAY_MS);
-  const [shownSearch, setShownSearch] = useState(q);
-  if (q !== shownSearch) {
-    setShownSearch(q);
+  const address = [view, q, item].join("\n");
+  const [shownAddress, setShownAddress] = useState(address);
+  if (address !== shownAddress) {
+    setShownAddress(address);
     // Typing runs ahead of the address, which holds only the trimmed text once the wait ends.
     if ((q ?? "") !== searchText.trim()) {
       searchLater.cancel();
@@ -69,12 +71,16 @@ export function App() {
 
   function showSearch(next: string) {
     if (q === undefined) {
-      setStartView(view ?? startView);
-      void navigate({ to: "/items/search", search: { q: next } });
+      void navigate({
+        to: "/items/search",
+        search: { q: next },
+        state: { startView: view ?? "today" },
+      });
     } else {
       void navigate({
         to: "/items/search",
         search: (previous) => ({ ...previous, q: next }),
+        state: true,
         replace: true,
       });
     }
@@ -82,7 +88,10 @@ export function App() {
 
   function leaveSearch() {
     if (q !== undefined) {
-      void navigate({ to: "/items/$view", params: { view: startView } });
+      void navigate({
+        to: "/items/$view",
+        params: { view: state.startView ?? "today" },
+      });
     }
   }
 
