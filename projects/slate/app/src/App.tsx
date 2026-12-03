@@ -67,7 +67,7 @@ export function App() {
   if (item !== shownItem) {
     setShownItem(item);
     // Only a followed link or Back and Forward open an item from the address during a search.
-    if (item !== undefined && searchText !== "") {
+    if (item !== undefined && search !== undefined) {
       changeSearch("");
     }
   }
