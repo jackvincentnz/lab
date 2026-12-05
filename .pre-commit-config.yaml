@@ -32,7 +32,7 @@ repos:
           - "@eslint/js@10.0.1"
           - "eslint@10.16.0"
           - "eslint-config-prettier@10.1.9"
-          - "globals@17.14.0"
+          - "globals@17.15.0"
           - "typescript-eslint@8.74.0"
 
   # Format FE source files
@@ -69,7 +69,7 @@ repos:
         stages: [pre-commit]
 
   - repo: https://github.com/renovatebot/pre-commit-hooks
-    rev: 45.6.3
+    rev: 45.15.3
     hooks:
       - id: renovate-config-validator
 

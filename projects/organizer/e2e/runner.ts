@@ -257,7 +257,7 @@ async function startRouter(network: StartedNetwork) {
   };
 
   return new GenericContainer(
-    "ghcr.io/apollographql/router:v2.19.1@sha256:06bcfc08ed4a5d4f4c54ef2b0e4ef28aeac3342c1b91fd3da1e7583bf09c2b29",
+    "ghcr.io/apollographql/router:v2.19.2@sha256:b5462bcc7984f29c9a9892cbba8ce066319562c53bdfb538e08eea8ea21521b5",
   )
     .withCopyContentToContainer(contentToCopy)
     .withEnvironment(environment)

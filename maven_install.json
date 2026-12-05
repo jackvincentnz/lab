@@ -17,7 +17,7 @@
     "com.netflix.graphql.dgs:dgs-starter": -1261092832,
     "com.netflix.graphql.dgs:dgs-starter-test": -907697553,
     "com.netflix.graphql.dgs:graphql-dgs-extended-scalars": 166979784,
-    "com.netflix.graphql.dgs:graphql-dgs-platform-dependencies": -1181167813,
+    "com.netflix.graphql.dgs:graphql-dgs-platform-dependencies": -1152568453,
     "com.squareup.okhttp3:okhttp-jvm": 1834058061,
     "io.confluent:kafka-protobuf-serializer": 1195742368,
     "io.netty:netty-bom": -711723476,
@@ -182,32 +182,32 @@
     "com.knuddels:jtokkit:jar:sources": 1741515621,
     "com.mysql:mysql-connector-j": -1129875517,
     "com.mysql:mysql-connector-j:jar:sources": 126529263,
-    "com.netflix.graphql.dgs.codegen:graphql-dgs-codegen-core": 462720055,
+    "com.netflix.graphql.dgs.codegen:graphql-dgs-codegen-core": -481945031,
     "com.netflix.graphql.dgs.codegen:graphql-dgs-codegen-core:jar:sources": 2142029024,
     "com.netflix.graphql.dgs.codegen:graphql-dgs-codegen-shared-core": 1818258748,
     "com.netflix.graphql.dgs.codegen:graphql-dgs-codegen-shared-core:jar:sources": 173743346,
-    "com.netflix.graphql.dgs:dgs-starter": 117276898,
-    "com.netflix.graphql.dgs:dgs-starter-test": -833732995,
-    "com.netflix.graphql.dgs:dgs-starter-test:jar:sources": -975040812,
-    "com.netflix.graphql.dgs:dgs-starter:jar:sources": -975040812,
-    "com.netflix.graphql.dgs:graphql-dgs": 362887717,
-    "com.netflix.graphql.dgs:graphql-dgs-client": 354606281,
-    "com.netflix.graphql.dgs:graphql-dgs-client:jar:sources": 548111568,
-    "com.netflix.graphql.dgs:graphql-dgs-extended-scalars": -402897037,
-    "com.netflix.graphql.dgs:graphql-dgs-extended-scalars:jar:sources": -1528341131,
-    "com.netflix.graphql.dgs:graphql-dgs-json-api": 1074308580,
-    "com.netflix.graphql.dgs:graphql-dgs-json-api:jar:sources": -1013782473,
-    "com.netflix.graphql.dgs:graphql-dgs-reactive": -1246018537,
-    "com.netflix.graphql.dgs:graphql-dgs-reactive:jar:sources": -995955505,
-    "com.netflix.graphql.dgs:graphql-dgs-spring-graphql": -1389996221,
-    "com.netflix.graphql.dgs:graphql-dgs-spring-graphql-test": 1257445113,
-    "com.netflix.graphql.dgs:graphql-dgs-spring-graphql-test:jar:sources": -537552761,
-    "com.netflix.graphql.dgs:graphql-dgs-spring-graphql:jar:sources": -330659595,
-    "com.netflix.graphql.dgs:graphql-dgs-subscription-types": -1814348373,
-    "com.netflix.graphql.dgs:graphql-dgs-subscription-types:jar:sources": 915867234,
-    "com.netflix.graphql.dgs:graphql-dgs:jar:sources": -1579565981,
-    "com.netflix.graphql.dgs:graphql-error-types": 212374862,
-    "com.netflix.graphql.dgs:graphql-error-types:jar:sources": -2132222118,
+    "com.netflix.graphql.dgs:dgs-starter": 165217311,
+    "com.netflix.graphql.dgs:dgs-starter-test": -929349920,
+    "com.netflix.graphql.dgs:dgs-starter-test:jar:sources": -1157180780,
+    "com.netflix.graphql.dgs:dgs-starter:jar:sources": -1157180780,
+    "com.netflix.graphql.dgs:graphql-dgs": -799788512,
+    "com.netflix.graphql.dgs:graphql-dgs-client": -890232532,
+    "com.netflix.graphql.dgs:graphql-dgs-client:jar:sources": 365971600,
+    "com.netflix.graphql.dgs:graphql-dgs-extended-scalars": -1989888447,
+    "com.netflix.graphql.dgs:graphql-dgs-extended-scalars:jar:sources": -1710481099,
+    "com.netflix.graphql.dgs:graphql-dgs-json-api": 1250728751,
+    "com.netflix.graphql.dgs:graphql-dgs-json-api:jar:sources": -1195922441,
+    "com.netflix.graphql.dgs:graphql-dgs-reactive": -474763649,
+    "com.netflix.graphql.dgs:graphql-dgs-reactive:jar:sources": -1178095473,
+    "com.netflix.graphql.dgs:graphql-dgs-spring-graphql": 1080115014,
+    "com.netflix.graphql.dgs:graphql-dgs-spring-graphql-test": -1308453622,
+    "com.netflix.graphql.dgs:graphql-dgs-spring-graphql-test:jar:sources": -719692729,
+    "com.netflix.graphql.dgs:graphql-dgs-spring-graphql:jar:sources": -512799563,
+    "com.netflix.graphql.dgs:graphql-dgs-subscription-types": 1926775064,
+    "com.netflix.graphql.dgs:graphql-dgs-subscription-types:jar:sources": 733727266,
+    "com.netflix.graphql.dgs:graphql-dgs:jar:sources": -1291774793,
+    "com.netflix.graphql.dgs:graphql-error-types": -935071947,
+    "com.netflix.graphql.dgs:graphql-error-types:jar:sources": 1980605210,
     "com.networknt:json-schema-validator": -298560296,
     "com.networknt:json-schema-validator:jar:sources": -396673128,
     "com.nimbusds:nimbus-jose-jwt": -2130272744,
@@ -880,9 +880,9 @@
     "com.google.j2objc:j2objc-annotations:2.8": "com.google.j2objc:j2objc-annotations:3.0.0",
     "com.h2database:h2": "com.h2database:h2:2.5.252",
     "com.mysql:mysql-connector-j": "com.mysql:mysql-connector-j:26.10.0",
-    "com.netflix.graphql.dgs:dgs-starter": "com.netflix.graphql.dgs:dgs-starter:12.1.1",
-    "com.netflix.graphql.dgs:dgs-starter-test": "com.netflix.graphql.dgs:dgs-starter-test:12.1.1",
-    "com.netflix.graphql.dgs:graphql-dgs-extended-scalars": "com.netflix.graphql.dgs:graphql-dgs-extended-scalars:12.1.1",
+    "com.netflix.graphql.dgs:dgs-starter": "com.netflix.graphql.dgs:dgs-starter:12.2.0",
+    "com.netflix.graphql.dgs:dgs-starter-test": "com.netflix.graphql.dgs:dgs-starter-test:12.2.0",
+    "com.netflix.graphql.dgs:graphql-dgs-extended-scalars": "com.netflix.graphql.dgs:graphql-dgs-extended-scalars:12.2.0",
     "jakarta.servlet:jakarta.servlet-api": "jakarta.servlet:jakarta.servlet-api:6.1.0",
     "org.apache.commons:commons-lang3": "org.apache.commons:commons-lang3:3.21.0",
     "org.apache.kafka:kafka-clients": "org.apache.kafka:kafka-clients:4.4.0",
@@ -1326,80 +1326,80 @@
     },
     "com.netflix.graphql.dgs:dgs-starter": {
       "shasums": {
-        "jar": "827cc9ad491555308af62360e90f6957aefb41446d6535e35ec97ce973a84b8a",
+        "jar": "98fa231a0297217ad844f8363c0436786a0e9a3ade86741200bc254ebd82b6d6",
         "sources": "c6deada2fac53b8ea6523dbda77597b128006674616f140f04df23264c6d1aa3"
       },
-      "version": "12.1.1"
+      "version": "12.2.0"
     },
     "com.netflix.graphql.dgs:dgs-starter-test": {
       "shasums": {
-        "jar": "f4323731f38a49571e506ced8b35c6e6598d62607b94f0dc206015ab342556d3",
+        "jar": "577d5f546323c37a8f81d6f028e8e509c693976e026a1dfd496076f7d811b2dc",
         "sources": "c6deada2fac53b8ea6523dbda77597b128006674616f140f04df23264c6d1aa3"
       },
-      "version": "12.1.1"
+      "version": "12.2.0"
     },
     "com.netflix.graphql.dgs:graphql-dgs": {
       "shasums": {
-        "jar": "58cffc7c75e858bdd94974e30d8115593a24a7d012038b0241a9140932e99192",
-        "sources": "deed046ad608826087282b2bb4b997addedfd36c49dca74d4b33df6fc76c4e5e"
+        "jar": "ca2ef5adf9b3665a35ec369fe0136d60b3fea229a803d547b1e471a1b4fc9730",
+        "sources": "25c46e2bc52719398a242ce4ba355b4f22db1f2c9ff81976658c51e253ab83e6"
       },
-      "version": "12.1.1"
+      "version": "12.2.0"
     },
     "com.netflix.graphql.dgs:graphql-dgs-client": {
       "shasums": {
-        "jar": "f01b952592f040d2b3942af2741eb038d10e68a1390fd1147cbc5f2bb5d6daa3",
+        "jar": "bfa34225dc232a003378538f1989c6d4bb8f4ca6da1f6f62f2b85bcbe8dcacbf",
         "sources": "dba4696f85a03da09d343dbaa9ddc71f8a6ffacde6c8c3199b2851a69ba35a63"
       },
-      "version": "12.1.1"
+      "version": "12.2.0"
     },
     "com.netflix.graphql.dgs:graphql-dgs-extended-scalars": {
       "shasums": {
-        "jar": "c4debe04f686cb0583749a33bfba440138af50bf4422fbb4f32382653d9ca5c2",
+        "jar": "efd8a8a6cac43b8b7987895710f2f78ab8c5f1034a48e9865b3aa02109f83a37",
         "sources": "e9d28b6ec947eec3ff541b80c56c35c2bf1259ce7a8031c7edec338d21e966f8"
       },
-      "version": "12.1.1"
+      "version": "12.2.0"
     },
     "com.netflix.graphql.dgs:graphql-dgs-json-api": {
       "shasums": {
-        "jar": "8c767fd3feead3b8d57b67f7b597199b6a79580280e04ccf6597f4dc82af7a49",
+        "jar": "17b51d8717288e5a46afccca3f84db03ad03c34f9494867f0c1b9f75fe9df6b5",
         "sources": "873b04f93220b3df242ebd6c1a18bd0914f4ff695a3f2a363135be84ba60a862"
       },
-      "version": "12.1.1"
+      "version": "12.2.0"
     },
     "com.netflix.graphql.dgs:graphql-dgs-reactive": {
       "shasums": {
-        "jar": "bb5e753b25058ab224b04d0aaa3a1518fafb1717fc7288ff45b75438d6d8ffb5",
+        "jar": "1fe0593928184872ed76cd141a85d5dd42502b404d834ce95ab366c826162d91",
         "sources": "9a78af5a3121d4444f7002d092becf2f6ab4b1f4b3b8ddbec6e8634d0ddb2d1f"
       },
-      "version": "12.1.1"
+      "version": "12.2.0"
     },
     "com.netflix.graphql.dgs:graphql-dgs-spring-graphql": {
       "shasums": {
-        "jar": "7d71c87cb7ff646038287077a2e6c0048f2830870c7d22e730aec9af88c084f2",
+        "jar": "52e24b2f82033dbb2eb23c2e8a1268cfd38a2564d9daf12425f47f7f8a985d4b",
         "sources": "e213f400a82e9641198fa562869c48023581d7fb5f21c261cf25edb69865eb95"
       },
-      "version": "12.1.1"
+      "version": "12.2.0"
     },
     "com.netflix.graphql.dgs:graphql-dgs-spring-graphql-test": {
       "shasums": {
-        "jar": "c1db873e09391098e86c57aeb2a1c99000b84ff6acbc04dc2c86bf9cc15117e9",
+        "jar": "2b66b72767d009d18952c823349b5be3bbc3ede3e23e2400e56964266ad95ece",
         "sources": "e9b026e3334f67f3971539a4297dc5824170c8465d9aa5f82f2474edb3741f7d"
       },
-      "version": "12.1.1"
+      "version": "12.2.0"
     },
     "com.netflix.graphql.dgs:graphql-dgs-subscription-types": {
       "shasums": {
-        "jar": "ce3bfc66104ab72c3763cfbf34c60d282aa7420087f96058c35d599ec3b67d2d",
+        "jar": "24709368aacffd33ff839541875f473a53f6260afea380f5b8295637692c7afe",
         "sources": "b4921490d08c4b1c5fbc72a3e57cb059cb8a83859637bd48bc4a30ff79510e08"
       },
-      "version": "12.1.1"
+      "version": "12.2.0"
     },
     "com.netflix.graphql.dgs:graphql-error-types": {
       "shasums": {
-        "jar": "91a8d75bf5bd63448750775dc8bd307964e607a9e8ec8d7f63b99406ecd41dcb",
+        "jar": "a9ac1b261ffadc995346b3d7fff8966aead06b583bbf03900cc773566e3b4c3f",
         "sources": "2b68b347cb938c0a5f54ae1975cd9931f445fdb3198b8dba12350f9d156efe8a"
       },
-      "version": "12.1.1"
+      "version": "12.2.0"
     },
     "com.networknt:json-schema-validator": {
       "shasums": {
