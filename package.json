@@ -80,7 +80,7 @@
     "@vitest/coverage-v8": "5.1.2",
     "@vitest/ui": "5.1.2",
     "commitizen": "4.3.2",
-    "cz-conventional-changelog": "3.3.0",
+    "cz-conventional-changelog": "5.0.1",
     "dockerode": "5.0.1",
     "drizzle-kit": "1.0.0-rc.6",
     "electron": "45.5.0",
