@@ -433,3 +433,49 @@ test("starts on Today when a linked item is not found", async () => {
     screen.queryByRole("complementary", { name: "Item details" }),
   ).not.toBeInTheDocument();
 });
+
+test("warns at the work in progress limit saved in Settings", async () => {
+  const user = userEvent.setup();
+  const api = fakeSlateApi(
+    Array.from({ length: 5 }, () => item({ status: "in_progress" })),
+  );
+  api.updateSettings.mockResolvedValue({ inProgressLimit: 4 });
+  render(<App />, { wrapper: withSlateApi(api) });
+  await screen.findByText("Over your limit of 3");
+  api.getSettings.mockResolvedValue({ inProgressLimit: 4 });
+
+  await user.click(screen.getByRole("button", { name: "Settings" }));
+  const settings = await screen.findByRole("dialog", { name: "Settings" });
+  const limit = within(settings).getByRole("textbox", {
+    name: "Work in progress limit",
+  });
+  await user.clear(limit);
+  await user.type(limit, "4");
+  await user.click(within(settings).getByRole("button", { name: "Save" }));
+
+  expect(api.updateSettings).toHaveBeenCalledWith({ inProgressLimit: 4 });
+  expect(await screen.findByText("Over your limit of 4")).toBeInTheDocument();
+  await waitFor(() =>
+    expect(
+      screen.queryByRole("dialog", { name: "Settings" }),
+    ).not.toBeInTheDocument(),
+  );
+});
+
+test("keeps Settings open when the change cannot be saved", async () => {
+  const user = userEvent.setup();
+  const api = fakeSlateApi();
+  api.updateSettings.mockRejectedValue(new Error("The service stopped"));
+  render(<App />, { wrapper: withSlateApi(api) });
+
+  await user.click(screen.getByRole("button", { name: "Settings" }));
+  const settings = await screen.findByRole("dialog", { name: "Settings" });
+  await user.click(
+    await within(settings).findByRole("button", { name: "Save" }),
+  );
+
+  expect(
+    await within(settings).findByText("Could not save your settings"),
+  ).toBeInTheDocument();
+  expect(screen.getByRole("dialog", { name: "Settings" })).toBeInTheDocument();
+});

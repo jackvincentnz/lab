@@ -72,6 +72,7 @@ export function ItemsPage({
     ...trpc.listItems.queryOptions(query),
     placeholderData: (previous) => (previous?.length ? previous : undefined),
   });
+  const settings = useQuery(trpc.getSettings.queryOptions());
   const addItem = useMutation(trpc.addItem.mutationOptions());
   const updateItem = useMutation(trpc.updateItem.mutationOptions());
   const moveItem = useMutation(trpc.moveItem.mutationOptions());
@@ -282,6 +283,7 @@ export function ItemsPage({
                 items={items.data}
                 disabled={disabled}
                 openId={opened?.id}
+                inProgressLimit={settings.data?.inProgressLimit}
                 onMove={(move, onSettled) => {
                   if (!startChange()) {
                     return false;

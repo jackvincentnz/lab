@@ -31,6 +31,7 @@ import type {
   RestoreItemInput,
   UpdateItemInput,
 } from "../../service/src/item.js";
+import type { Settings } from "../../service/src/settings.js";
 
 export type {
   AddItemInput,
@@ -47,6 +48,7 @@ export type {
   ListItemsInput,
   MoveItemInput,
   RestoreItemInput,
+  Settings,
   UpdateItemInput,
 };
 

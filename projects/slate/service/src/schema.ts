@@ -91,3 +91,8 @@ export const itemRelation = sqliteTable(
     check("item_relation_order", sql`${table.itemId} < ${table.relatedId}`),
   ],
 );
+
+export const setting = sqliteTable("setting", {
+  name: text().primaryKey(),
+  value: text({ mode: "json" }).notNull(),
+});

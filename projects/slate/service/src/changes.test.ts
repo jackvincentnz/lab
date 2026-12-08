@@ -21,6 +21,8 @@ beforeEach(() => {
     relate: vi.fn(),
     unrelate: vi.fn(),
     related: vi.fn(),
+    settings: vi.fn(),
+    updateSettings: vi.fn(),
   };
   changes = new ListChanges();
   changed = vi.fn();
@@ -182,6 +184,24 @@ describe("announceChanges", () => {
     announcing.related(id);
 
     expect(store.related).toHaveBeenCalledWith(id);
+    expect(changed).not.toHaveBeenCalled();
+  });
+
+  it("announces changed settings", () => {
+    store.updateSettings.mockReturnValue({ inProgressLimit: 5 });
+
+    const changedSettings = announcing.updateSettings({ inProgressLimit: 5 });
+
+    expect(changedSettings).toEqual({ inProgressLimit: 5 });
+    expect(changed).toHaveBeenCalledOnce();
+  });
+
+  it("reads the settings without announcing a change", () => {
+    store.settings.mockReturnValue({ inProgressLimit: 3 });
+
+    const settings = announcing.settings();
+
+    expect(settings).toEqual({ inProgressLimit: 3 });
     expect(changed).not.toHaveBeenCalled();
   });
 

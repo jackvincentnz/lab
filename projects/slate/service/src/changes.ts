@@ -22,5 +22,7 @@ export function announceChanges(store: Store, changes: ListChanges): Store {
     relate: (input) => announced(store.relate(input)),
     unrelate: (input) => announced(store.unrelate(input)),
     related: (id) => store.related(id),
+    settings: () => store.settings(),
+    updateSettings: (input) => announced(store.updateSettings(input)),
   };
 }

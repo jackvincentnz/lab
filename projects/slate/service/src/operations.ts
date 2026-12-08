@@ -22,6 +22,7 @@ import {
   type UpdateItemInput,
   updateItemInput,
 } from "./item.js";
+import { type Settings, settings } from "./settings.js";
 import { type ItemStore } from "./store.js";
 
 export type Store = Pick<
@@ -37,6 +38,8 @@ export type Store = Pick<
   | "relate"
   | "unrelate"
   | "related"
+  | "settings"
+  | "updateSettings"
 >;
 
 export const operations = {
@@ -87,12 +90,21 @@ export const operations = {
     input: listRelatedItemsInput,
     run: (store: Store, { id }: ListRelatedItemsInput) => store.related(id),
   },
+  getSettings: {
+    run: (store: Store) => store.settings(),
+  },
+  updateSettings: {
+    input: settings,
+    run: (store: Store, input: Settings) => store.updateSettings(input),
+  },
 };
 
 export type OperationName = keyof typeof operations;
 
 export const webOnly = [
   "listItemChanges",
+  "getSettings",
+  "updateSettings",
 ] as const satisfies readonly OperationName[];
 
 export const agentOnly = [

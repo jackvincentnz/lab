@@ -23,6 +23,7 @@ import {
   type ListItemsInput,
   type MoveItemInput,
   type RestoreItemInput,
+  type Settings,
   type UpdateItemInput,
 } from "../api";
 import { SlateProvider } from "../SlateProvider";
@@ -38,6 +39,8 @@ export interface FakeSlateApi {
   unrelateItems: Mock<(input: UnrelateItemsInput) => Promise<Item>>;
   listRelatedItems: Mock<(input: ListRelatedItemsInput) => Promise<Item[]>>;
   listItemChanges: Mock<(input: ListItemChangesInput) => Promise<ItemChange[]>>;
+  getSettings: Mock<() => Promise<Settings>>;
+  updateSettings: Mock<(input: Settings) => Promise<Settings>>;
   listChanged: FakeSubscription;
 }
 
@@ -83,6 +86,10 @@ export function fakeSlateApi(items: Item[] = []): FakeSlateApi {
     listItemChanges: vi
       .fn<FakeSlateApi["listItemChanges"]>()
       .mockResolvedValue([]),
+    getSettings: vi
+      .fn<FakeSlateApi["getSettings"]>()
+      .mockResolvedValue({ inProgressLimit: 3 }),
+    updateSettings: vi.fn<FakeSlateApi["updateSettings"]>(),
     listChanged: new FakeSubscription(),
   };
 }

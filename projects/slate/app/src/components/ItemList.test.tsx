@@ -16,7 +16,7 @@ import { ItemList } from "./ItemList";
 
 type ItemListProps = Parameters<typeof ItemList>[0];
 
-function renderList(items: Item[]) {
+function renderList(items: Item[], inProgressLimit = 3) {
   const onMove = vi.fn<ItemListProps["onMove"]>().mockReturnValue(true);
   const onStatusChange = vi
     .fn<ItemListProps["onStatusChange"]>()
@@ -26,12 +26,19 @@ function renderList(items: Item[]) {
       items={items}
       disabled={false}
       openId={undefined}
+      inProgressLimit={inProgressLimit}
       onMove={onMove}
       onOpen={vi.fn()}
       onStatusChange={onStatusChange}
     />,
   );
   return { onMove, onStatusChange };
+}
+
+function inProgressItems(count: number) {
+  return Array.from({ length: count }, () =>
+    item({ status: "in_progress" as const }),
+  );
 }
 
 function rowsIn(group: string) {
@@ -99,20 +106,32 @@ describe("ItemList", () => {
     ).toEqual(["In progress · 1", "Next"]);
   });
 
-  it("warns when more than 3 items are in progress", () => {
-    renderList(
-      Array.from({ length: 4 }, () => item({ status: "in_progress" as const })),
-    );
+  it("warns when more items than the limit are in progress", () => {
+    renderList(inProgressItems(6), 5);
 
-    expect(screen.getByText("Over your limit of 3")).toBeInTheDocument();
+    expect(screen.getByText("Over your limit of 5")).toBeInTheDocument();
   });
 
-  it("does not warn when 3 items are in progress", () => {
-    renderList(
-      Array.from({ length: 3 }, () => item({ status: "in_progress" as const })),
+  it("does not warn when as many items as the limit are in progress", () => {
+    renderList(inProgressItems(5), 5);
+
+    expect(screen.queryByText(/Over your limit/)).not.toBeInTheDocument();
+  });
+
+  it("does not warn before the limit is known", () => {
+    render(
+      <ItemList
+        items={inProgressItems(6)}
+        disabled={false}
+        openId={undefined}
+        inProgressLimit={undefined}
+        onMove={vi.fn()}
+        onOpen={vi.fn()}
+        onStatusChange={vi.fn()}
+      />,
     );
 
-    expect(screen.queryByText("Over your limit of 3")).not.toBeInTheDocument();
+    expect(screen.queryByText(/Over your limit/)).not.toBeInTheDocument();
   });
 
   it("says when an item in progress has not changed for 5 days", () => {
@@ -344,6 +363,7 @@ describe("ItemList", () => {
         items={[item({ name: "Plan the week" }), item({ name: "Book travel" })]}
         disabled={false}
         openId={undefined}
+        inProgressLimit={3}
         onMove={vi.fn()}
         onOpen={vi.fn()}
         onStatusChange={vi.fn()}
@@ -393,6 +413,7 @@ describe("ItemList", () => {
         items={[item({ name: "Plan the week" }), bookTravel]}
         disabled={false}
         openId={undefined}
+        inProgressLimit={3}
         onMove={vi.fn()}
         onOpen={onOpen}
         onStatusChange={onStatusChange}
@@ -415,6 +436,7 @@ describe("ItemList", () => {
         items={[item({ name: "Plan the week" }), bookTravel]}
         disabled={false}
         openId={bookTravel.id}
+        inProgressLimit={3}
         onMove={vi.fn()}
         onOpen={vi.fn()}
         onStatusChange={vi.fn()}
@@ -494,6 +516,7 @@ describe("ItemList", () => {
         items={items}
         disabled={false}
         openId={undefined}
+        inProgressLimit={3}
         onMove={onMove}
         onOpen={vi.fn()}
         onStatusChange={vi.fn()}

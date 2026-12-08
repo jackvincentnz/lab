@@ -1,7 +1,6 @@
 import { useRef, useState } from "react";
 import {
   AppShell,
-  Box,
   Burger,
   Center,
   CloseButton,
@@ -21,6 +20,7 @@ import mark from "../../icons/slate-mark.svg?no-inline";
 import { linkedItemId, useLinkedItem } from "./itemLink";
 import { ListUpdates } from "./ListUpdates";
 import { ItemsPage } from "./pages/ItemsPage";
+import { SettingsButton } from "./SettingsButton";
 import { type ViewName, views } from "./views";
 
 const SEARCH_DELAY_MS = 250;
@@ -122,7 +122,9 @@ export function App() {
               }
             }}
           />
-          <Box flex={1} />
+          <Group flex={1} justify="flex-end" wrap="nowrap">
+            <SettingsButton />
+          </Group>
         </Group>
       </AppShell.Header>
       <AppShell.Navbar p="xs" aria-label="Views">

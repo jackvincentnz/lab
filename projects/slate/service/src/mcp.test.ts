@@ -30,6 +30,8 @@ beforeEach(async () => {
     relate: vi.fn(),
     unrelate: vi.fn(),
     related: vi.fn(),
+    settings: vi.fn(),
+    updateSettings: vi.fn(),
   };
   const [clientTransport, serverTransport] =
     InMemoryTransport.createLinkedPair();

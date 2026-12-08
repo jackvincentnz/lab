@@ -30,6 +30,7 @@ const migrations = [
   "20261130174057_item_due_date",
   "20261201143910_item_change",
   "20261201144253_item_relation",
+  "20261208032226_setting",
 ];
 
 const now = new Date(2026, 10, 26, 12);
@@ -153,6 +154,15 @@ describe("a new folder", () => {
 
     const [table] = withFile((file) =>
       file.prepare("PRAGMA table_list('item_relation')").all(),
+    );
+    expect(table).toMatchObject({ strict: 1 });
+  });
+
+  it("gets a strict setting table", () => {
+    openItemStore(dataDir);
+
+    const [table] = withFile((file) =>
+      file.prepare("PRAGMA table_list('setting')").all(),
     );
     expect(table).toMatchObject({ strict: 1 });
   });
@@ -344,6 +354,16 @@ const earlierSchemas: EarlierSchema[] = [
     name: "a database from before items had related items",
     create(file) {
       migrateUpTo(file, "20261201143910_item_change");
+      const items = randomItems(3);
+      insertItems(file, items, (status) => status);
+      file.exec("UPDATE item SET done_at = updated_at WHERE status = 'done'");
+      return items;
+    },
+  },
+  {
+    name: "a database from before Slate had settings",
+    create(file) {
+      migrateUpTo(file, "20261201144253_item_relation");
       const items = randomItems(3);
       insertItems(file, items, (status) => status);
       file.exec("UPDATE item SET done_at = updated_at WHERE status = 'done'");

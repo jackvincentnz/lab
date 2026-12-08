@@ -21,6 +21,8 @@ beforeEach(() => {
     relate: vi.fn(),
     unrelate: vi.fn(),
     related: vi.fn(),
+    settings: vi.fn(),
+    updateSettings: vi.fn(),
   };
   changes = new ListChanges();
   caller = slateRouter.createCaller({ store, changes });
@@ -283,6 +285,33 @@ describe("slateRouter", () => {
     await expect(first).resolves.toEqual({ value: null, done: false });
     await expect(second).resolves.toEqual({ value: null, done: false });
   });
+
+  it("returns the store's settings", async () => {
+    store.settings.mockReturnValue({ inProgressLimit: 5 });
+
+    const settings = await caller.getSettings();
+
+    expect(settings).toEqual({ inProgressLimit: 5 });
+  });
+
+  it("changes the settings", async () => {
+    store.updateSettings.mockReturnValue({ inProgressLimit: 8 });
+
+    const settings = await caller.updateSettings({ inProgressLimit: 8 });
+
+    expect(store.updateSettings).toHaveBeenCalledWith({ inProgressLimit: 8 });
+    expect(settings).toEqual({ inProgressLimit: 8 });
+  });
+
+  it.each([0, 21, 2.5])(
+    "refuses a work in progress limit of %s",
+    async (inProgressLimit) => {
+      const updating = caller.updateSettings({ inProgressLimit });
+
+      await expect(updating).rejects.toMatchObject({ code: "BAD_REQUEST" });
+      expect(store.updateSettings).not.toHaveBeenCalled();
+    },
+  );
 
   it("stops listening for changes when the subscriber leaves", async () => {
     const leaving = new AbortController();

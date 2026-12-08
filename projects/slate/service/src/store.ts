@@ -44,7 +44,8 @@ import {
   type MoveItemInput,
   type UpdateItemInput,
 } from "./item.js";
-import { item, itemChange, itemRelation } from "./schema.js";
+import { item, itemChange, itemRelation, setting } from "./schema.js";
+import { type Settings, storedSettings } from "./settings.js";
 
 const itemColumns = {
   id: item.id,
@@ -520,6 +521,26 @@ export class ItemStore {
 
       return this.#relationChanged(transaction, id, relatedId, "unrelated");
     });
+  }
+
+  settings(): Settings {
+    const saved = this.#database.select().from(setting).all();
+    return storedSettings.parse(
+      Object.fromEntries(saved.map(({ name, value }) => [name, value])),
+    );
+  }
+
+  updateSettings(input: Settings): Settings {
+    this.#database.transaction((transaction) => {
+      for (const [name, value] of Object.entries(input)) {
+        transaction
+          .insert(setting)
+          .values({ name, value })
+          .onConflictDoUpdate({ target: setting.name, set: { value } })
+          .run();
+      }
+    });
+    return this.settings();
   }
 
   related(id: string): Item[] | undefined {

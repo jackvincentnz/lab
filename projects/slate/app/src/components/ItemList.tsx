@@ -27,8 +27,6 @@ import classes from "./ItemList.module.css";
 import { SortableItemRow } from "./ItemRow";
 import { ListHeading } from "./ListHeading";
 
-const IN_PROGRESS_LIMIT = 3;
-
 const IN_PROGRESS_GROUP = "in-progress-group";
 
 const NEXT_GROUP = "next-group";
@@ -47,6 +45,7 @@ interface ItemListProps {
   items: Item[];
   disabled: boolean;
   openId: string | undefined;
+  inProgressLimit: number | undefined;
   onMove(move: MoveItemInput, onSettled: () => void): boolean;
   onOpen(item: Item): void;
   onStatusChange(
@@ -60,6 +59,7 @@ export function ItemList({
   items,
   disabled,
   openId,
+  inProgressLimit,
   onMove,
   onOpen,
   onStatusChange,
@@ -71,6 +71,8 @@ export function ItemList({
   const shownItems = visited(droppedOrder ?? items, visit);
   const inProgress = shownItems.filter(isInProgress);
   const next = shownItems.filter((item) => !isInProgress(item));
+  const overLimit =
+    inProgressLimit !== undefined && inProgress.length > inProgressLimit;
   const sensors = useSensors(
     useSensor(PointerSensor),
     useSensor(KeyboardSensor, { coordinateGetter: nextTarget }),
@@ -176,15 +178,15 @@ export function ItemList({
           items={inProgress}
           empty="Drag an item here when you start it"
           className={classes["inProgress"]}
-          overLimit={inProgress.length > IN_PROGRESS_LIMIT}
+          overLimit={overLimit}
           heading={
             <Group gap="sm">
               <ListHeading>
                 {statusStyles.in_progress.label} · {inProgress.length}
               </ListHeading>
-              {inProgress.length > IN_PROGRESS_LIMIT && (
+              {overLimit && (
                 <Badge color="orange" variant="light">
-                  Over your limit of {IN_PROGRESS_LIMIT}
+                  Over your limit of {inProgressLimit}
                 </Badge>
               )}
             </Group>

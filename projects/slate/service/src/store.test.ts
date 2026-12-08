@@ -1600,3 +1600,24 @@ describe("related items", () => {
     ).toBeUndefined();
   });
 });
+
+describe("settings", () => {
+  it("starts with a work in progress limit of 3", () => {
+    expect(store.settings()).toEqual({ inProgressLimit: 3 });
+  });
+
+  it("returns the changed settings", () => {
+    const changed = store.updateSettings({ inProgressLimit: 5 });
+
+    expect(changed).toEqual({ inProgressLimit: 5 });
+  });
+
+  it("keeps a changed setting when reopened", () => {
+    store.updateSettings({ inProgressLimit: 5 });
+    store.updateSettings({ inProgressLimit: 8 });
+
+    const reopened = openItemStore(dataDir, () => time);
+
+    expect(reopened.settings()).toEqual({ inProgressLimit: 8 });
+  });
+});

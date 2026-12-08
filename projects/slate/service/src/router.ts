@@ -32,6 +32,8 @@ const {
   relateItems,
   unrelateItems,
   listRelatedItems,
+  getSettings,
+  updateSettings,
 } = operations;
 
 const operationProcedures = {
@@ -67,6 +69,10 @@ const operationProcedures = {
   listRelatedItems: t.procedure
     .input(listRelatedItems.input)
     .query(({ ctx, input }) => found(listRelatedItems.run(ctx.store, input))),
+  getSettings: t.procedure.query(({ ctx }) => getSettings.run(ctx.store)),
+  updateSettings: t.procedure
+    .input(updateSettings.input)
+    .mutation(({ ctx, input }) => updateSettings.run(ctx.store, input)),
 } satisfies Record<WebOperationName, AnyProcedure>;
 
 export const slateRouter = t.router({
