@@ -28,9 +28,7 @@ export function SettingsForm({
     <form
       onSubmit={(event) => {
         event.preventDefault();
-        if (typeof inProgressLimit === "number") {
-          onSave({ inProgressLimit });
-        }
+        onSave({ inProgressLimit: Number(inProgressLimit) });
       }}
     >
       <Stack>

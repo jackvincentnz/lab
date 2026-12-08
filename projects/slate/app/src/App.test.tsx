@@ -479,3 +479,48 @@ test("keeps Settings open when the change cannot be saved", async () => {
   ).toBeInTheDocument();
   expect(screen.getByRole("dialog", { name: "Settings" })).toBeInTheDocument();
 });
+
+test("shows Settings loading until the settings arrive", async () => {
+  const user = userEvent.setup();
+  const api = fakeSlateApi();
+  api.getSettings.mockReturnValue(new Promise(() => undefined));
+  render(<App />, { wrapper: withSlateApi(api) });
+
+  await user.click(screen.getByRole("button", { name: "Settings" }));
+
+  const settings = await screen.findByRole("dialog", { name: "Settings" });
+  expect(
+    within(settings).getByLabelText("Loading your settings"),
+  ).toBeInTheDocument();
+});
+
+test("says when the settings cannot be loaded", async () => {
+  const user = userEvent.setup();
+  const api = fakeSlateApi();
+  api.getSettings.mockRejectedValue(new Error("The service stopped"));
+  render(<App />, { wrapper: withSlateApi(api) });
+
+  await user.click(screen.getByRole("button", { name: "Settings" }));
+
+  const settings = await screen.findByRole("dialog", { name: "Settings" });
+  expect(
+    await within(settings).findByText("Could not load your settings"),
+  ).toBeInTheDocument();
+});
+
+test("closes Settings on Escape without saving", async () => {
+  const user = userEvent.setup();
+  const api = fakeSlateApi();
+  render(<App />, { wrapper: withSlateApi(api) });
+  await user.click(screen.getByRole("button", { name: "Settings" }));
+  await screen.findByRole("textbox", { name: "Work in progress limit" });
+
+  await user.keyboard("8{Escape}");
+
+  await waitFor(() =>
+    expect(
+      screen.queryByRole("dialog", { name: "Settings" }),
+    ).not.toBeInTheDocument(),
+  );
+  expect(api.updateSettings).not.toHaveBeenCalled();
+});
