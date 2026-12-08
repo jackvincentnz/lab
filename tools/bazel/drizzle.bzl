@@ -23,6 +23,7 @@ def drizzle_generate(name, data, **kwargs):
         args = ["generate"],
         chdir = native.package_name(),
         data = data + [
+            "//:package_json",
             "//:node_modules/drizzle-kit",
             "//:node_modules/drizzle-orm",
         ],

@@ -20,17 +20,15 @@ node_ts_project(
 js_run_binary(
     name = "server",
     srcs = [
-        "bundle.config.ts",
+        "bundle.config.mts",
         ":src_ts",
-        # Vite loads a `.ts` config as an ES module only under a `"type": "module"` package.json.
-        "//:package_json",
         "//:node_modules/vite",
     ],
     outs = ["bundle/server.mjs"],
     args = [
         "build",
         "--config",
-        "bundle.config.ts",
+        "bundle.config.mts",
     ],
     chdir = package_name(),
     mnemonic = "ViteBuild",

@@ -42,17 +42,24 @@ def js_run_binary(name, **kwargs):
 def js_run_devserver(name, **kwargs):
     """Declare a [js_run_devserver](https://github.com/aspect-build/rules_js/blob/main/js/defs.bzl) with the upstream attributes.
 
+    Adds the root `package.json` to `data`, so that Node and Electron load the
+    compiled `.js` files it runs as ES modules.
+
     Args:
         name: Target name.
         **kwargs: Additional attributes passed to the underlying rule.
     """
     _js_run_devserver(
         name = name,
+        data = kwargs.pop("data", []) + ["//:package_json"],
         **kwargs
     )
 
 def js_test(name, **kwargs):
     """Declare a [js_test](https://github.com/aspect-build/rules_js/blob/main/js/defs.bzl) with the upstream attributes.
+
+    Adds the root `package.json` to `data`, so that Node and Electron load the
+    compiled `.js` files it runs as ES modules.
 
     Args:
         name: Target name.
@@ -60,11 +67,15 @@ def js_test(name, **kwargs):
     """
     _js_test(
         name = name,
+        data = kwargs.pop("data", []) + ["//:package_json"],
         **kwargs
     )
 
 def js_binary(name, **kwargs):
     """Declare a [js_binary](https://github.com/aspect-build/rules_js/blob/main/js/defs.bzl) with the upstream attributes.
+
+    Adds the root `package.json` to `data`, so that Node and Electron load the
+    compiled `.js` files it runs as ES modules.
 
     Args:
         name: Target name.
@@ -72,6 +83,7 @@ def js_binary(name, **kwargs):
     """
     _js_binary(
         name = name,
+        data = kwargs.pop("data", []) + ["//:package_json"],
         **kwargs
     )
 
