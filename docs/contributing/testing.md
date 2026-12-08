@@ -70,6 +70,11 @@ named after the directory.
   component renders inside the same Mantine, modal, router and Apollo providers.
   Pass `mockedProvider`, `route` and `path` to `render` for Apollo mocks and
   routing, and `wrapper` for any other provider.
+- Test routing in an app on TanStack Router by rendering a new router on memory
+  history in each test, as Slate's
+  [`App.test.tsx`](../../projects/slate/app/src/App.test.tsx) does, so that no
+  test sees another's history. The `route` and `path` options render React
+  Router, which TanStack Router apps do not use.
 - Build an app's `vite.config.ts` with `mergeConfig(bazelVitestConfig(), ...)`
   imported from [`@lab/vitest-config`](../../tools/bazel/vitest/config.ts), and
   add `//tools/bazel/vitest:test_config` to the app's `data`, so that test
