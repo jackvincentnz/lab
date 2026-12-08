@@ -2,7 +2,6 @@ import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
 import { unified } from "unified";
 
-/** Obsidian's other actions can create or overwrite notes, so only its open action is opened. */
 export function opensInSlate(url: string): boolean {
   const parsed = URL.parse(url);
   switch (parsed?.protocol) {
@@ -11,6 +10,7 @@ export function opensInSlate(url: string): boolean {
     case "mailto:":
     case "claude:":
       return true;
+    // Obsidian's other actions can create or overwrite notes.
     case "obsidian:":
       return parsed.host === "open";
     default:
