@@ -15,7 +15,6 @@ node_ts_project(
 js_binary(
     name = "launcher",
     data = [
-        "package.json",
         ":src_ts",
         "//:node_modules/electron",
     ],
@@ -36,10 +35,10 @@ node_ts_project(
 vitest_run(
     name = "test",
     data = [
-        "package.json",
-        "vite.config.ts",
+        "vite.config.mts",
         ":test_ts",
         "//:node_modules/vitest",
+        "//:package_json",
         "//tools/bazel/vitest:test_config",
     ],
 )

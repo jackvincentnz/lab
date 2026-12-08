@@ -486,10 +486,6 @@ importers:
 
   projects/slate/app: {}
 
-  projects/slate/desktop: {}
-
-  projects/slate/service: {}
-
   projects/wide/app: {}
 
   tools/bazel/vitest:

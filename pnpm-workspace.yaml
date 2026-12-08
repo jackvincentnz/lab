@@ -3,8 +3,6 @@ packages:
   - "libs/test-utils"
   - "projects/mops/app"
   - "projects/slate/app"
-  - "projects/slate/desktop"
-  - "projects/slate/service"
   - "projects/wide/app"
   - "projects/organizer/tasklist"
   - "projects/organizer/journal_app"
