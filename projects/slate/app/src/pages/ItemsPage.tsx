@@ -50,6 +50,7 @@ interface ItemsPageProps {
   openId: string | undefined;
   onOpen: (id: string) => void;
   onClose: (id: string) => void;
+  onItemGone: (id: string) => void;
 }
 
 export function ItemsPage({
@@ -58,6 +59,7 @@ export function ItemsPage({
   openId,
   onOpen,
   onClose,
+  onItemGone,
 }: ItemsPageProps) {
   const searching = search !== undefined;
   const { label, query, empty } = searching ? searchView(search) : views[view];
@@ -111,9 +113,9 @@ export function ItemsPage({
       : undefined;
   useEffect(() => {
     if (unlistedOpenId !== undefined) {
-      onClose(unlistedOpenId);
+      onItemGone(unlistedOpenId);
     }
-  }, [unlistedOpenId, onClose]);
+  }, [unlistedOpenId, onItemGone]);
   useDeletedItemNotice(deleted, {
     disabled,
     restoring: restoreItem.isPending,
@@ -362,7 +364,7 @@ export function ItemsPage({
               { id: opened.id },
               {
                 onSuccess: (item) => {
-                  onClose(item.id);
+                  onItemGone(item.id);
                   setDeleted({ item, withKeyboard });
                 },
               },

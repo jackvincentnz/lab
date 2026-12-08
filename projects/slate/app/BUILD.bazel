@@ -42,6 +42,7 @@ fe_app(
         "//:node_modules/react-markdown",
         "//:node_modules/remark-gfm",
         "//:node_modules/vite",
+        "//:node_modules/zod",
         "//projects/slate/service:types",
     ],
 )

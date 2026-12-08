@@ -19,6 +19,7 @@ import {
   item,
   withSlateApi,
 } from "../test/fakes";
+import { TestRouterContext } from "../test/router";
 import { ItemsPage } from "../test/itemsPage";
 import { layOutRowsVertically } from "../test/layout";
 import { ItemsPage as ControlledItemsPage } from "./ItemsPage";
@@ -1961,9 +1962,12 @@ describe("ItemsPage in another view", () => {
     const api = fakeSlateApi([deleted]);
     api.listRelatedItems.mockResolvedValue([item({ name: "Plan the week" })]);
 
-    render(<ItemsPage view="deleted" initialOpenId={deleted.id} />, {
-      wrapper: withSlateApi(api),
-    });
+    render(
+      <TestRouterContext>
+        <ItemsPage view="deleted" initialOpenId={deleted.id} />
+      </TestRouterContext>,
+      { wrapper: withSlateApi(api) },
+    );
 
     const panel = await screen.findByRole("complementary", {
       name: "Item details",
@@ -2058,14 +2062,15 @@ describe("ItemsPage with a search", () => {
     const plan = item({ name: "Plan the week" });
     const review = item({ name: "Review the month" });
     const api = fakeSlateApi([plan]);
-    const onClose = vi.fn();
+    const onItemGone = vi.fn();
     const { rerender } = render(
       <ControlledItemsPage
         view="today"
         search="plan"
         openId={plan.id}
         onOpen={vi.fn()}
-        onClose={onClose}
+        onClose={vi.fn()}
+        onItemGone={onItemGone}
       />,
       { wrapper: withSlateApi(api) },
     );
@@ -2078,11 +2083,12 @@ describe("ItemsPage with a search", () => {
         search="review"
         openId={review.id}
         onOpen={vi.fn()}
-        onClose={onClose}
+        onClose={vi.fn()}
+        onItemGone={onItemGone}
       />,
     );
 
-    expect(onClose).not.toHaveBeenCalled();
+    expect(onItemGone).not.toHaveBeenCalled();
   });
 
   it("heads the results with how many items match", async () => {

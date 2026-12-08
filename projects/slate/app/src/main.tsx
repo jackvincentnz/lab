@@ -11,15 +11,18 @@ import { createSlateRouter } from "./router";
 import { SlateProvider } from "./SlateProvider";
 import { theme } from "./theme";
 
-const router = createSlateRouter({ history: createBrowserHistory() });
+const client = createSlateClient("/api");
+const queryClient = createQueryClient();
+const router = createSlateRouter({
+  history: createBrowserHistory(),
+  client,
+  queryClient,
+});
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <MantineProvider theme={theme}>
-      <SlateProvider
-        client={createSlateClient("/api")}
-        queryClient={createQueryClient()}
-      >
+      <SlateProvider client={client} queryClient={queryClient}>
         <RouterProvider router={router} />
       </SlateProvider>
     </MantineProvider>
