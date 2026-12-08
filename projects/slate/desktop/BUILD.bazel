@@ -40,7 +40,7 @@ node_ts_project(
 vitest_run(
     name = "test",
     data = [
-        "vite.config.ts",
+        "vite.config.mts",
         ":test_ts",
         "//:node_modules/vitest",
         "//tools/bazel/vitest:test_config",

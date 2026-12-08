@@ -150,10 +150,6 @@ js_test(name, **kwargs)
 
 Declare a [js_test](https://github.com/aspect-build/rules_js/blob/main/js/defs.bzl) with the upstream attributes.
 
-Adds the root `package.json` to `data`, so that Node and Electron load the
-compiled `.js` files it runs as ES modules.
-
-
 **PARAMETERS**
 
 

@@ -91,7 +91,7 @@ pkg_zip(
 
 js_library(
     name = "vite_config",
-    srcs = ["vite.config.ts"],
+    srcs = ["vite.config.mts"],
 )
 
 node_ts_project(
