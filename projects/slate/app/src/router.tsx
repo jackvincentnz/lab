@@ -14,9 +14,10 @@ import { useCallback } from "react";
 import { z } from "zod";
 import type { SlateRouter } from "../../service/src/router.js";
 import type { SlateClient } from "./api";
-import { App, ItemPending, PageNotFound, ViewPage } from "./App";
+import { App, ItemPending, PageNotFound } from "./App";
 import { findItemView } from "./itemLink";
-import { type ViewName, views } from "./views";
+import { ItemsPage } from "./pages/ItemsPage";
+import { MAX_SEARCH_LENGTH, type ViewName, views } from "./views";
 
 interface SlateRouterOptions {
   history: RouterHistory;
@@ -33,12 +34,41 @@ const itemSearch = z.object({
   item: z.uuid().optional().catch(undefined),
 });
 
+const textSearch = itemSearch.extend({
+  q: z.string().trim().min(1).max(MAX_SEARCH_LENGTH).catch(""),
+});
+
 type ItemSearch = z.infer<typeof itemSearch>;
 
+type SearchUpdate = <Search extends ItemSearch>(previous: Search) => Search;
+
+type ChangeOpenItem = (update: SearchUpdate, replace: boolean) => void;
+
+function withItem(id: string): SearchUpdate {
+  return (previous) => ({ ...previous, item: id });
+}
+
 // Another item may open before this navigation lands, so the check reads the address then.
-function withoutItem(id: string) {
-  return <Search extends ItemSearch>(previous: Search): Search =>
+function withoutItem(id: string): SearchUpdate {
+  return (previous) =>
     previous.item === id ? { ...previous, item: undefined } : previous;
+}
+
+function useOpenItemHandlers(
+  openId: string | undefined,
+  change: ChangeOpenItem,
+) {
+  const onItemGone = useCallback(
+    (id: string) => change(withoutItem(id), true),
+    [change],
+  );
+
+  return {
+    openId,
+    onOpen: (id: string) => change(withItem(id), false),
+    onClose: (id: string) => change(withoutItem(id), false),
+    onItemGone,
+  };
 }
 
 export function createSlateRouter({
@@ -102,27 +132,54 @@ export function createSlateRouter({
       const { view } = viewRoute.useParams();
       const { item } = viewRoute.useSearch();
       const navigate = viewRoute.useNavigate();
-
-      const onItemGone = useCallback(
-        (id: string) =>
-          void navigate({ search: withoutItem(id), replace: true }),
+      const change = useCallback<ChangeOpenItem>(
+        (update, replace) => void navigate({ search: update, replace }),
         [navigate],
       );
+      const handlers = useOpenItemHandlers(item, change);
 
-      return (
-        <ViewPage
-          view={view}
-          openId={item}
-          onOpen={(id) => void navigate({ search: { item: id } })}
-          onClose={(id) => void navigate({ search: withoutItem(id) })}
-          onItemGone={onItemGone}
-        />
+      return <ItemsPage key={view} view={view} {...handlers} />;
+    },
+  });
+
+  const searchRoute = createRoute({
+    getParentRoute: () => rootRoute,
+    path: "items/search",
+    validateSearch: textSearch,
+    beforeLoad: ({ search: { q } }) => {
+      if (q === "") {
+        throw redirect({
+          to: "/items/$view",
+          params: { view: "today" },
+          replace: true,
+        });
+      }
+    },
+    component: function SearchRoute() {
+      const { q, item } = searchRoute.useSearch();
+      const navigate = searchRoute.useNavigate();
+      const change = useCallback<ChangeOpenItem>(
+        (update, replace) =>
+          void navigate({
+            search: update,
+            state: (previous) => previous,
+            replace,
+          }),
+        [navigate],
       );
+      const handlers = useOpenItemHandlers(item, change);
+
+      return <ItemsPage view="today" search={q} {...handlers} />;
     },
   });
 
   return createRouter({
-    routeTree: rootRoute.addChildren([startRoute, itemRoute, viewRoute]),
+    routeTree: rootRoute.addChildren([
+      startRoute,
+      itemRoute,
+      viewRoute,
+      searchRoute,
+    ]),
     history,
     context: {
       queryClient,
@@ -134,6 +191,10 @@ export function createSlateRouter({
 declare module "@tanstack/react-router" {
   interface Register {
     router: ReturnType<typeof createSlateRouter>;
+  }
+
+  interface HistoryState {
+    startView?: ViewName;
   }
 }
 

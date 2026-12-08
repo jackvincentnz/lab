@@ -11,7 +11,7 @@ import {
   within,
 } from "@lab/test-utils";
 import { createMemoryHistory, RouterProvider } from "@tanstack/react-router";
-import type { ItemStatus } from "./api";
+import type { Item, ItemStatus } from "./api";
 import { createSlateRouter } from "./router";
 import { SlateProvider } from "./SlateProvider";
 import {
@@ -323,6 +323,181 @@ function itemPanel() {
   return screen.queryByRole("complementary", { name: "Item details" });
 }
 
+function searchBox() {
+  return screen.getByRole("searchbox", { name: "Search every item" });
+}
+
+test("adds one history entry for a search however it changes", async () => {
+  const user = userEvent.setup();
+  const history = await renderApp(fakeSlateApi());
+  await user.type(searchBox(), "dom");
+  await screen.findByText("No items match “dom”.");
+
+  await user.type(searchBox(), "ain");
+
+  expect(
+    await screen.findByText("No items match “domain”."),
+  ).toBeInTheDocument();
+  expect(history.location.href).toBe("/items/search?q=domain");
+  expect(history.length).toBe(2);
+});
+
+test("returns on Back to the view and item open before a search", async () => {
+  const user = userEvent.setup();
+  const plan = item({ name: "Plan the week" });
+  const history = await renderApp(fakeSlateApi([plan]));
+  await openPlanTheWeek(user);
+  await user.type(searchBox(), "plan");
+  await screen.findByText(/Search results/);
+
+  act(() => history.back());
+
+  expect(
+    await screen.findByRole("complementary", { name: "Item details" }),
+  ).toBeInTheDocument();
+  expect(history.location.href).toBe(`/items/today?item=${plan.id}`);
+  expect(searchBox()).toHaveValue("");
+});
+
+test("returns to the view a search started from when it is cleared", async () => {
+  const user = userEvent.setup();
+  const history = await renderApp(fakeSlateApi(), "/items/deferred");
+  await user.type(searchBox(), "domain");
+  await screen.findByText("No items match “domain”.");
+
+  await user.click(screen.getByRole("button", { name: "Clear search" }));
+
+  expect(await screen.findByText("Nothing deferred.")).toBeInTheDocument();
+  expect(history.location.href).toBe("/items/deferred");
+});
+
+test("shows a search again on Back after it is cleared", async () => {
+  const user = userEvent.setup();
+  const history = await renderApp(fakeSlateApi());
+  await user.type(searchBox(), "domain");
+  await screen.findByText("No items match “domain”.");
+  await user.click(screen.getByRole("button", { name: "Clear search" }));
+  await screen.findByText(/Nothing on your slate yet/);
+
+  act(() => history.back());
+
+  expect(
+    await screen.findByText("No items match “domain”."),
+  ).toBeInTheDocument();
+  expect(searchBox()).toHaveValue("domain");
+});
+
+test("leaves a search on Back while a change to it waits", async () => {
+  const user = userEvent.setup();
+  const history = await renderApp(fakeSlateApi());
+  await user.type(searchBox(), "dom");
+  await screen.findByText("No items match “dom”.");
+  await user.type(searchBox(), "ain");
+
+  act(() => history.back());
+
+  expect(
+    await screen.findByText(/Nothing on your slate yet/),
+  ).toBeInTheDocument();
+  await act(() => new Promise((resolve) => setTimeout(resolve, 300)));
+  expect(history.location.href).toBe("/items/today");
+});
+
+test("returns to the view a search started from after visiting another view", async () => {
+  const user = userEvent.setup();
+  const history = await renderApp(fakeSlateApi(), "/items/deferred");
+  await user.type(searchBox(), "domain");
+  await screen.findByText("No items match “domain”.");
+  await user.click(screen.getByRole("link", { name: "Done" }));
+  await screen.findByText("Nothing done yet.");
+  act(() => history.back());
+  await screen.findByText("No items match “domain”.");
+
+  await user.click(screen.getByRole("button", { name: "Clear search" }));
+
+  expect(await screen.findByText("Nothing deferred.")).toBeInTheDocument();
+});
+
+test("returns to the view an earlier search started from when it is cleared", async () => {
+  const user = userEvent.setup();
+  const history = await renderApp(fakeSlateApi(), "/items/deferred");
+  await user.type(searchBox(), "domain");
+  await screen.findByText("No items match “domain”.");
+  await user.click(screen.getByRole("link", { name: "Done" }));
+  await user.type(searchBox(), "zebra");
+  await screen.findByText("No items match “zebra”.");
+  act(() => history.go(-2));
+  await screen.findByText("No items match “domain”.");
+
+  await user.click(screen.getByRole("button", { name: "Clear search" }));
+
+  expect(await screen.findByText("Nothing deferred.")).toBeInTheDocument();
+});
+
+test("stays on a view left by Back while its first search waits", async () => {
+  const user = userEvent.setup();
+  const history = await renderApp(fakeSlateApi(), "/items/deferred");
+  await user.click(screen.getByRole("link", { name: "Done" }));
+  await screen.findByText("Nothing done yet.");
+  await user.type(searchBox(), "domain");
+
+  act(() => history.back());
+
+  expect(await screen.findByText("Nothing deferred.")).toBeInTheDocument();
+  await act(() => new Promise((resolve) => setTimeout(resolve, 300)));
+  expect(history.location.href).toBe("/items/deferred");
+});
+
+test("returns to the view a search started from after opening one of its results", async () => {
+  const user = userEvent.setup();
+  const history = await renderApp(
+    fakeSlateApi([item({ name: "Plan the week" })]),
+    "/items/deferred",
+  );
+  await user.type(searchBox(), "plan");
+  await screen.findByText(/Search results/);
+  await openPlanTheWeek(user);
+  await user.click(screen.getByRole("button", { name: "Close details" }));
+
+  await user.click(screen.getByRole("button", { name: "Clear search" }));
+
+  await waitFor(() => expect(history.location.href).toBe("/items/deferred"));
+});
+
+test("shows the search in the address", async () => {
+  await renderApp(fakeSlateApi(), "/items/search?q=domain");
+
+  expect(
+    await screen.findByText("No items match “domain”."),
+  ).toBeInTheDocument();
+  expect(searchBox()).toHaveValue("domain");
+});
+
+test("shows an item opened from search results in the address", async () => {
+  const user = userEvent.setup();
+  const plan = item({ name: "Plan the week" });
+  const history = await renderApp(fakeSlateApi([plan]));
+  await user.type(searchBox(), "plan");
+  await screen.findByText(/Search results/);
+
+  await openPlanTheWeek(user);
+
+  expect(history.location.href).toBe(`/items/search?q=plan&item=${plan.id}`);
+});
+
+test.each([
+  ["no text", ""],
+  ["only spaces", "%20%20"],
+  ["text over the longest search", "x".repeat(201)],
+])("starts on Today for a search address with %s", async (_label, text) => {
+  const history = await renderApp(fakeSlateApi(), `/items/search?q=${text}`);
+
+  expect(
+    await screen.findByText(/Nothing on your slate yet/),
+  ).toBeInTheDocument();
+  expect(history.location.href).toBe("/items/today");
+});
+
 test("keeps an item open while its search changes", async () => {
   const user = userEvent.setup();
   const api = fakeSlateApi([item({ name: "Plan the week" })]);
@@ -340,6 +515,33 @@ test("keeps an item open while its search changes", async () => {
     ),
   );
   expect(itemPanel()).toBeInTheDocument();
+});
+
+test("keeps the item in a search's address while its results load", async () => {
+  const plan = item({ name: "Plan the week" });
+  const review = item({ name: "Review the month" });
+  let showReviewResults!: (items: Item[]) => void;
+  const reviewResults = new Promise<Item[]>(
+    (resolve) => (showReviewResults = resolve),
+  );
+  const api = fakeSlateApi();
+  api.listItems.mockImplementation((input) =>
+    input?.search === "review" ? reviewResults : Promise.resolve([plan]),
+  );
+  const history = await renderApp(api, `/items/search?q=plan&item=${plan.id}`);
+  await screen.findByRole("complementary", { name: "Item details" });
+  act(() => history.push(`/items/search?q=review&item=${review.id}`));
+
+  await act(async () => showReviewResults([review]));
+
+  expect(
+    within(
+      await screen.findByRole("complementary", { name: "Item details" }),
+    ).getByRole("button", { name: "Delete Review the month" }),
+  ).toBeInTheDocument();
+  expect(history.location.href).toBe(
+    `/items/search?q=review&item=${review.id}`,
+  );
 });
 
 test("closes the open item when a search starts", async () => {
