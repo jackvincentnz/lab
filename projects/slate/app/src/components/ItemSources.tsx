@@ -343,7 +343,7 @@ function SourceEditor({
           placeholder={
             draft.value.kind === "link"
               ? "https://"
-              : "A file path, claude:// or obsidian:// link, or anything else"
+              : "A file path, claude:// or obsidian://open link, or anything else"
           }
           value={draft.value.target}
           error={draft.value.target.trim() !== "" && targetError}
