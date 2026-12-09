@@ -117,6 +117,8 @@ describe("guardApp", () => {
     "claudefoo://example",
     "obsidian://new?vault=notes&file=Inbox&content=hello&overwrite=true",
     "obsidian://adv-uri?vault=notes&commandid=editor%3Adelete-paragraph",
+    "obsidian://new@open?file=Inbox",
+    "obsidian://open/../new?file=Inbox",
   ])("denies a window for %s without opening it", (url) => {
     const { contents, openExternally } = guardedContents();
     const [openWindow] = contents.setWindowOpenHandler.mock.calls[0]!;

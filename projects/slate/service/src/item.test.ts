@@ -62,6 +62,10 @@ describe("addItemInput", () => {
     ["Write [a note](obsidian://new?file=Inbox)", "obsidian://new?file=Inbox"],
     ["Write <obsidian://new?file=Inbox>", "obsidian://new?file=Inbox"],
     [
+      "Write [a note](obsidian://new@open?file=Inbox)",
+      "obsidian://new@open?file=Inbox",
+    ],
+    [
       "Open [the file][file]\n\n[file]: vscode://file/plan.md",
       "vscode://file/plan.md",
     ],

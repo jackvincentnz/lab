@@ -12,7 +12,12 @@ export function opensInSlate(url: string): boolean {
       return true;
     // Obsidian's other actions can create or overwrite notes.
     case "obsidian:":
-      return parsed.host === "open";
+      return (
+        parsed.host === "open" &&
+        parsed.pathname === "" &&
+        parsed.username === "" &&
+        parsed.password === ""
+      );
     default:
       return false;
   }
