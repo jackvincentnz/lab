@@ -138,6 +138,24 @@ describe("slateRouter", () => {
     await expect(updating).rejects.toMatchObject({ code: "BAD_REQUEST" });
   });
 
+  it("reports any other store failure as an internal error", async () => {
+    const failure = new Error("The database is locked");
+    store.update.mockImplementation(() => {
+      throw failure;
+    });
+
+    const updating = caller.updateItem({
+      id: crypto.randomUUID(),
+      status: "done",
+      updatedAt: "2026-11-22T09:00:00.000Z",
+    });
+
+    await expect(updating).rejects.toMatchObject({
+      code: "INTERNAL_SERVER_ERROR",
+      cause: failure,
+    });
+  });
+
   it("reports an unknown item on update", async () => {
     const updating = caller.updateItem({
       id: crypto.randomUUID(),

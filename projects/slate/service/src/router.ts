@@ -21,6 +21,26 @@ const t = initTRPC.context<Context>().create({
   },
 });
 
+const domainErrors = t.middleware(async ({ next }) => {
+  const result = await next();
+  if (!result.ok) {
+    const { cause } = result.error;
+    if (cause instanceof ItemChangedError) {
+      throw new TRPCError({ code: "CONFLICT", message: cause.message, cause });
+    }
+    if (cause instanceof SourceChangeError) {
+      throw new TRPCError({
+        code: "BAD_REQUEST",
+        message: cause.message,
+        cause,
+      });
+    }
+  }
+  return result;
+});
+
+const itemProcedure = t.procedure.use(domainErrors);
+
 const {
   listItems,
   addItem,
@@ -35,36 +55,34 @@ const {
 } = operations;
 
 const operationProcedures = {
-  listItems: t.procedure
+  listItems: itemProcedure
     .input(listItems.input.optional())
     .query(({ ctx, input }) => listItems.run(ctx.store, input)),
-  addItem: t.procedure
+  addItem: itemProcedure
     .input(addItem.input)
     .mutation(({ ctx, input }) => addItem.run(ctx.store, input)),
-  updateItem: t.procedure
+  updateItem: itemProcedure
     .input(updateItem.input)
-    .mutation(({ ctx, input }) =>
-      found(unchanged(() => updateItem.run(ctx.store, input))),
-    ),
-  moveItem: t.procedure
+    .mutation(({ ctx, input }) => found(updateItem.run(ctx.store, input))),
+  moveItem: itemProcedure
     .input(moveItem.input)
     .mutation(({ ctx, input }) => found(moveItem.run(ctx.store, input))),
-  deleteItem: t.procedure
+  deleteItem: itemProcedure
     .input(deleteItem.input)
     .mutation(({ ctx, input }) => found(deleteItem.run(ctx.store, input))),
-  restoreItem: t.procedure
+  restoreItem: itemProcedure
     .input(restoreItem.input)
     .mutation(({ ctx, input }) => found(restoreItem.run(ctx.store, input))),
-  listItemChanges: t.procedure
+  listItemChanges: itemProcedure
     .input(listItemChanges.input)
     .query(({ ctx, input }) => found(listItemChanges.run(ctx.store, input))),
-  relateItems: t.procedure
+  relateItems: itemProcedure
     .input(relateItems.input)
     .mutation(({ ctx, input }) => found(relateItems.run(ctx.store, input))),
-  unrelateItems: t.procedure
+  unrelateItems: itemProcedure
     .input(unrelateItems.input)
     .mutation(({ ctx, input }) => found(unrelateItems.run(ctx.store, input))),
-  listRelatedItems: t.procedure
+  listRelatedItems: itemProcedure
     .input(listRelatedItems.input)
     .query(({ ctx, input }) => found(listRelatedItems.run(ctx.store, input))),
 } satisfies Record<WebOperationName, AnyProcedure>;
@@ -84,28 +102,6 @@ export const slateRouter = t.router({
 });
 
 export type SlateRouter = typeof slateRouter;
-
-function unchanged<T>(update: () => T): T {
-  try {
-    return update();
-  } catch (error) {
-    if (error instanceof ItemChangedError) {
-      throw new TRPCError({
-        code: "CONFLICT",
-        message: error.message,
-        cause: error,
-      });
-    }
-    if (error instanceof SourceChangeError) {
-      throw new TRPCError({
-        code: "BAD_REQUEST",
-        message: error.message,
-        cause: error,
-      });
-    }
-    throw error;
-  }
-}
 
 function found<T>(result: T | undefined): T {
   if (result === undefined) {
