@@ -1,33 +1,28 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Text } from "@mantine/core";
+import { useWindowEvent } from "@mantine/hooks";
 
 export function LinkAddress() {
   const [address, setAddress] = useState<string>();
 
-  useEffect(() => {
-    function show(event: Event) {
-      const href =
-        event.target instanceof Element
-          ? event.target.closest("a[href]")?.getAttribute("href")
-          : undefined;
-      setAddress(href ? readable(href) : undefined);
+  function show(event: Event) {
+    const href =
+      event.target instanceof Element
+        ? event.target.closest("a[href]")?.getAttribute("href")
+        : undefined;
+    setAddress(href ? readable(href) : undefined);
+  }
+
+  function hide(event: FocusEvent | MouseEvent) {
+    if (event.relatedTarget === null) {
+      setAddress(undefined);
     }
-    function hide(event: FocusEvent | MouseEvent) {
-      if (event.relatedTarget === null) {
-        setAddress(undefined);
-      }
-    }
-    document.addEventListener("mouseover", show);
-    document.addEventListener("focusin", show);
-    document.addEventListener("mouseout", hide);
-    document.addEventListener("focusout", hide);
-    return () => {
-      document.removeEventListener("mouseover", show);
-      document.removeEventListener("focusin", show);
-      document.removeEventListener("mouseout", hide);
-      document.removeEventListener("focusout", hide);
-    };
-  }, []);
+  }
+
+  useWindowEvent("mouseover", show);
+  useWindowEvent("focusin", show);
+  useWindowEvent("mouseout", hide);
+  useWindowEvent("focusout", hide);
 
   if (address === undefined) {
     return null;
