@@ -69,14 +69,28 @@ describe("ItemDescription", () => {
     expect(link).toHaveAttribute("rel", "noreferrer");
   });
 
-  it("links to no claude link, which only a source may open", () => {
-    renderDescription(
-      item({ description: "See [the session](claude://example/session)" }),
-    );
+  it.each([
+    "http://example.com/docs",
+    "mailto:ops@example.com",
+    "claude://example/session",
+    "obsidian://open?vault=notes&file=daily%2F2026-11-27",
+  ])("links to %s, which Slate opens", (url) => {
+    renderDescription(item({ description: `See [the source](${url})` }));
 
-    const link = screen.getByText("the session").closest("a");
+    const link = screen.getByRole("link", { name: "the source" });
 
-    expect(link).toHaveAttribute("href", "");
+    expect(link).toHaveAttribute("href", url);
+  });
+
+  it.each([
+    "obsidian://new?file=Inbox",
+    "notes/plan.md",
+    "xmpp:ops@example.com",
+  ])("shows a link to %s, which Slate does not open, as text", (url) => {
+    renderDescription(item({ description: `See [the source](${url})` }));
+
+    expect(screen.getByText("See the source")).toBeInTheDocument();
+    expect(screen.queryByRole("link")).not.toBeInTheDocument();
   });
 
   it("leaves out raw HTML", () => {
@@ -108,6 +122,23 @@ describe("ItemDescription", () => {
     expect(markdown).toHaveValue("**Before** Friday");
     expect(markdown).toHaveFocus();
     expect(markdown).toHaveProperty("selectionStart", 17);
+  });
+
+  it("refuses to save a link that may act in another app", async () => {
+    const user = userEvent.setup();
+    const { onDescribe } = renderDescription();
+    await startEdit(user);
+
+    await user.paste(" in [a note](obsidian://new?file=Inbox)");
+    await user.keyboard("{Meta>}{Enter}{/Meta}");
+
+    expect(onDescribe).not.toHaveBeenCalled();
+    expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
+    expect(
+      screen.getByText(
+        "Give a description whose links Slate opens: web, email, claude:// or obsidian://open links. Put obsidian://new?file=Inbox in backticks, without link brackets, to keep it as text",
+      ),
+    ).toBeInTheDocument();
   });
 
   it("closes the editor and returns focus to Edit once the description is saved", async () => {

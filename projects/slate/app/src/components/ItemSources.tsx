@@ -343,7 +343,7 @@ function SourceEditor({
           placeholder={
             draft.value.kind === "link"
               ? "https://"
-              : "A file path, claude:// link or anything else"
+              : "A file path, claude:// or obsidian://open link, or anything else"
           }
           value={draft.value.target}
           error={draft.value.target.trim() !== "" && targetError}
@@ -438,14 +438,8 @@ function sourceTargetError({ kind, target }: SourceDraft): string | undefined {
     : undefined;
 }
 
-/** The desktop app opens only https links in the browser. */
 function isSourceLink(url: string): boolean {
   return URL.parse(url)?.protocol === "https:";
-}
-
-/** The desktop app opens claude links in Claude Desktop, and no other reference. */
-function isClaudeLink(text: string): boolean {
-  return URL.parse(text)?.protocol === "claude:";
 }
 
 interface SourceViewProps {
@@ -458,8 +452,8 @@ function SourceView({ source }: SourceViewProps) {
   }
   return (
     <Stack gap={2} component="span">
-      {isClaudeLink(source.text) ? (
-        <ExternalLink href={source.text}>{source.label}</ExternalLink>
+      {source.openUrl !== null ? (
+        <ExternalLink href={source.openUrl}>{source.label}</ExternalLink>
       ) : (
         <Text size="sm" component="span">
           {source.label}

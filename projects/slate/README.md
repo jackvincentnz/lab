@@ -99,4 +99,5 @@ bazel run //projects/slate -- --remote-debugging-port=9222
 - `projects/slate/desktop`: the Electron main process, which starts the service and opens the window.
 - `projects/slate/claude-extension`: the extension that connects Claude Desktop to Slate.
 - `projects/slate/launcher`: starts Electron for `bazel run` and stops it when `bazel run` stops.
+- `projects/slate/links`: the rules for which links Slate opens, shared by the service, desktop app and web UI.
 - `projects/slate/service`: the local service, which owns the database and serves the web UI.

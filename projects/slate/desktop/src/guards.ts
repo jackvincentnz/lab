@@ -1,3 +1,5 @@
+import { opensInSlate } from "../../links/src/links.js";
+
 interface GuardedEvent {
   preventDefault(): void;
 }
@@ -68,7 +70,7 @@ function guardWebContents(
   contents.on("will-navigate", cancelOffOrigin);
   contents.on("will-redirect", cancelOffOrigin);
   contents.setWindowOpenHandler(({ url }) => {
-    if (opensExternally(url)) {
+    if (opensInSlate(url)) {
       openExternally(url).catch((error: Error) =>
         log(`Could not open ${url}: ${error.message}`),
       );
@@ -87,9 +89,4 @@ function guardWebContents(
 
 function isGranted(permission: string): boolean {
   return permission === "clipboard-sanitized-write";
-}
-
-function opensExternally(url: string): boolean {
-  const protocol = URL.parse(url)?.protocol;
-  return protocol === "https:" || protocol === "claude:";
 }
