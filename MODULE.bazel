@@ -261,7 +261,7 @@ use_repo(playwright, "playwright")
 oci = use_extension("@rules_oci//oci:extensions.bzl", "oci")
 oci.pull(
     name = "distroless_java",
-    digest = "sha256:2e4bb3225d6b8a263fab9153e6dfcdc20dc596ae31e5ec631c485ea7952285ff",
+    digest = "sha256:fb1bb0b8cade771733089b5a2d9db181f9cbaf90073a955714ac14bf182cf9b7",
     image = "gcr.io/distroless/java17-debian13",
     platforms = [
         "linux/amd64",
