@@ -67,9 +67,9 @@ named after the directory.
 
 - Import `render`, `screen`, `userEvent` and the Vitest API from
   [`@lab/test-utils`](../../libs/test-utils/src/index.ts), so that every
-  component renders inside the same Mantine, modal, router and Apollo providers.
-  Pass `mockedProvider`, `route` and `path` to `render` for Apollo mocks and
-  routing, and `wrapper` for any other provider.
+  component renders inside the same Mantine, modal, React Router and Apollo
+  providers. Pass `mockedProvider`, `route` and `path` to `render` for Apollo
+  mocks and React Router routing, and `wrapper` for any other provider.
 - Build an app's `vite.config.ts` with `mergeConfig(bazelVitestConfig(), ...)`
   imported from [`@lab/vitest-config`](../../tools/bazel/vitest/config.ts), and
   add `//tools/bazel/vitest:test_config` to the app's `data`, so that test
