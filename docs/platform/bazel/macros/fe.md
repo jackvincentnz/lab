@@ -11,7 +11,7 @@ Declare Vite applications.
 ```starlark
 load("//tools/bazel:fe.bzl", "fe_app")
 
-fe_app(name, srcs, deps, assets, data, test_srcs, test_deps, test_shard_count, test_tags, stories, story_deps, visibility)
+fe_app(name, srcs, deps, assets, data, test_srcs, test_deps, test_shard_count, test_tags, stories, story_deps, file_routes, visibility)
 ```
 
 Declare one flattened Vite application per Bazel package.
@@ -24,6 +24,9 @@ defaults (including `[]`); keep overrides disjoint. Keep app-specific Vite/Vites
 configuration in the calling package; tests consume compiled JS. `test_run`
 gets one Bazel shard for every 75 test files once it has more than 75.
 Stories compile separately for an app-owned Storybook configuration.
+With `file_routes`, `route_tree` generates the TanStack Router route tree,
+`src/routeTree.gen.ts`, from the route files in `src/routes/`, and the
+production sources type-check against it.
 
 
 **PARAMETERS**
@@ -42,6 +45,7 @@ Stories compile separately for an app-owned Storybook configuration.
 | <a id="fe_app-test_tags"></a>test_tags |  Tags for the cacheable Vitest test target.   |  `[]` |
 | <a id="fe_app-stories"></a>stories |  Story sources; defaults to `src/**/*.stories.ts(x)`.   |  `None` |
 | <a id="fe_app-story_deps"></a>story_deps |  Additional story dependencies (e.g. @storybook/react).   |  `[]` |
+| <a id="fe_app-file_routes"></a>file_routes |  Generate the TanStack Router route tree from `src/routes/` with TanStack's default generator settings, and compile it with `srcs`.   |  `False` |
 | <a id="fe_app-visibility"></a>visibility |  Visibility of entry points, compiled src and stories.   |  `["//visibility:private"]` |
 
 

@@ -16,6 +16,7 @@ fe_app(
         "//projects/slate/icons:mark",
         "//tools/bazel/vitest:test_config",
     ],
+    file_routes = True,
     test_deps = [
         "//:node_modules/@lab/test-utils",
         "//:node_modules/@trpc/server",

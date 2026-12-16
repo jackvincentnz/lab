@@ -3,6 +3,7 @@
 Declare Vite applications.
 """
 
+load("@npm//:@tanstack/router-cli/package_json.bzl", tsr_bin = "bin")
 load("//tools/bazel:js.bzl", "js_library")
 load("//tools/bazel:ts.bzl", "ts_project")
 load("//tools/bazel/vite:vite.bzl", "vite_build", "vite_dev_server")
@@ -31,6 +32,13 @@ _STORY_PATTERNS = [
     "src/**/*.stories.tsx",
 ]
 
+_ROUTE_PATTERNS = [
+    "src/routes/**/*.ts",
+    "src/routes/**/*.tsx",
+]
+
+_ROUTE_TREE = "src/routeTree.gen.ts"
+
 _TEST_FILE_SUFFIXES = (".test.ts", ".test.tsx", ".spec.ts", ".spec.tsx")
 
 # Without isolation, one worker ran about 0.3 s per mops test file in CI while every test re-ran,
@@ -55,6 +63,7 @@ def fe_app(
         test_tags = [],
         stories = None,
         story_deps = [],
+        file_routes = False,
         visibility = ["//visibility:private"]):
     """Declare one flattened Vite application per Bazel package.
 
@@ -66,6 +75,9 @@ def fe_app(
     configuration in the calling package; tests consume compiled JS. `test_run`
     gets one Bazel shard for every 75 test files once it has more than 75.
     Stories compile separately for an app-owned Storybook configuration.
+    With `file_routes`, `route_tree` generates the TanStack Router route tree,
+    `src/routeTree.gen.ts`, from the route files in `src/routes/`, and the
+    production sources type-check against it.
 
     Args:
         name: Target name for the Vite dev server (normally the package basename).
@@ -88,6 +100,8 @@ def fe_app(
         test_tags: Tags for the cacheable Vitest test target.
         stories: Story sources; defaults to `src/**/*.stories.ts(x)`.
         story_deps: Additional story dependencies (e.g. @storybook/react).
+        file_routes: Generate the TanStack Router route tree from `src/routes/`
+            with TanStack's default generator settings, and compile it with `srcs`.
         visibility: Visibility of entry points, compiled src and stories.
     """
     if srcs == None:
@@ -104,6 +118,15 @@ def fe_app(
         )
     if stories == None:
         stories = native.glob(_STORY_PATTERNS, allow_empty = True)
+    if file_routes:
+        tsr_bin.tsr(
+            name = "route_tree",
+            srcs = native.glob(_ROUTE_PATTERNS, allow_empty = True),
+            outs = [_ROUTE_TREE],
+            args = ["generate"],
+            chdir = native.package_name(),
+        )
+        srcs = srcs + [":route_tree"]
 
     ts_project(
         name = "src_ts",

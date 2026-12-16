@@ -61,3 +61,13 @@ export function searchView(search: string): View {
     empty: `No items match “${search}”.`,
   };
 }
+
+export function viewPath(name: ViewName): string {
+  return name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+}
+
+export function viewAt(path: string): ViewName | undefined {
+  return (Object.keys(views) as ViewName[]).find(
+    (name) => viewPath(name) === path,
+  );
+}

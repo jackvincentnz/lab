@@ -33,6 +33,7 @@ bzl_library(
         ":ts",
         "//tools/bazel/vite",
         "//tools/bazel/vitest",
+        "@npm//:@tanstack/router-cli_bzl_library",
     ],
 )
 
