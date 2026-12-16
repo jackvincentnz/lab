@@ -5,16 +5,18 @@ import {
   createRouter,
   redirect,
   type RouterHistory,
+  useRouter,
 } from "@tanstack/react-router";
 import {
   createTRPCOptionsProxy,
   type TRPCOptionsProxy,
 } from "@trpc/tanstack-react-query";
-import { useCallback } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { z } from "zod";
 import type { SlateRouter } from "../../service/src/router.js";
 import type { SlateClient } from "./api";
 import { App, ItemPending, PageNotFound } from "./App";
+import { previousEntryIs } from "./historyEntries";
 import { findItemView } from "./itemLink";
 import { ItemsPage } from "./pages/ItemsPage";
 import { MAX_SEARCH_LENGTH, type ViewName, views } from "./views";
@@ -54,13 +56,34 @@ function withoutItem(id: string): SearchUpdate {
     previous.item === id ? { ...previous, item: undefined } : previous;
 }
 
-function useOpenItemHandlers(
-  openId: string | undefined,
-  change: ChangeOpenItem,
-) {
+interface OpenItemAddress {
+  openId: string | undefined;
+  change: ChangeOpenItem;
+  closedHref?: string;
+}
+
+function useOpenItemHandlers({ openId, change, closedHref }: OpenItemAddress) {
+  const router = useRouter();
+  const goingBackFrom = useRef<string>(undefined);
+  useEffect(() => {
+    if (openId !== goingBackFrom.current) {
+      goingBackFrom.current = undefined;
+    }
+  }, [openId]);
+  // Replacing the address with the one before it would leave two entries alike, so Back would seem to do nothing.
   const onItemGone = useCallback(
-    (id: string) => change(withoutItem(id), true),
-    [change],
+    (id: string) => {
+      if (id !== openId || id === goingBackFrom.current) {
+        return;
+      }
+      if (closedHref !== undefined && previousEntryIs(closedHref)) {
+        goingBackFrom.current = id;
+        router.history.back();
+      } else {
+        change(withoutItem(id), true);
+      }
+    },
+    [openId, closedHref, change, router],
   );
 
   return {
@@ -136,7 +159,15 @@ export function createSlateRouter({
         (update, replace) => void navigate({ search: update, replace }),
         [navigate],
       );
-      const handlers = useOpenItemHandlers(item, change);
+      const router = useRouter();
+      const handlers = useOpenItemHandlers({
+        openId: item,
+        change,
+        closedHref: router.buildLocation({
+          to: "/items/$view",
+          params: { view },
+        }).href,
+      });
 
       return <ItemsPage key={view} view={view} {...handlers} />;
     },
@@ -167,7 +198,8 @@ export function createSlateRouter({
           }),
         [navigate],
       );
-      const handlers = useOpenItemHandlers(item, change);
+      // Search results leave out a deleted item, so going back to them would leave Forward closing it again.
+      const handlers = useOpenItemHandlers({ openId: item, change });
 
       return <ItemsPage view="today" search={q} {...handlers} />;
     },
