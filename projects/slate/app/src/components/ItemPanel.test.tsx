@@ -9,6 +9,7 @@ import {
 } from "@lab/test-utils";
 import type { Item } from "../api";
 import { item } from "../test/fakes";
+import { TestRouterContext } from "../test/router";
 import { ItemPanel } from "./ItemPanel";
 
 type ItemPanelProps = Parameters<typeof ItemPanel>[0];
@@ -41,7 +42,7 @@ function renderPanel(
   const panel = (shown: Item, state: ChangeState) => (
     <ItemPanel
       item={shown}
-      link={`http://127.0.0.1:5197/?item=${shown.id}`}
+      link={`http://127.0.0.1:5197/items?item=${shown.id}`}
       width={440}
       readOnly={false}
       {...state}
@@ -49,7 +50,9 @@ function renderPanel(
       {...props}
     />
   );
-  const { rerender } = render(panel(panelItem, idle));
+  const { rerender } = render(panel(panelItem, idle), {
+    wrapper: TestRouterContext,
+  });
   return {
     ...handlers,
     disable: () => rerender(panel(panelItem, { ...idle, disabled: true })),
@@ -98,7 +101,7 @@ describe("ItemPanel", () => {
     await user.click(screen.getByRole("button", { name: "Copy link" }));
 
     expect(await navigator.clipboard.readText()).toBe(
-      `http://127.0.0.1:5197/?item=${shown.id}`,
+      `http://127.0.0.1:5197/items?item=${shown.id}`,
     );
     expect(
       screen.getByRole("button", { name: "Link copied" }),

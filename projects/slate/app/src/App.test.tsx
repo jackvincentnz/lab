@@ -13,18 +13,29 @@ import {
 import { createMemoryHistory, RouterProvider } from "@tanstack/react-router";
 import type { ItemStatus } from "./api";
 import { createSlateRouter } from "./router";
+import { SlateProvider } from "./SlateProvider";
 import {
   type FakeSlateApi,
   fakeSlateApi,
+  fakeSlateClients,
   item,
-  withSlateApi,
 } from "./test/fakes";
 
-async function renderApp(api: FakeSlateApi, path = "/") {
+function startApp(api: FakeSlateApi, path: string) {
   const history = createMemoryHistory({ initialEntries: [path] });
-  const router = createSlateRouter({ history });
-  await router.load();
-  render(<RouterProvider router={router} />, { wrapper: withSlateApi(api) });
+  const clients = fakeSlateClients(api);
+  const router = createSlateRouter({ history, ...clients });
+  render(
+    <SlateProvider {...clients}>
+      <RouterProvider router={router} />
+    </SlateProvider>,
+  );
+  return { history, router };
+}
+
+async function renderApp(api: FakeSlateApi, path = "/") {
+  const { history, router } = startApp(api, path);
+  await act(() => router.load());
   return history;
 }
 
@@ -387,25 +398,20 @@ test("closes the open item when another view is chosen", async () => {
   expect(itemPanel()).not.toBeInTheDocument();
 });
 
-test("shows no item open on returning with Forward to a view that Back left", async () => {
+test("reopens an item on Forward after Back closed it", async () => {
   const user = userEvent.setup();
-  const api = fakeSlateApi();
-  const plan = item({ name: "Plan the week" });
-  api.listItems.mockImplementation((input) =>
-    Promise.resolve(input?.statuses ? [] : [plan]),
+  const history = await renderApp(
+    fakeSlateApi([item({ name: "Plan the week" })]),
   );
-  const history = await renderApp(api, "/items/delegated");
-  await user.click(screen.getByRole("link", { name: "Today" }));
   await openPlanTheWeek(user);
   act(() => history.back());
-  await screen.findByText("Nothing delegated.");
+  await waitFor(() => expect(itemPanel()).not.toBeInTheDocument());
 
   act(() => history.forward());
 
   expect(
-    await screen.findByRole("button", { name: "Open Plan the week" }),
+    await screen.findByRole("complementary", { name: "Item details" }),
   ).toBeInTheDocument();
-  expect(itemPanel()).not.toBeInTheDocument();
 });
 
 test("focuses the search with Command K from another text box", async () => {
@@ -421,7 +427,7 @@ test("focuses the search with Command K from another text box", async () => {
 });
 
 function linkTo(id: string) {
-  return `/?item=${id}`;
+  return `/items?item=${id}`;
 }
 
 test.each<[ItemStatus, string]>([
@@ -464,8 +470,188 @@ test("replaces a link with the address of its item's view", async () => {
   expect(
     await screen.findByRole("complementary", { name: "Item details" }),
   ).toBeInTheDocument();
-  expect(history.location.href).toBe("/items/done");
+  expect(history.location.href).toBe(`/items/done?item=${linked.id}`);
   expect(history.length).toBe(1);
+});
+
+test("shows the open item in the address", async () => {
+  const user = userEvent.setup();
+  const plan = item({ name: "Plan the week" });
+  const history = await renderApp(fakeSlateApi([plan]));
+
+  await openPlanTheWeek(user);
+
+  expect(history.location.href).toBe(`/items/today?item=${plan.id}`);
+  expect(history.length).toBe(2);
+});
+
+test("returns to a closed item on Back", async () => {
+  const user = userEvent.setup();
+  const history = await renderApp(
+    fakeSlateApi([item({ name: "Plan the week" })]),
+  );
+  await openPlanTheWeek(user);
+  await user.click(screen.getByRole("button", { name: "Close details" }));
+
+  act(() => history.back());
+
+  expect(
+    await screen.findByRole("complementary", { name: "Item details" }),
+  ).toBeInTheDocument();
+});
+
+test("opens the item in the address", async () => {
+  const plan = item({ name: "Plan the week" });
+
+  await renderApp(fakeSlateApi([plan]), `/items/today?item=${plan.id}`);
+
+  expect(
+    within(
+      await screen.findByRole("complementary", { name: "Item details" }),
+    ).getByRole("heading", { name: "Plan the week" }),
+  ).toBeInTheDocument();
+});
+
+test("moves an item's address to the view it is in now", async () => {
+  const moved = item({ name: "Order monitors", status: "deferred" });
+  const api = fakeSlateApi();
+  api.listItems.mockImplementation((input) =>
+    Promise.resolve(input?.statuses && !input.deleted ? [moved] : []),
+  );
+
+  const history = await renderApp(api, `/items/today?item=${moved.id}`);
+
+  expect(
+    await screen.findByRole("complementary", { name: "Item details" }),
+  ).toBeInTheDocument();
+  expect(history.location.href).toBe(`/items/deferred?item=${moved.id}`);
+  expect(history.length).toBe(1);
+});
+
+test("keeps an item's address on a view that still lists it", async () => {
+  const doneToday = item({ name: "Order monitors", status: "done" });
+
+  const history = await renderApp(
+    fakeSlateApi([doneToday]),
+    `/items/today?item=${doneToday.id}`,
+  );
+
+  expect(
+    await screen.findByRole("complementary", { name: "Item details" }),
+  ).toBeInTheDocument();
+  expect(history.location.href).toBe(`/items/today?item=${doneToday.id}`);
+});
+
+test("moves a deleted item's address to the Deleted view", async () => {
+  const deleted = item({ name: "Order monitors" });
+  const api = fakeSlateApi();
+  api.listItems.mockImplementation((input) =>
+    Promise.resolve(input?.deleted ? [deleted] : []),
+  );
+
+  const history = await renderApp(api, `/items/today?item=${deleted.id}`);
+
+  expect(
+    await screen.findByRole("complementary", { name: "Item details" }),
+  ).toBeInTheDocument();
+  expect(history.location.href).toBe(`/items/deleted?item=${deleted.id}`);
+});
+
+test.each([
+  ["an item that does not exist", crypto.randomUUID()],
+  ["a value that is not an item id", "not-an-id"],
+])(
+  "shows the view with no item open for the address of %s",
+  async (_label, id) => {
+    const history = await renderApp(fakeSlateApi(), `/items/today?item=${id}`);
+
+    expect(
+      await screen.findByText(/Nothing on your slate yet/),
+    ).toBeInTheDocument();
+    expect(itemPanel()).not.toBeInTheDocument();
+    expect(history.location.href).toBe("/items/today");
+  },
+);
+
+test("starts a link with no item on Today", async () => {
+  const history = await renderApp(fakeSlateApi(), "/items");
+
+  expect(history.location.href).toBe("/items/today");
+});
+
+test("closes a deleted item without adding a history entry", async () => {
+  const user = userEvent.setup();
+  const plan = item({ name: "Plan the week" });
+  const api = fakeSlateApi([plan]);
+  api.deleteItem.mockResolvedValue(plan);
+  const history = await renderApp(api);
+  await openPlanTheWeek(user);
+  api.listItems.mockResolvedValue([]);
+
+  await user.click(
+    screen.getByRole("button", { name: "Delete Plan the week" }),
+  );
+
+  await waitFor(() => expect(itemPanel()).not.toBeInTheDocument());
+  expect(history.location.href).toBe("/items/today");
+  expect(history.length).toBe(2);
+});
+
+function relatedAcrossViews() {
+  const plan = item({ name: "Plan the week" });
+  const travel = item({ name: "Book travel", status: "deferred" });
+  const api = fakeSlateApi();
+  api.listItems.mockImplementation((input) => {
+    if (input?.search !== undefined) {
+      return Promise.resolve([plan]);
+    }
+    if (input?.statuses?.length === 1) {
+      return Promise.resolve(input.statuses[0] === "deferred" ? [travel] : []);
+    }
+    if (input?.statuses !== undefined) {
+      return Promise.resolve(input.deleted ? [] : [plan, travel]);
+    }
+    return Promise.resolve([plan]);
+  });
+  api.listRelatedItems.mockImplementation(({ id }) =>
+    Promise.resolve(id === plan.id ? [travel] : [plan]),
+  );
+  return { api, travel };
+}
+
+test("opens a related item from another view in its view", async () => {
+  const user = userEvent.setup();
+  const { api, travel } = relatedAcrossViews();
+  const history = await renderApp(api);
+  await openPlanTheWeek(user);
+
+  await user.click(await screen.findByRole("link", { name: "Book travel" }));
+
+  expect(
+    within(
+      await screen.findByRole("complementary", { name: "Item details" }),
+    ).getByRole("heading", { name: "Book travel" }),
+  ).toBeInTheDocument();
+  expect(history.location.href).toBe(`/items/deferred?item=${travel.id}`);
+});
+
+test("leaves the search to open a related item outside its results", async () => {
+  const user = userEvent.setup();
+  const { api } = relatedAcrossViews();
+  await renderApp(api);
+  const search = screen.getByRole("searchbox", { name: "Search every item" });
+  await user.type(search, "plan");
+  await screen.findByText(/Search results/);
+  await openPlanTheWeek(user);
+
+  await user.click(await screen.findByRole("link", { name: "Book travel" }));
+
+  expect(
+    within(
+      await screen.findByRole("complementary", { name: "Item details" }),
+    ).getByRole("heading", { name: "Book travel" }),
+  ).toBeInTheDocument();
+  expect(search).toHaveValue("");
 });
 
 function findLinkedItemSlowly() {
@@ -480,19 +666,19 @@ function findLinkedItemSlowly() {
 
 test("shows the view chosen while a linked item is still being found", async () => {
   const user = userEvent.setup();
-  await renderApp(findLinkedItemSlowly(), linkTo("still-looking"));
+  startApp(findLinkedItemSlowly(), linkTo(crypto.randomUUID()));
 
-  await user.click(screen.getByRole("link", { name: "Deferred" }));
+  await user.click(await screen.findByRole("link", { name: "Deferred" }));
 
   expect(await screen.findByText("Nothing deferred.")).toBeInTheDocument();
 });
 
 test("shows a search made while a linked item is still being found", async () => {
   const user = userEvent.setup();
-  await renderApp(findLinkedItemSlowly(), linkTo("still-looking"));
+  startApp(findLinkedItemSlowly(), linkTo(crypto.randomUUID()));
 
   await user.type(
-    screen.getByRole("searchbox", { name: "Search every item" }),
+    await screen.findByRole("searchbox", { name: "Search every item" }),
     "zebra",
   );
 
@@ -520,7 +706,7 @@ test("opens a deleted linked item in the Deleted view", async () => {
 });
 
 test("starts on Today when a linked item is not found", async () => {
-  await renderApp(fakeSlateApi(), linkTo("missing"));
+  await renderApp(fakeSlateApi(), linkTo(crypto.randomUUID()));
 
   expect(
     await screen.findByText(/Nothing on your slate yet/),

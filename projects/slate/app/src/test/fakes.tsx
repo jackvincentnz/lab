@@ -1,4 +1,5 @@
 import type { PropsWithChildren } from "react";
+import type { QueryClient } from "@tanstack/react-query";
 import {
   createTRPCClient,
   TRPCClientError,
@@ -12,6 +13,7 @@ import { vi, type Mock } from "@lab/test-utils";
 import type { SlateRouter } from "../../../service/src/router.js";
 import {
   createQueryClient,
+  type SlateClient,
   type AddItemInput,
   type DeleteItemInput,
   type Item,
@@ -121,7 +123,12 @@ function clientError(error: unknown) {
   return TRPCClientError.from(error as Error);
 }
 
-export function withSlateApi(api: FakeSlateApi) {
+interface FakeSlateClients {
+  client: SlateClient;
+  queryClient: QueryClient;
+}
+
+export function fakeSlateClients(api: FakeSlateApi): FakeSlateClients {
   const client = createTRPCClient<SlateRouter>({ links: [fakeLink(api)] });
   const queryClient = createQueryClient();
   const defaults = queryClient.getDefaultOptions();
@@ -129,6 +136,11 @@ export function withSlateApi(api: FakeSlateApi) {
     ...defaults,
     queries: { ...defaults.queries, retry: false },
   });
+  return { client, queryClient };
+}
+
+export function withSlateApi(api: FakeSlateApi) {
+  const { client, queryClient } = fakeSlateClients(api);
 
   return function SlateApiWrapper({ children }: PropsWithChildren) {
     return (
