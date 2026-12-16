@@ -8,6 +8,9 @@ dist
 user.bazelrc
 .bazelbsp
 .bazel_env
+# TanStack Router generator output, which Bazel builds for fe_app's file_routes
+routeTree.gen.ts
+.tanstack
 
 # Node
 node_modules

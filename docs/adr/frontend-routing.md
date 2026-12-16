@@ -42,8 +42,8 @@ This accepts two routers in the repository until Mops and WIDE move.
 
 - An app's addresses survive a reload, a link and Back and Forward.
 - Links between pages are checked by the type check.
-- The build has to generate the route tree before it type-checks an app. Until that step exists in
-  Bazel, routes are written in code.
+- The build generates the route tree, which is not committed, so an editor resolves it only after
+  the app has been built.
 - A server that serves an app answers every page path with it, so that a reload or pasted address
   loads the app.
 - Tests of an app on TanStack Router render its router themselves rather than through
