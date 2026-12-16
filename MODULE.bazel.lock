@@ -604,11 +604,11 @@
     },
     "@@rules_playwright+//playwright:extensions.bzl%playwright": {
       "general": {
-        "bzlTransitiveDigest": "Egj0xTZiUYxA19h2kJ7mTZJt1CdakGS6RXyIVagmG24=",
-        "usagesDigest": "k7VhE7MEMGh7CDJvLxmRfZf8dgRx6EYq2PhRIxJ+oNo=",
+        "bzlTransitiveDigest": "4VMubDuSnazjxndq7yqoKbcyGziuSfH5HZDJdzR14zs=",
+        "usagesDigest": "nqfJw3PGwOHh3FdJh6ljxcZdeAKU9KJMiUqBeQGfQco=",
         "recordedInputs": [
           "REPO_MAPPING:rules_playwright+,bazel_tools bazel_tools",
-          "FILE:@@rules_playwright+//tools/release/artifacts/cli-arm64-apple-darwin 67731b424ce41adff3be0b4f612c60be0bddb53454eab0a5c415815d9c97f9cc",
+          "FILE:@@rules_playwright+//tools/release/artifacts/cli-arm64-apple-darwin dd1256f2f2ab5f148930f2bd070ce94876dc4c9b678fb9166c368db2efff4a47",
           "FILE:@@rules_playwright+//tools/release/artifacts/cli-x86_64-apple-darwin f65fdf29d7763b59011e39415a584b598b6ed9f69fdbbff8d7aa677c0f7ddeaf",
           "FILE:@@rules_playwright+//tools/release/artifacts/cli-arm64-unknown-linux-musl deed0cd49328b6c47caa826b59ae4ad1eb4979ce016acdc467ac72e9e0b092d9",
           "FILE:@@rules_playwright+//tools/release/artifacts/cli-x86_64-unknown-linux-musl c478e5f07bc0a2b513ff7e7d9f33e9420e8f3bac4ec058c3e3bf332bff8362a1"
@@ -619,8 +619,6 @@
             "attributes": {
               "integrity": "sha256-ieX7MC1xEehgOwtZHsyCXOWrW3QDz4B4hEKkWEWsix8=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/android/1001/android.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/android/1001/android.zip",
                 "https://cdn.playwright.dev/builds/android/1001/android.zip"
               ]
             }
@@ -630,8 +628,6 @@
             "attributes": {
               "integrity": "sha256-ieX7MC1xEehgOwtZHsyCXOWrW3QDz4B4hEKkWEWsix8=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/android/1001/android.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/android/1001/android.zip",
                 "https://cdn.playwright.dev/builds/android/1001/android.zip"
               ]
             }
@@ -641,8 +637,6 @@
             "attributes": {
               "integrity": "sha256-ieX7MC1xEehgOwtZHsyCXOWrW3QDz4B4hEKkWEWsix8=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/android/1001/android.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/android/1001/android.zip",
                 "https://cdn.playwright.dev/builds/android/1001/android.zip"
               ]
             }
@@ -652,8 +646,6 @@
             "attributes": {
               "integrity": "sha256-ieX7MC1xEehgOwtZHsyCXOWrW3QDz4B4hEKkWEWsix8=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/android/1001/android.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/android/1001/android.zip",
                 "https://cdn.playwright.dev/builds/android/1001/android.zip"
               ]
             }
@@ -663,8 +655,6 @@
             "attributes": {
               "integrity": "sha256-ieX7MC1xEehgOwtZHsyCXOWrW3QDz4B4hEKkWEWsix8=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/android/1001/android.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/android/1001/android.zip",
                 "https://cdn.playwright.dev/builds/android/1001/android.zip"
               ]
             }
@@ -674,8 +664,6 @@
             "attributes": {
               "integrity": "sha256-ieX7MC1xEehgOwtZHsyCXOWrW3QDz4B4hEKkWEWsix8=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/android/1001/android.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/android/1001/android.zip",
                 "https://cdn.playwright.dev/builds/android/1001/android.zip"
               ]
             }
@@ -685,8 +673,6 @@
             "attributes": {
               "integrity": "sha256-ieX7MC1xEehgOwtZHsyCXOWrW3QDz4B4hEKkWEWsix8=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/android/1001/android.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/android/1001/android.zip",
                 "https://cdn.playwright.dev/builds/android/1001/android.zip"
               ]
             }
@@ -696,8 +682,6 @@
             "attributes": {
               "integrity": "sha256-ieX7MC1xEehgOwtZHsyCXOWrW3QDz4B4hEKkWEWsix8=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/android/1001/android.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/android/1001/android.zip",
                 "https://cdn.playwright.dev/builds/android/1001/android.zip"
               ]
             }
@@ -707,8 +691,6 @@
             "attributes": {
               "integrity": "sha256-ieX7MC1xEehgOwtZHsyCXOWrW3QDz4B4hEKkWEWsix8=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/android/1001/android.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/android/1001/android.zip",
                 "https://cdn.playwright.dev/builds/android/1001/android.zip"
               ]
             }
@@ -718,8 +700,6 @@
             "attributes": {
               "integrity": "sha256-ieX7MC1xEehgOwtZHsyCXOWrW3QDz4B4hEKkWEWsix8=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/android/1001/android.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/android/1001/android.zip",
                 "https://cdn.playwright.dev/builds/android/1001/android.zip"
               ]
             }
@@ -729,8 +709,6 @@
             "attributes": {
               "integrity": "sha256-ieX7MC1xEehgOwtZHsyCXOWrW3QDz4B4hEKkWEWsix8=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/android/1001/android.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/android/1001/android.zip",
                 "https://cdn.playwright.dev/builds/android/1001/android.zip"
               ]
             }
@@ -740,8 +718,6 @@
             "attributes": {
               "integrity": "sha256-ieX7MC1xEehgOwtZHsyCXOWrW3QDz4B4hEKkWEWsix8=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/android/1001/android.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/android/1001/android.zip",
                 "https://cdn.playwright.dev/builds/android/1001/android.zip"
               ]
             }
@@ -751,8 +727,6 @@
             "attributes": {
               "integrity": "sha256-ieX7MC1xEehgOwtZHsyCXOWrW3QDz4B4hEKkWEWsix8=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/android/1001/android.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/android/1001/android.zip",
                 "https://cdn.playwright.dev/builds/android/1001/android.zip"
               ]
             }
@@ -762,8 +736,6 @@
             "attributes": {
               "integrity": "sha256-ieX7MC1xEehgOwtZHsyCXOWrW3QDz4B4hEKkWEWsix8=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/android/1001/android.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/android/1001/android.zip",
                 "https://cdn.playwright.dev/builds/android/1001/android.zip"
               ]
             }
@@ -773,8 +745,6 @@
             "attributes": {
               "integrity": "sha256-ieX7MC1xEehgOwtZHsyCXOWrW3QDz4B4hEKkWEWsix8=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/android/1001/android.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/android/1001/android.zip",
                 "https://cdn.playwright.dev/builds/android/1001/android.zip"
               ]
             }
@@ -784,8 +754,6 @@
             "attributes": {
               "integrity": "sha256-ieX7MC1xEehgOwtZHsyCXOWrW3QDz4B4hEKkWEWsix8=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/android/1001/android.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/android/1001/android.zip",
                 "https://cdn.playwright.dev/builds/android/1001/android.zip"
               ]
             }
@@ -795,8 +763,6 @@
             "attributes": {
               "integrity": "sha256-ieX7MC1xEehgOwtZHsyCXOWrW3QDz4B4hEKkWEWsix8=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/android/1001/android.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/android/1001/android.zip",
                 "https://cdn.playwright.dev/builds/android/1001/android.zip"
               ]
             }
@@ -806,8 +772,6 @@
             "attributes": {
               "integrity": "sha256-ieX7MC1xEehgOwtZHsyCXOWrW3QDz4B4hEKkWEWsix8=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/android/1001/android.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/android/1001/android.zip",
                 "https://cdn.playwright.dev/builds/android/1001/android.zip"
               ]
             }
@@ -817,8 +781,6 @@
             "attributes": {
               "integrity": "sha256-ieX7MC1xEehgOwtZHsyCXOWrW3QDz4B4hEKkWEWsix8=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/android/1001/android.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/android/1001/android.zip",
                 "https://cdn.playwright.dev/builds/android/1001/android.zip"
               ]
             }
@@ -828,8 +790,6 @@
             "attributes": {
               "integrity": "sha256-ieX7MC1xEehgOwtZHsyCXOWrW3QDz4B4hEKkWEWsix8=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/android/1001/android.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/android/1001/android.zip",
                 "https://cdn.playwright.dev/builds/android/1001/android.zip"
               ]
             }
@@ -839,8 +799,6 @@
             "attributes": {
               "integrity": "sha256-ieX7MC1xEehgOwtZHsyCXOWrW3QDz4B4hEKkWEWsix8=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/android/1001/android.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/android/1001/android.zip",
                 "https://cdn.playwright.dev/builds/android/1001/android.zip"
               ]
             }
@@ -850,8 +808,6 @@
             "attributes": {
               "integrity": "sha256-ieX7MC1xEehgOwtZHsyCXOWrW3QDz4B4hEKkWEWsix8=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/android/1001/android.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/android/1001/android.zip",
                 "https://cdn.playwright.dev/builds/android/1001/android.zip"
               ]
             }
@@ -861,8 +817,6 @@
             "attributes": {
               "integrity": "sha256-ieX7MC1xEehgOwtZHsyCXOWrW3QDz4B4hEKkWEWsix8=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/android/1001/android.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/android/1001/android.zip",
                 "https://cdn.playwright.dev/builds/android/1001/android.zip"
               ]
             }
@@ -872,8 +826,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-linux-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-linux-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-linux-arm64.zip"
               ]
             }
@@ -883,8 +835,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-linux.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-linux.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-linux.zip"
               ]
             }
@@ -894,8 +844,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-linux-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-linux-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-linux-arm64.zip"
               ]
             }
@@ -905,8 +853,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-linux.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-linux.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-linux.zip"
               ]
             }
@@ -916,8 +862,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-linux-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-linux-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-headless-shell-linux-arm64.zip"
               ]
             }
@@ -927,8 +871,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-linux.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-linux.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-headless-shell-linux.zip"
               ]
             }
@@ -938,8 +880,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-linux-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-linux-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-headless-shell-linux-arm64.zip"
               ]
             }
@@ -949,8 +889,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-linux.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-linux.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-headless-shell-linux.zip"
               ]
             }
@@ -960,8 +898,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-mac.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-headless-shell-mac.zip"
               ]
             }
@@ -971,8 +907,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-mac-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-mac-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-headless-shell-mac-arm64.zip"
               ]
             }
@@ -982,8 +916,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-mac.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-headless-shell-mac.zip"
               ]
             }
@@ -993,8 +925,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-mac-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-mac-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-headless-shell-mac-arm64.zip"
               ]
             }
@@ -1004,8 +934,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-mac.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-headless-shell-mac.zip"
               ]
             }
@@ -1015,8 +943,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-mac-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-mac-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-headless-shell-mac-arm64.zip"
               ]
             }
@@ -1026,8 +952,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-mac.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-headless-shell-mac.zip"
               ]
             }
@@ -1037,8 +961,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-mac-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-mac-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-headless-shell-mac-arm64.zip"
               ]
             }
@@ -1048,8 +970,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-mac.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-headless-shell-mac.zip"
               ]
             }
@@ -1059,8 +979,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-mac-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-mac-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-headless-shell-mac-arm64.zip"
               ]
             }
@@ -1070,8 +988,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-linux-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-linux-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-headless-shell-linux-arm64.zip"
               ]
             }
@@ -1081,8 +997,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-linux.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-linux.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-headless-shell-linux.zip"
               ]
             }
@@ -1092,8 +1006,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-linux-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-linux-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-headless-shell-linux-arm64.zip"
               ]
             }
@@ -1103,8 +1015,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-linux.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-linux.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-headless-shell-linux.zip"
               ]
             }
@@ -1114,8 +1024,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-linux-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-linux-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-headless-shell-linux-arm64.zip"
               ]
             }
@@ -1125,8 +1033,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-linux.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-linux.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-headless-shell-linux.zip"
               ]
             }
@@ -1136,8 +1042,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-mac.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-mac.zip"
               ]
             }
@@ -1147,8 +1051,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-mac.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-mac.zip"
               ]
             }
@@ -1158,8 +1060,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-mac.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-mac.zip"
               ]
             }
@@ -1169,8 +1069,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-mac.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-mac.zip"
               ]
             }
@@ -1180,8 +1078,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-mac-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-mac-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-mac-arm64.zip"
               ]
             }
@@ -1191,8 +1087,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-mac.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-mac.zip"
               ]
             }
@@ -1202,8 +1096,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-mac-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-mac-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-mac-arm64.zip"
               ]
             }
@@ -1213,8 +1105,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-mac.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-mac.zip"
               ]
             }
@@ -1224,8 +1114,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-mac-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-mac-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-mac-arm64.zip"
               ]
             }
@@ -1235,8 +1123,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-mac.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-mac.zip"
               ]
             }
@@ -1246,8 +1132,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-mac-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-mac-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-mac-arm64.zip"
               ]
             }
@@ -1257,8 +1141,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-mac.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-mac.zip"
               ]
             }
@@ -1268,8 +1150,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-mac-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-mac-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-mac-arm64.zip"
               ]
             }
@@ -1279,8 +1159,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-linux-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-linux-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-linux-arm64.zip"
               ]
             }
@@ -1290,8 +1168,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-linux.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-linux.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-linux.zip"
               ]
             }
@@ -1301,8 +1177,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-linux-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-linux-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-linux-arm64.zip"
               ]
             }
@@ -1312,8 +1186,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-linux.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-linux.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-linux.zip"
               ]
             }
@@ -1323,8 +1195,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-linux-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-linux-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-linux-arm64.zip"
               ]
             }
@@ -1334,8 +1204,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-linux.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-linux.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-linux.zip"
               ]
             }
@@ -1345,8 +1213,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-linux-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-linux-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-linux-arm64.zip"
               ]
             }
@@ -1356,8 +1222,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-linux.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-linux.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-linux.zip"
               ]
             }
@@ -1367,8 +1231,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-mac.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-mac.zip"
               ]
             }
@@ -1378,8 +1240,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-mac-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-mac-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-mac-arm64.zip"
               ]
             }
@@ -1389,8 +1249,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-mac.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-mac.zip"
               ]
             }
@@ -1400,8 +1258,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-mac-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-mac-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-mac-arm64.zip"
               ]
             }
@@ -1411,8 +1267,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-mac.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-mac.zip"
               ]
             }
@@ -1422,8 +1276,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-mac-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-mac-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-mac-arm64.zip"
               ]
             }
@@ -1433,8 +1285,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-mac.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-mac.zip"
               ]
             }
@@ -1444,8 +1294,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-mac-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-mac-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-mac-arm64.zip"
               ]
             }
@@ -1455,8 +1303,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-mac.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-mac.zip"
               ]
             }
@@ -1466,8 +1312,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-mac-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-mac-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-mac-arm64.zip"
               ]
             }
@@ -1477,8 +1321,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-linux-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-linux-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-linux-arm64.zip"
               ]
             }
@@ -1488,8 +1330,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-linux.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-linux.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-linux.zip"
               ]
             }
@@ -1499,8 +1339,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-linux-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-linux-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-linux-arm64.zip"
               ]
             }
@@ -1510,8 +1348,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-linux.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-linux.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-linux.zip"
               ]
             }
@@ -1521,8 +1357,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-linux-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-linux-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-linux-arm64.zip"
               ]
             }
@@ -1532,8 +1366,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-linux.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-linux.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-headless-shell-linux.zip"
               ]
             }
@@ -1543,8 +1375,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac.zip"
               ]
             }
@@ -1554,8 +1384,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac.zip"
               ]
             }
@@ -1565,8 +1393,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac.zip"
               ]
             }
@@ -1576,8 +1402,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac.zip"
               ]
             }
@@ -1587,8 +1411,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac-arm64.zip"
               ]
             }
@@ -1598,8 +1420,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac.zip"
               ]
             }
@@ -1609,8 +1429,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac-arm64.zip"
               ]
             }
@@ -1620,8 +1438,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac.zip"
               ]
             }
@@ -1631,8 +1447,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac-arm64.zip"
               ]
             }
@@ -1642,8 +1456,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac.zip"
               ]
             }
@@ -1653,8 +1465,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac-arm64.zip"
               ]
             }
@@ -1664,8 +1474,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac.zip"
               ]
             }
@@ -1675,8 +1483,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-mac-arm64.zip"
               ]
             }
@@ -1686,8 +1492,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-linux-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-linux-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-linux-arm64.zip"
               ]
             }
@@ -1697,8 +1501,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-linux.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-linux.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-linux.zip"
               ]
             }
@@ -1708,8 +1510,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-linux-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-linux-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-linux-arm64.zip"
               ]
             }
@@ -1719,8 +1519,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-linux.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-linux.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-linux.zip"
               ]
             }
@@ -1730,8 +1528,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-linux-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-linux-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-linux-arm64.zip"
               ]
             }
@@ -1741,8 +1537,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-linux.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-linux.zip",
                 "https://cdn.playwright.dev/builds/chromium-tip-of-tree/1371/chromium-tip-of-tree-linux.zip"
               ]
             }
@@ -1752,8 +1546,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-linux-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-linux-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-linux-arm64.zip"
               ]
             }
@@ -1763,8 +1555,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-linux.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-linux.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-linux.zip"
               ]
             }
@@ -1774,8 +1564,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-linux-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-linux-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-linux-arm64.zip"
               ]
             }
@@ -1785,8 +1573,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-linux.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-linux.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-linux.zip"
               ]
             }
@@ -1796,8 +1582,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-linux-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-linux-arm64.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-linux-arm64.zip"
               ]
             }
@@ -1807,8 +1591,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-linux.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-linux.zip",
                 "https://cdn.playwright.dev/builds/chromium/1194/chromium-linux.zip"
               ]
             }
@@ -1818,8 +1600,6 @@
             "attributes": {
               "integrity": "sha256-JijAPwUxj/gSyMm6ryB96i3fU+gYwNyTZxSw++OvsAk=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux-arm64.zip",
                 "https://cdn.playwright.dev/builds/ffmpeg/1011/ffmpeg-linux-arm64.zip"
               ]
             }
@@ -1829,8 +1609,6 @@
             "attributes": {
               "integrity": "sha256-68dPxblIMBdqPCkUrpa9i8f2qR9PM4kCMPhKFy7mHMw=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux.zip",
                 "https://cdn.playwright.dev/builds/ffmpeg/1011/ffmpeg-linux.zip"
               ]
             }
@@ -1840,8 +1618,6 @@
             "attributes": {
               "integrity": "sha256-JijAPwUxj/gSyMm6ryB96i3fU+gYwNyTZxSw++OvsAk=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux-arm64.zip",
                 "https://cdn.playwright.dev/builds/ffmpeg/1011/ffmpeg-linux-arm64.zip"
               ]
             }
@@ -1851,8 +1627,6 @@
             "attributes": {
               "integrity": "sha256-68dPxblIMBdqPCkUrpa9i8f2qR9PM4kCMPhKFy7mHMw=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux.zip",
                 "https://cdn.playwright.dev/builds/ffmpeg/1011/ffmpeg-linux.zip"
               ]
             }
@@ -1862,8 +1636,6 @@
             "attributes": {
               "integrity": "sha256-F+0Vovpg08dBgb78sr33ybsojRmyo7mJO5S2PyziYOQ=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-mac.zip",
                 "https://cdn.playwright.dev/builds/ffmpeg/1011/ffmpeg-mac.zip"
               ]
             }
@@ -1873,8 +1645,6 @@
             "attributes": {
               "integrity": "sha256-F+0Vovpg08dBgb78sr33ybsojRmyo7mJO5S2PyziYOQ=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-mac.zip",
                 "https://cdn.playwright.dev/builds/ffmpeg/1011/ffmpeg-mac.zip"
               ]
             }
@@ -1884,8 +1654,6 @@
             "attributes": {
               "integrity": "sha256-F+0Vovpg08dBgb78sr33ybsojRmyo7mJO5S2PyziYOQ=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-mac.zip",
                 "https://cdn.playwright.dev/builds/ffmpeg/1011/ffmpeg-mac.zip"
               ]
             }
@@ -1895,8 +1663,6 @@
             "attributes": {
               "integrity": "sha256-F+0Vovpg08dBgb78sr33ybsojRmyo7mJO5S2PyziYOQ=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-mac.zip",
                 "https://cdn.playwright.dev/builds/ffmpeg/1011/ffmpeg-mac.zip"
               ]
             }
@@ -1906,8 +1672,6 @@
             "attributes": {
               "integrity": "sha256-fXfrDUS1msxAZfqiR2wN8aJCzJBMNG+CBiaBjJU8Unc=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-mac-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-mac-arm64.zip",
                 "https://cdn.playwright.dev/builds/ffmpeg/1011/ffmpeg-mac-arm64.zip"
               ]
             }
@@ -1917,8 +1681,6 @@
             "attributes": {
               "integrity": "sha256-jzwvO/Ye/XXHTDzJVtZHtUqbW82tIQSa9er0Oioe05I=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1010/ffmpeg-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/ffmpeg/1010/ffmpeg-mac.zip",
                 "https://cdn.playwright.dev/builds/ffmpeg/1010/ffmpeg-mac.zip"
               ]
             }
@@ -1928,8 +1690,6 @@
             "attributes": {
               "integrity": "sha256-r94UveYB7hhMUfMWtEMGgyJf4ZgtOixo21Nbqmaz2iU=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1010/ffmpeg-mac-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/ffmpeg/1010/ffmpeg-mac-arm64.zip",
                 "https://cdn.playwright.dev/builds/ffmpeg/1010/ffmpeg-mac-arm64.zip"
               ]
             }
@@ -1939,8 +1699,6 @@
             "attributes": {
               "integrity": "sha256-F+0Vovpg08dBgb78sr33ybsojRmyo7mJO5S2PyziYOQ=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-mac.zip",
                 "https://cdn.playwright.dev/builds/ffmpeg/1011/ffmpeg-mac.zip"
               ]
             }
@@ -1950,8 +1708,6 @@
             "attributes": {
               "integrity": "sha256-fXfrDUS1msxAZfqiR2wN8aJCzJBMNG+CBiaBjJU8Unc=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-mac-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-mac-arm64.zip",
                 "https://cdn.playwright.dev/builds/ffmpeg/1011/ffmpeg-mac-arm64.zip"
               ]
             }
@@ -1961,8 +1717,6 @@
             "attributes": {
               "integrity": "sha256-F+0Vovpg08dBgb78sr33ybsojRmyo7mJO5S2PyziYOQ=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-mac.zip",
                 "https://cdn.playwright.dev/builds/ffmpeg/1011/ffmpeg-mac.zip"
               ]
             }
@@ -1972,8 +1726,6 @@
             "attributes": {
               "integrity": "sha256-fXfrDUS1msxAZfqiR2wN8aJCzJBMNG+CBiaBjJU8Unc=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-mac-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-mac-arm64.zip",
                 "https://cdn.playwright.dev/builds/ffmpeg/1011/ffmpeg-mac-arm64.zip"
               ]
             }
@@ -1983,8 +1735,6 @@
             "attributes": {
               "integrity": "sha256-F+0Vovpg08dBgb78sr33ybsojRmyo7mJO5S2PyziYOQ=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-mac.zip",
                 "https://cdn.playwright.dev/builds/ffmpeg/1011/ffmpeg-mac.zip"
               ]
             }
@@ -1994,8 +1744,6 @@
             "attributes": {
               "integrity": "sha256-fXfrDUS1msxAZfqiR2wN8aJCzJBMNG+CBiaBjJU8Unc=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-mac-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-mac-arm64.zip",
                 "https://cdn.playwright.dev/builds/ffmpeg/1011/ffmpeg-mac-arm64.zip"
               ]
             }
@@ -2005,8 +1753,6 @@
             "attributes": {
               "integrity": "sha256-JijAPwUxj/gSyMm6ryB96i3fU+gYwNyTZxSw++OvsAk=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux-arm64.zip",
                 "https://cdn.playwright.dev/builds/ffmpeg/1011/ffmpeg-linux-arm64.zip"
               ]
             }
@@ -2016,8 +1762,6 @@
             "attributes": {
               "integrity": "sha256-68dPxblIMBdqPCkUrpa9i8f2qR9PM4kCMPhKFy7mHMw=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux.zip",
                 "https://cdn.playwright.dev/builds/ffmpeg/1011/ffmpeg-linux.zip"
               ]
             }
@@ -2027,8 +1771,6 @@
             "attributes": {
               "integrity": "sha256-JijAPwUxj/gSyMm6ryB96i3fU+gYwNyTZxSw++OvsAk=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux-arm64.zip",
                 "https://cdn.playwright.dev/builds/ffmpeg/1011/ffmpeg-linux-arm64.zip"
               ]
             }
@@ -2038,8 +1780,6 @@
             "attributes": {
               "integrity": "sha256-68dPxblIMBdqPCkUrpa9i8f2qR9PM4kCMPhKFy7mHMw=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux.zip",
                 "https://cdn.playwright.dev/builds/ffmpeg/1011/ffmpeg-linux.zip"
               ]
             }
@@ -2049,8 +1789,6 @@
             "attributes": {
               "integrity": "sha256-JijAPwUxj/gSyMm6ryB96i3fU+gYwNyTZxSw++OvsAk=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux-arm64.zip",
                 "https://cdn.playwright.dev/builds/ffmpeg/1011/ffmpeg-linux-arm64.zip"
               ]
             }
@@ -2060,8 +1798,6 @@
             "attributes": {
               "integrity": "sha256-68dPxblIMBdqPCkUrpa9i8f2qR9PM4kCMPhKFy7mHMw=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux.zip",
                 "https://cdn.playwright.dev/builds/ffmpeg/1011/ffmpeg-linux.zip"
               ]
             }
@@ -2071,8 +1807,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-debian-11-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-debian-11-arm64.zip",
                 "https://cdn.playwright.dev/builds/firefox-beta/1490/firefox-beta-debian-11-arm64.zip"
               ]
             }
@@ -2082,8 +1816,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-debian-11.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-debian-11.zip",
                 "https://cdn.playwright.dev/builds/firefox-beta/1490/firefox-beta-debian-11.zip"
               ]
             }
@@ -2093,8 +1825,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-debian-12-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-debian-12-arm64.zip",
                 "https://cdn.playwright.dev/builds/firefox-beta/1490/firefox-beta-debian-12-arm64.zip"
               ]
             }
@@ -2104,8 +1834,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-debian-12.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-debian-12.zip",
                 "https://cdn.playwright.dev/builds/firefox-beta/1490/firefox-beta-debian-12.zip"
               ]
             }
@@ -2115,8 +1843,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-mac.zip",
                 "https://cdn.playwright.dev/builds/firefox-beta/1490/firefox-beta-mac.zip"
               ]
             }
@@ -2126,8 +1852,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-mac.zip",
                 "https://cdn.playwright.dev/builds/firefox-beta/1490/firefox-beta-mac.zip"
               ]
             }
@@ -2137,8 +1861,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-mac.zip",
                 "https://cdn.playwright.dev/builds/firefox-beta/1490/firefox-beta-mac.zip"
               ]
             }
@@ -2148,8 +1870,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-mac.zip",
                 "https://cdn.playwright.dev/builds/firefox-beta/1490/firefox-beta-mac.zip"
               ]
             }
@@ -2159,8 +1879,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-mac-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-mac-arm64.zip",
                 "https://cdn.playwright.dev/builds/firefox-beta/1490/firefox-beta-mac-arm64.zip"
               ]
             }
@@ -2170,8 +1888,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-mac.zip",
                 "https://cdn.playwright.dev/builds/firefox-beta/1490/firefox-beta-mac.zip"
               ]
             }
@@ -2181,8 +1897,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-mac-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-mac-arm64.zip",
                 "https://cdn.playwright.dev/builds/firefox-beta/1490/firefox-beta-mac-arm64.zip"
               ]
             }
@@ -2192,8 +1906,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-mac.zip",
                 "https://cdn.playwright.dev/builds/firefox-beta/1490/firefox-beta-mac.zip"
               ]
             }
@@ -2203,8 +1915,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-mac-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-mac-arm64.zip",
                 "https://cdn.playwright.dev/builds/firefox-beta/1490/firefox-beta-mac-arm64.zip"
               ]
             }
@@ -2214,8 +1924,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-mac.zip",
                 "https://cdn.playwright.dev/builds/firefox-beta/1490/firefox-beta-mac.zip"
               ]
             }
@@ -2225,8 +1933,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-mac-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-mac-arm64.zip",
                 "https://cdn.playwright.dev/builds/firefox-beta/1490/firefox-beta-mac-arm64.zip"
               ]
             }
@@ -2236,8 +1942,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-mac.zip",
                 "https://cdn.playwright.dev/builds/firefox-beta/1490/firefox-beta-mac.zip"
               ]
             }
@@ -2247,8 +1951,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-mac-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-mac-arm64.zip",
                 "https://cdn.playwright.dev/builds/firefox-beta/1490/firefox-beta-mac-arm64.zip"
               ]
             }
@@ -2258,8 +1960,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-ubuntu-20.04.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-ubuntu-20.04.zip",
                 "https://cdn.playwright.dev/builds/firefox-beta/1490/firefox-beta-ubuntu-20.04.zip"
               ]
             }
@@ -2269,8 +1969,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-ubuntu-22.04-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-ubuntu-22.04-arm64.zip",
                 "https://cdn.playwright.dev/builds/firefox-beta/1490/firefox-beta-ubuntu-22.04-arm64.zip"
               ]
             }
@@ -2280,8 +1978,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-ubuntu-22.04.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-ubuntu-22.04.zip",
                 "https://cdn.playwright.dev/builds/firefox-beta/1490/firefox-beta-ubuntu-22.04.zip"
               ]
             }
@@ -2291,8 +1987,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-ubuntu-24.04-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-ubuntu-24.04-arm64.zip",
                 "https://cdn.playwright.dev/builds/firefox-beta/1490/firefox-beta-ubuntu-24.04-arm64.zip"
               ]
             }
@@ -2302,8 +1996,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-ubuntu-24.04.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox-beta/1490/firefox-beta-ubuntu-24.04.zip",
                 "https://cdn.playwright.dev/builds/firefox-beta/1490/firefox-beta-ubuntu-24.04.zip"
               ]
             }
@@ -2313,8 +2005,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox/1495/firefox-debian-11-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox/1495/firefox-debian-11-arm64.zip",
                 "https://cdn.playwright.dev/builds/firefox/1495/firefox-debian-11-arm64.zip"
               ]
             }
@@ -2324,8 +2014,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox/1495/firefox-debian-11.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox/1495/firefox-debian-11.zip",
                 "https://cdn.playwright.dev/builds/firefox/1495/firefox-debian-11.zip"
               ]
             }
@@ -2335,8 +2023,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox/1495/firefox-debian-12-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox/1495/firefox-debian-12-arm64.zip",
                 "https://cdn.playwright.dev/builds/firefox/1495/firefox-debian-12-arm64.zip"
               ]
             }
@@ -2346,8 +2032,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox/1495/firefox-debian-12.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox/1495/firefox-debian-12.zip",
                 "https://cdn.playwright.dev/builds/firefox/1495/firefox-debian-12.zip"
               ]
             }
@@ -2357,8 +2041,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox/1495/firefox-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox/1495/firefox-mac.zip",
                 "https://cdn.playwright.dev/builds/firefox/1495/firefox-mac.zip"
               ]
             }
@@ -2368,8 +2050,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox/1495/firefox-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox/1495/firefox-mac.zip",
                 "https://cdn.playwright.dev/builds/firefox/1495/firefox-mac.zip"
               ]
             }
@@ -2379,8 +2059,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox/1495/firefox-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox/1495/firefox-mac.zip",
                 "https://cdn.playwright.dev/builds/firefox/1495/firefox-mac.zip"
               ]
             }
@@ -2390,8 +2068,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox/1495/firefox-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox/1495/firefox-mac.zip",
                 "https://cdn.playwright.dev/builds/firefox/1495/firefox-mac.zip"
               ]
             }
@@ -2401,8 +2077,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox/1495/firefox-mac-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox/1495/firefox-mac-arm64.zip",
                 "https://cdn.playwright.dev/builds/firefox/1495/firefox-mac-arm64.zip"
               ]
             }
@@ -2412,8 +2086,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox/1495/firefox-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox/1495/firefox-mac.zip",
                 "https://cdn.playwright.dev/builds/firefox/1495/firefox-mac.zip"
               ]
             }
@@ -2423,8 +2095,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox/1495/firefox-mac-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox/1495/firefox-mac-arm64.zip",
                 "https://cdn.playwright.dev/builds/firefox/1495/firefox-mac-arm64.zip"
               ]
             }
@@ -2434,8 +2104,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox/1495/firefox-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox/1495/firefox-mac.zip",
                 "https://cdn.playwright.dev/builds/firefox/1495/firefox-mac.zip"
               ]
             }
@@ -2445,8 +2113,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox/1495/firefox-mac-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox/1495/firefox-mac-arm64.zip",
                 "https://cdn.playwright.dev/builds/firefox/1495/firefox-mac-arm64.zip"
               ]
             }
@@ -2456,8 +2122,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox/1495/firefox-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox/1495/firefox-mac.zip",
                 "https://cdn.playwright.dev/builds/firefox/1495/firefox-mac.zip"
               ]
             }
@@ -2467,8 +2131,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox/1495/firefox-mac-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox/1495/firefox-mac-arm64.zip",
                 "https://cdn.playwright.dev/builds/firefox/1495/firefox-mac-arm64.zip"
               ]
             }
@@ -2478,8 +2140,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox/1495/firefox-mac.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox/1495/firefox-mac.zip",
                 "https://cdn.playwright.dev/builds/firefox/1495/firefox-mac.zip"
               ]
             }
@@ -2489,8 +2149,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox/1495/firefox-mac-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox/1495/firefox-mac-arm64.zip",
                 "https://cdn.playwright.dev/builds/firefox/1495/firefox-mac-arm64.zip"
               ]
             }
@@ -2500,8 +2158,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox/1495/firefox-ubuntu-20.04-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox/1495/firefox-ubuntu-20.04-arm64.zip",
                 "https://cdn.playwright.dev/builds/firefox/1495/firefox-ubuntu-20.04-arm64.zip"
               ]
             }
@@ -2511,8 +2167,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox/1495/firefox-ubuntu-20.04.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox/1495/firefox-ubuntu-20.04.zip",
                 "https://cdn.playwright.dev/builds/firefox/1495/firefox-ubuntu-20.04.zip"
               ]
             }
@@ -2522,8 +2176,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox/1495/firefox-ubuntu-22.04-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox/1495/firefox-ubuntu-22.04-arm64.zip",
                 "https://cdn.playwright.dev/builds/firefox/1495/firefox-ubuntu-22.04-arm64.zip"
               ]
             }
@@ -2533,8 +2185,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox/1495/firefox-ubuntu-22.04.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox/1495/firefox-ubuntu-22.04.zip",
                 "https://cdn.playwright.dev/builds/firefox/1495/firefox-ubuntu-22.04.zip"
               ]
             }
@@ -2544,8 +2194,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox/1495/firefox-ubuntu-24.04-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox/1495/firefox-ubuntu-24.04-arm64.zip",
                 "https://cdn.playwright.dev/builds/firefox/1495/firefox-ubuntu-24.04-arm64.zip"
               ]
             }
@@ -2555,8 +2203,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox/1495/firefox-ubuntu-24.04.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/firefox/1495/firefox-ubuntu-24.04.zip",
                 "https://cdn.playwright.dev/builds/firefox/1495/firefox-ubuntu-24.04.zip"
               ]
             }
@@ -2566,8 +2212,6 @@
             "attributes": {
               "integrity": "sha256-Mhpjz9GNZiayIUQOxD92R1mfb1a7wnusdWPJeECkx+4=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/webkit/2105/webkit-debian-11-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/webkit/2105/webkit-debian-11-arm64.zip",
                 "https://cdn.playwright.dev/builds/webkit/2105/webkit-debian-11-arm64.zip"
               ]
             }
@@ -2577,8 +2221,6 @@
             "attributes": {
               "integrity": "sha256-pkeiZb0RIX+Hjce1JuQEfq6+nHjzGHJvuJxckdxo81o=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/webkit/2105/webkit-debian-11.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/webkit/2105/webkit-debian-11.zip",
                 "https://cdn.playwright.dev/builds/webkit/2105/webkit-debian-11.zip"
               ]
             }
@@ -2588,8 +2230,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/webkit/2215/webkit-debian-12-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/webkit/2215/webkit-debian-12-arm64.zip",
                 "https://cdn.playwright.dev/builds/webkit/2215/webkit-debian-12-arm64.zip"
               ]
             }
@@ -2599,8 +2239,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/webkit/2215/webkit-debian-12.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/webkit/2215/webkit-debian-12.zip",
                 "https://cdn.playwright.dev/builds/webkit/2215/webkit-debian-12.zip"
               ]
             }
@@ -2610,8 +2248,6 @@
             "attributes": {
               "integrity": "sha256-onN55LO1UOlcHDsFoCJwpli0Dw4W94FJK4KOP1VWUJ4=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/deprecated-webkit-mac-10.14/1446/deprecated-webkit-mac-10.14.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/deprecated-webkit-mac-10.14/1446/deprecated-webkit-mac-10.14.zip",
                 "https://cdn.playwright.dev/builds/deprecated-webkit-mac-10.14/1446/deprecated-webkit-mac-10.14.zip"
               ]
             }
@@ -2621,8 +2257,6 @@
             "attributes": {
               "integrity": "sha256-uCA1JD5urKP09FFJTAjBB9lnSEIKKe5zE6mEWic06BY=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/deprecated-webkit-mac-10.15/1616/deprecated-webkit-mac-10.15.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/deprecated-webkit-mac-10.15/1616/deprecated-webkit-mac-10.15.zip",
                 "https://cdn.playwright.dev/builds/deprecated-webkit-mac-10.15/1616/deprecated-webkit-mac-10.15.zip"
               ]
             }
@@ -2632,8 +2266,6 @@
             "attributes": {
               "integrity": "sha256-RnHAPszuiEUg23UghFgbVKzz1iK42FFYE9t7PKYeJ2s=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/webkit/1816/webkit-mac-11.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/webkit/1816/webkit-mac-11.zip",
                 "https://cdn.playwright.dev/builds/webkit/1816/webkit-mac-11.zip"
               ]
             }
@@ -2643,8 +2275,6 @@
             "attributes": {
               "integrity": "sha256-GeZSiz/rQ0R3S1CNPtAmGJayTxt3+kJpds4V052z/1Q=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/webkit/1816/webkit-mac-11-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/webkit/1816/webkit-mac-11-arm64.zip",
                 "https://cdn.playwright.dev/builds/webkit/1816/webkit-mac-11-arm64.zip"
               ]
             }
@@ -2654,8 +2284,6 @@
             "attributes": {
               "integrity": "sha256-2s7UJ4+mgLHzkjxpYfdXYs/4Q4PLwb9W1SEuocgLHg0=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/webkit/2009/webkit-mac-12.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/webkit/2009/webkit-mac-12.zip",
                 "https://cdn.playwright.dev/builds/webkit/2009/webkit-mac-12.zip"
               ]
             }
@@ -2665,8 +2293,6 @@
             "attributes": {
               "integrity": "sha256-OR/j9ZBkFCgUD/CqSz1j3ZQAS6AC2HgLy/mmA/Cm4cM=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/webkit/2009/webkit-mac-12-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/webkit/2009/webkit-mac-12-arm64.zip",
                 "https://cdn.playwright.dev/builds/webkit/2009/webkit-mac-12-arm64.zip"
               ]
             }
@@ -2676,8 +2302,6 @@
             "attributes": {
               "integrity": "sha256-Ey7qjUHibCifUk9gEQA5ErFms2J7/y92HqkVnW5HAv4=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/webkit/2140/webkit-mac-13.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/webkit/2140/webkit-mac-13.zip",
                 "https://cdn.playwright.dev/builds/webkit/2140/webkit-mac-13.zip"
               ]
             }
@@ -2687,8 +2311,6 @@
             "attributes": {
               "integrity": "sha256-El5K5oAoyI9jv/4bJCUSXIMfhEGUipvtZZJ8LDQg5V0=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/webkit/2140/webkit-mac-13-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/webkit/2140/webkit-mac-13-arm64.zip",
                 "https://cdn.playwright.dev/builds/webkit/2140/webkit-mac-13-arm64.zip"
               ]
             }
@@ -2698,8 +2320,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/webkit/2215/webkit-mac-14.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/webkit/2215/webkit-mac-14.zip",
                 "https://cdn.playwright.dev/builds/webkit/2215/webkit-mac-14.zip"
               ]
             }
@@ -2709,8 +2329,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/webkit/2215/webkit-mac-14-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/webkit/2215/webkit-mac-14-arm64.zip",
                 "https://cdn.playwright.dev/builds/webkit/2215/webkit-mac-14-arm64.zip"
               ]
             }
@@ -2720,8 +2338,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/webkit/2215/webkit-mac-15.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/webkit/2215/webkit-mac-15.zip",
                 "https://cdn.playwright.dev/builds/webkit/2215/webkit-mac-15.zip"
               ]
             }
@@ -2731,8 +2347,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/webkit/2215/webkit-mac-15-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/webkit/2215/webkit-mac-15-arm64.zip",
                 "https://cdn.playwright.dev/builds/webkit/2215/webkit-mac-15-arm64.zip"
               ]
             }
@@ -2742,8 +2356,6 @@
             "attributes": {
               "integrity": "sha256-YMRbRTBA6MQ3uMCgUgR5Oh3MCt9MbrQlepuKH/mCiN0=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/webkit/2092/webkit-ubuntu-20.04-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/webkit/2092/webkit-ubuntu-20.04-arm64.zip",
                 "https://cdn.playwright.dev/builds/webkit/2092/webkit-ubuntu-20.04-arm64.zip"
               ]
             }
@@ -2753,8 +2365,6 @@
             "attributes": {
               "integrity": "sha256-4dHblulkxXiViVj8Irh6zzq1PsVCRfjgeSWpDHmZ+0Q=",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/webkit/2092/webkit-ubuntu-20.04.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/webkit/2092/webkit-ubuntu-20.04.zip",
                 "https://cdn.playwright.dev/builds/webkit/2092/webkit-ubuntu-20.04.zip"
               ]
             }
@@ -2764,8 +2374,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/webkit/2215/webkit-ubuntu-22.04-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/webkit/2215/webkit-ubuntu-22.04-arm64.zip",
                 "https://cdn.playwright.dev/builds/webkit/2215/webkit-ubuntu-22.04-arm64.zip"
               ]
             }
@@ -2775,8 +2383,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/webkit/2215/webkit-ubuntu-22.04.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/webkit/2215/webkit-ubuntu-22.04.zip",
                 "https://cdn.playwright.dev/builds/webkit/2215/webkit-ubuntu-22.04.zip"
               ]
             }
@@ -2786,8 +2392,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/webkit/2215/webkit-ubuntu-24.04-arm64.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/webkit/2215/webkit-ubuntu-24.04-arm64.zip",
                 "https://cdn.playwright.dev/builds/webkit/2215/webkit-ubuntu-24.04-arm64.zip"
               ]
             }
@@ -2797,8 +2401,6 @@
             "attributes": {
               "integrity": "",
               "urls": [
-                "https://cdn.playwright.dev/dbazure/download/playwright/builds/webkit/2215/webkit-ubuntu-24.04.zip",
-                "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/webkit/2215/webkit-ubuntu-24.04.zip",
                 "https://cdn.playwright.dev/builds/webkit/2215/webkit-ubuntu-24.04.zip"
               ]
             }
