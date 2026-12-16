@@ -21,6 +21,7 @@ import {
 } from "../test/fakes";
 import { ItemsPage } from "../test/itemsPage";
 import { layOutRowsVertically } from "../test/layout";
+import { ItemsPage as ControlledItemsPage } from "./ItemsPage";
 import { Notifications } from "@mantine/notifications";
 import { onlineManager } from "@tanstack/react-query";
 import { TRPCError } from "@trpc/server";
@@ -2051,6 +2052,37 @@ describe("ItemsPage with a search", () => {
 
     expect(screen.queryByText(/No items match/)).not.toBeInTheDocument();
     expect(screen.getByLabelText("Loading your list")).toBeInTheDocument();
+  });
+
+  it("keeps an item open that the last results leave out while the next search loads", async () => {
+    const plan = item({ name: "Plan the week" });
+    const review = item({ name: "Review the month" });
+    const api = fakeSlateApi([plan]);
+    const onClose = vi.fn();
+    const { rerender } = render(
+      <ControlledItemsPage
+        view="today"
+        search="plan"
+        openId={plan.id}
+        onOpen={vi.fn()}
+        onClose={onClose}
+      />,
+      { wrapper: withSlateApi(api) },
+    );
+    await screen.findByRole("complementary", { name: "Item details" });
+    api.listItems.mockReturnValue(new Promise<Item[]>(() => undefined));
+
+    rerender(
+      <ControlledItemsPage
+        view="today"
+        search="review"
+        openId={review.id}
+        onOpen={vi.fn()}
+        onClose={onClose}
+      />,
+    );
+
+    expect(onClose).not.toHaveBeenCalled();
   });
 
   it("heads the results with how many items match", async () => {

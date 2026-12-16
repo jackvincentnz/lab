@@ -11,10 +11,8 @@ export function itemLink(item: Item): string {
   return link.href;
 }
 
-export function linkedItemId(): string | undefined {
-  return (
-    new URLSearchParams(window.location.search).get(ITEM_PARAMETER) ?? undefined
-  );
+export function linkedItemId(search: string): string | undefined {
+  return new URLSearchParams(search).get(ITEM_PARAMETER) ?? undefined;
 }
 
 type LinkedItem =

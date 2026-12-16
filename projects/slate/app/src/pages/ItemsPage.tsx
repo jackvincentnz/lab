@@ -106,7 +106,9 @@ export function ItemsPage({
     ),
   );
   const unlistedOpenId =
-    items.data !== undefined && opened === undefined ? openId : undefined;
+    items.isSuccess && !items.isPlaceholderData && opened === undefined
+      ? openId
+      : undefined;
   useEffect(() => {
     if (unlistedOpenId !== undefined) {
       onClose(unlistedOpenId);
