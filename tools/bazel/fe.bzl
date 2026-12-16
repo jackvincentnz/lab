@@ -107,7 +107,7 @@ def fe_app(
     if srcs == None:
         srcs = native.glob(
             _SRC_PATTERNS,
-            exclude = _TEST_PATTERNS + _STORY_PATTERNS,
+            exclude = _TEST_PATTERNS + _STORY_PATTERNS + ([_ROUTE_TREE] if file_routes else []),
             allow_empty = True,
         )
     if test_srcs == None:
