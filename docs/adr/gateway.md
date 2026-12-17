@@ -44,44 +44,40 @@ Health endpoints are public.
 The gateway is the only place public credentials are checked, so that private services never see
 them. An external identity provider handles sign-in, MFA, social login, and enterprise federation,
 so that the platform does not build them. The gateway owns the browser session, so that sessions
-behave the same whichever provider signs users in. The provider proof of concept chooses between
-standard OIDC and a provider SDK.
+behave the same whichever provider signs users in.
 
 API and MCP callers send access tokens from the provider. The gateway checks their issuer,
-signature, expiry, and audience. Client registration and consent belong to the provider, so that
-the platform does not build them.
+signature, expiry, and audience. Client registration and consent belong to the provider.
 
-- **One audience per product.** The audience is the product's public URL, such as Mops's, never a
-  private service. A token for one product is then refused by another, private services can change
-  without clients noticing, and the same URL names the MCP resource.
-- **MCP shares it.** Mops's API and MCP endpoints are one resource, and third-party MCP clients get
-  fewer scopes. MCP gets its own audience only if it needs different token lifetimes, if its
-  consent must never grant API access, or if a provider accepts only the exact MCP endpoint URL.
+- **One MCP connector per product.** A product's audience is its exact MCP URL, set per
+  environment, because Claude and ChatGPT bind a connection and its tokens to that URL. A token for
+  one product is refused by another, and the product's API accepts the same audience.
+- **The token names the tenant.** The provider puts the organization the user chose at sign-in or
+  consent in the token, so that the gateway knows the tenant before it routes and a stolen token
+  reaches one tenant. One connection therefore serves one tenant.
+- **The platform decides access.** The gateway maps the provider's user and organization to a
+  platform principal and tenant through a tenant service, and checks membership and the tenant's
+  sign-in policy, so that access stays a platform decision whichever provider is chosen. It maps
+  the public scopes a user consented to onto the scopes services check, limited by the user's role,
+  so that a client cannot gain a service's scope by asking for it.
 
-The provider's token names the user and the organization they chose at sign-in or consent, so
-that each request acts for exactly one tenant. The gateway maps both to a platform principal and
-tenant through a tenant service. It then checks that the principal belongs to the tenant and that
-the tenant allows that sign-in method, so that membership stays a platform decision whichever
-provider is chosen. A token without an organization gets 401. A valid token for a tenant the user
-does not belong to, or a sign-in method the tenant does not allow, gets 403.
-
-The mapping runs once at login for browsers and once per token for API callers. Having the
-provider put platform identifiers in its tokens would remove it, and is deferred. The tenant
-service is a separate decision.
+A membership or policy change should reach every session, token, and open socket within a bounded
+time. The mechanism is decided with the tenant service, which is a separate decision.
 
 ### Sessions
 
 Browser sessions are server-side, Redis-backed, and referenced by an opaque `HttpOnly`, `Secure`,
-`SameSite=Lax` cookie. `Lax` because the provider's login callback is a cross-site navigation.
+`SameSite=Lax` cookie. `Lax` because the provider's login callback is a cross-site navigation. A
+provider that posts its callback would need the weaker `None`, so a redirect callback is preferred.
 
 The cookie is the browser credential. Provider tokens stay in the gateway, so that browser
-scripts cannot read them. A session acts for one tenant at a time, so that every request is clear
-about whose data it touches. Switching tenant may require signing in again to meet that tenant's
-policy. How the session stores this is deferred.
+scripts cannot read them. A session acts for one tenant at a time, and the app sends the tenant it
+expects with each request, so that a tab left on another tenant is refused rather than writing to
+the wrong one. Switching tenant goes back through the provider for the new organization, which
+may ask the user to sign in again to meet that tenant's policy.
 
-Membership and the tenant's sign-in policy are checked when the session is created, so a change to
-either reaches an existing session only when it ends. Ending sessions when membership or policy
-changes belongs to the tenant service decision.
+Logout ends the gateway session and then the provider's, so that the provider's single sign-on
+does not sign the user straight back in.
 
 Session requests are CSRF-protected; see the [Gateway CSRF decision](gateway-csrf.md) for token
 validation and delivery. WebSocket upgrades are proxied under the same rules.
@@ -92,15 +88,15 @@ The gateway resolves the caller, mints a short-lived identity token for the serv
 to, and sends it as `Authorization: Bearer <jwt>` in place of whatever the client sent. The token
 is signed with the gateway's private key and carries:
 
-| Claim               | Value                                                      |
-| ------------------- | ---------------------------------------------------------- |
-| `iss`               | `lab-gateway`                                              |
-| `aud`               | The service, for example `mops`                            |
-| `sub`               | Principal UUID                                             |
-| `tenant`            | Active tenant UUID                                         |
-| `scope`             | Space-separated scopes, for example `mops:read mops:write` |
-| `amr`               | How the caller authenticated: `form`, `oidc`, or `bearer`  |
-| `iat`, `exp`, `jti` | Issued at, expiry, and a unique token ID                   |
+| Claim               | Value                                                               |
+| ------------------- | ------------------------------------------------------------------- |
+| `iss`               | `lab-gateway`                                                       |
+| `aud`               | The service, for example `mops`                                     |
+| `sub`               | Principal UUID                                                      |
+| `tenant`            | Active tenant UUID                                                  |
+| `scope`             | Space-separated scopes, for example `mops:read mops:write`          |
+| `amr`               | RFC 8176 authentication methods, such as `pwd` or `mfa`, when known |
+| `iat`, `exp`, `jti` | Issued at, expiry, and a unique token ID                            |
 
 One token grows by adding claims, so the contract extends without a new header per fact. Claims
 describe how the caller was authenticated and what tenant they act under, which only the gateway
@@ -115,8 +111,9 @@ service; private networking only limits who can present one.
 
 After authentication, the gateway checks the client IP against the tenant's CIDR allowlist held by
 the tenant service. It is a tenant policy, not an edge defence, and tenants that enable it cannot
-use clients on dynamic addresses. Enforcement depends on a fixed rule for trusting
-`X-Forwarded-For` behind the load balancer.
+use clients on dynamic addresses. Hosted clients such as Claude and ChatGPT call from their
+vendor's addresses, so a tenant chooses which of them to admit. Enforcement depends on a fixed
+rule for trusting `X-Forwarded-For` behind the load balancer.
 
 ### Per-tenant rate limiting
 
@@ -139,7 +136,8 @@ dependencies:
   a principal, tenant, and scopes. No external provider, no tenant service.
 - API clients send bearer tokens from one configured issuer, a mock OAuth2 server locally, so
   that API access can be tested before a provider is chosen. The audience `lab-gateway` stands in
-  for Mops's public URL, and a `tenant` claim stands in for the organization mapping.
+  for Mops's MCP URL, a `tenant` claim stands in for the organization mapping, `amr` says `form`
+  or `bearer`, and the token's scopes reach services unmapped.
 - The gateway accepts one audience. It checks the audience per route once a second product is
   added.
 - Allowlisting and rate limiting are not enforced.
@@ -151,9 +149,9 @@ downstream services and the identity token do not change.
 
 ## Out Of Scope
 
-- Identity provider selection.
+- Identity provider selection, which the [identity provider record](identity-provider.md) covers.
 - Tenant service design.
-- Platform identifiers via lookup versus provider-minted claims.
+- Whether the provider puts platform identifiers in its tokens, which would replace the mapping.
 - Public URL structure, including subdomain per service.
 - Hardening gateway-to-service trust beyond the signed token, such as mTLS.
 - Per-tenant rate limiting mechanism.
@@ -173,6 +171,27 @@ downstream services and the identity token do not change.
   still mints its own internal identity tokens.
 - **Gateway owns the identity mapping.** Rejected. The gateway would grow into an identity system
   with its own admin surface.
+- **Tenant in the URL**, as a path or subdomain per tenant. Rejected. One public URL serves every
+  tenant, which is what a connector listing in Claude or ChatGPT takes by default. It would have
+  named the tenant without the provider's help and let each browser tab hold its own tenant.
+- **Tenant on each request**, with a token that names only the user, as Atlassian's MCP server
+  does. Rejected. The gateway could not route by tenant without reading MCP request bodies, and a
+  stolen token would reach every tenant the user belongs to. It would have let one connection
+  serve several tenants without needing the provider's organization claim.
+- **One MCP connector for the whole platform.** Rejected. It means fewer connections and one
+  consent, but a token reaches every product. A bundle can be added later as its own connector
+  without changing the existing ones.
+- **Passing the provider's scopes to services.** Rejected. Provider scopes such as `openid` would
+  reach services, a client could ask for any service scope by name, and renaming a service scope
+  would break consents.
+
+## Reconsider when
+
+- No candidate provider can put the chosen organization in tokens from third-party consent:
+  evaluate the tenant on each request.
+- Users routinely work in several tenants at once: evaluate the tenant in the URL for the app, or
+  the tenant on each request for MCP.
+- Users connect several products together: evaluate a bundled connector beside the product ones.
 
 ## Consequences
 
@@ -182,4 +201,10 @@ implementing any of them. Security-sensitive code exists once.
 The gateway is on the path of every request and must scale horizontally. Redis is a second
 availability dependency for browser sessions. A workload that captures a token can replay it to
 the service until it expires, and custody of the gateway's private key decides who can mint one.
-The tenant service becomes a login-path dependency once it exists.
+The tenant service becomes a dependency of every login and every new access token once it exists.
+
+## References
+
+- [RFC 8176: Authentication Method Reference Values](https://www.rfc-editor.org/rfc/rfc8176).
+- [Claude: Authentication for connectors](https://claude.com/docs/connectors/building/authentication).
+- [OpenAI Apps SDK: Authentication](https://developers.openai.com/apps-sdk/build/auth).
