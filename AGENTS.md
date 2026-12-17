@@ -92,18 +92,19 @@ describe how to work.
 - Rebase a PR onto `main` only when GitHub reports a conflict or requires the
   branch to be up to date, or when the new `main` commits touch the PR's
   files, build config such as `MODULE.bazel`, lockfiles, or shared tooling
-  such as `tools/`. Otherwise leave the branch as it is and say in the report
-  that `main` moved with unrelated commits, so that a rebase that cannot
-  change the result does not rerun CI and delay the handoff.
+  such as `tools/`. Otherwise leave the branch as it is and list that choice
+  in the report, saying that `main` moved with unrelated commits, so that a
+  rebase that cannot change the result does not rerun CI and delay the
+  handoff.
 - Gate a push on a check's exit code, not on filtered output, and say in the
   PR's `Validation` section when results came from cache, so that a passing
   result means the checks passed.
 - Run the [pre-review skill](.agents/skills/pre-review/SKILL.md) before you
   report a PR ready, so that the user reviews work a second reader has already
   checked.
-- Fix leftovers that are cheap and clearly correct, such as remaining review
-  nits, before you report instead of offering them as a question, so that the
-  report holds only what needs the user.
+- Fix leftovers that are cheap, clearly correct, and within the request, such
+  as remaining review nits, before you report instead of offering them as a
+  question, so that the report holds only what needs the user.
 - Lead a report with the answer in plain words. For a PR, lead with Ready
   (mergeable now), Waiting (on CI or a reviewer), or Blocked (needs a fix or a
   decision). Define any term you introduce and make any command for the user

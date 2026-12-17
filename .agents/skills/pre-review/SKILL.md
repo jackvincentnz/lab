@@ -83,6 +83,6 @@ removed), `round`, and `findings`, a list of objects with `reviewer`,
 ## Report
 
 From pre-review, put in the report only the findings still open and the nits
-you left, each with why, as
+you left, each with why you left it, as
 [Handing off in AGENTS.md](../../../AGENTS.md#handing-off) describes, so that
 the user sees only what is left for them.
