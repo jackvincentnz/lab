@@ -115,8 +115,9 @@ describe how to work.
 - Besides the lead and how a PR will land, list in the report only the
   reversible choices you made and what is left undone or waits on the user, so
   that the user can act on the report without reading past what is fine.
-- Name a check in the report only when it failed or did not run, so that a
-  passing check costs the user no reading.
+- Name a check in the report only when it failed or did not run, and leave
+  how you checked the rest to the PR description, so that a passing check
+  costs the user no reading.
 - Leave the root cause, the reason for each non-obvious change, and rejected
   alternatives to the PR description that
   [Pull requests and CI](CONTRIBUTING.md#pull-requests-and-ci) describes, not
