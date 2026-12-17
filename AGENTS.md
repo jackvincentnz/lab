@@ -92,24 +92,36 @@ describe how to work.
 - Rebase a PR onto `main` only when GitHub reports a conflict or requires the
   branch to be up to date, or when the new `main` commits touch the PR's
   files, build config such as `MODULE.bazel`, lockfiles, or shared tooling
-  such as `tools/`. Otherwise leave the branch as it is and say in the report
-  that `main` moved with unrelated commits, so that a rebase that cannot
-  change the result does not rerun CI and delay the handoff.
-- Gate a push on a check's exit code, not on filtered output, and say when
-  results came from cache, so that a green report means the checks passed.
+  such as `tools/`. Otherwise leave the branch as it is and list that choice
+  in the report, saying that `main` moved with unrelated commits, so that a
+  rebase that cannot change the result does not rerun CI and delay the
+  handoff.
+- Gate a push on a check's exit code, not on filtered output, and say in the
+  PR's `Validation` section when results came from cache, so that a passing
+  result means the checks passed.
 - Run the [pre-review skill](.agents/skills/pre-review/SKILL.md) before you
   report a PR ready, so that the user reviews work a second reader has already
   checked.
+- Fix leftovers that are cheap, clearly correct, and within the request, such
+  as remaining review nits, before you report instead of offering them as a
+  question, so that the report holds only what needs the user.
 - Lead a report with the answer in plain words. For a PR, lead with Ready
   (mergeable now), Waiting (on CI or a reviewer), or Blocked (needs a fix or a
-  decision). Define any term you introduce, give each rejected alternative
-  one line, and make any command for the user complete, so that the user can
-  decide without follow-up questions.
-- Report the root cause and the reason for each non-obvious change, so that
-  the user can review the change without asking why.
+  decision). Define any term you introduce and make any command for the user
+  complete, so that the user can decide without follow-up questions.
 - Say in a PR's report how it will land, as one squash commit or as the list of
   commits a rebase merge will add, so that the user can review the history
   `main` will get.
+- Besides the lead and how a PR will land, list in the report only the
+  reversible choices you made and what is left undone or waits on the user, so
+  that the user can act on the report without reading past what is fine.
+- Name a check in the report only when it failed or did not run, and leave
+  how you checked the rest to the PR description, so that a passing check
+  costs the user no reading.
+- Leave the root cause, the reason for each non-obvious change, and rejected
+  alternatives to the PR description that
+  [Pull requests and CI](CONTRIBUTING.md#pull-requests-and-ci) describes, not
+  the report, so that the user reads them once, next to the diff.
 - When asked to tidy a PR, rewrite its branch into one commit per unit of work
   and force-push it, so that `main` gets one revertible commit per unit.
 

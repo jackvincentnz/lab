@@ -82,5 +82,7 @@ removed), `round`, and `findings`, a list of objects with `reviewer`,
 
 ## Report
 
-Tell the user how many rounds ran, what was fixed, what was skipped and why,
-and the nits left for them to decide.
+Put in the report only the findings still open and the nits you left, each
+with why you left it, as
+[Handing off in AGENTS.md](../../../AGENTS.md#handing-off) describes, so that
+the user sees only what is left for them.
