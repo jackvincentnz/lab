@@ -20,13 +20,9 @@ export default mergeConfig(
       proxy: {
         "/api": {
           target: `http://127.0.0.1:${servicePort}`,
-          changeOrigin: true,
+          ws: true,
+          // Keep the browser's Host so the service's same-origin WebSocket check passes.
           rewrite: (path) => path.replace(/^\/api/, ""),
-        },
-        "/ws": {
-          target: `ws://127.0.0.1:${servicePort}`,
-          changeOrigin: true,
-          rewrite: (path) => path.replace(/^\/ws/, ""),
         },
       },
     },

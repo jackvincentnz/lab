@@ -1,5 +1,5 @@
-query GetChat($id: ID!) {
-  chat(id: $id) {
+subscription ChatUpdated($id: ID!) {
+  chatUpdated(id: $id) {
     id
     messages {
       id

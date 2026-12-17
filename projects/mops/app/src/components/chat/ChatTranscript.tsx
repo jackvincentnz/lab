@@ -11,7 +11,7 @@ import {
 } from "@mantine/core";
 import { IconCheck, IconX } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
-import type { GetChatQuery } from "../../__generated__/graphql";
+import type { ChatUpdatedSubscription } from "../../__generated__/graphql";
 import { ToolCallApproval } from "./ToolCallApproval";
 import { MarkdownContent } from "./MarkdownContent";
 import { ChatMessageActions } from "./ChatMessageActions";
@@ -22,9 +22,8 @@ import {
   isUserMessage,
 } from "./chatPredicates";
 
-export type ChatTranscriptMessage = NonNullable<
-  GetChatQuery["chat"]
->["messages"][number];
+export type ChatTranscriptMessage =
+  ChatUpdatedSubscription["chatUpdated"]["messages"][number];
 
 export interface ChatTranscriptProps {
   currentChatId: string | null;
