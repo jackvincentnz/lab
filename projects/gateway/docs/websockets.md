@@ -45,18 +45,11 @@ handshakes only: the `Origin` must match the scheme, host, and port of the reque
 handshake without `Origin`, such as one from a non-browser client, passes.
 
 The gateway sends Mops the service's own address as `Host`, so a proxied browser handshake does not
-match its `Origin`, and Mops answers 403. The client sees a socket that opens and then closes. A
-browser subscription through the gateway needs one of these:
+match its `Origin`. Mops therefore has to list the gateway's public origin as an
+[allowed origin](../../mops/docs/chat-updates.md#allowed-origins). Without it Mops answers 403, and
+the client sees a socket that opens and then closes.
 
-- Configure the public origin as an allowed origin in Mops, such as
-  `spring.graphql.cors.allowed-origins=https://lab.example.com`. The check stays explicit, nothing
-  else changes, and it works behind TLS termination because the listed origin is compared as
-  written. It costs one setting per environment.
-- Add `PreserveHostHeader` to the API route, so Mops sees the public `Host`. It needs no setting
-  per environment, but Mops then sees the public `Host` on every API request, which changes any
-  absolute URL it builds and breaks a host-routed proxy between the gateway and Mops. It does not
-  work behind TLS termination: Mops still receives `http`, and the same-origin check compares the
-  scheme too.
+The listed origin is compared as written, so the check works behind TLS termination.
 
 The session cookie is `SameSite=Lax`, so a cross-site page cannot open an authenticated socket.
 A same-site page on another origin can, unless Mops refuses its origin.

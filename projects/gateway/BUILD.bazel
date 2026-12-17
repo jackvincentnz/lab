@@ -13,9 +13,14 @@ alias(
 command(
     name = "mops",
     command = "//projects/mops",
-    # Every request reaches Mops through the gateway with a signed identity token, so a request
-    # without one is misrouted and must fail instead of being served as the development identity.
-    environment = {"MOPS_IDENTITY_DEVELOPMENT_ENABLED": "false"},
+    environment = {
+        # Every request reaches Mops through the gateway with a signed identity token, so a request
+        # without one is misrouted and must fail instead of being served as the development identity.
+        "MOPS_IDENTITY_DEVELOPMENT_ENABLED": "false",
+        # A browser names the gateway as its Origin, which Mops refuses unless it is listed. Spring
+        # resolves the placeholder, so the origin follows a moved gateway port.
+        "SPRING_GRAPHQL_CORS_ALLOWED_ORIGIN_PATTERNS": "http://localhost:$${GATEWAY_PORT:3006}",
+    },
 )
 
 # Runs the gateway, which starts Redis from compose.yaml, together with the Mops service and app.

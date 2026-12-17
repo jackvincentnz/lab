@@ -12,11 +12,6 @@ interface MessageStatusFields {
   status: ChatMessageStatus;
 }
 
-interface MessageStateFields {
-  type: ChatMessageType;
-  status: ChatMessageStatus;
-}
-
 interface ToolCallStatusFields {
   status: ToolCallStatus;
 }
@@ -61,10 +56,6 @@ export function isCompletedMessageStatus(
 
 export function isCompletedMessage(message: MessageStatusFields) {
   return isCompletedMessageStatus(message.status);
-}
-
-export function isPendingAssistantMessage(message: MessageStateFields) {
-  return isAssistantMessage(message) && isPendingMessage(message);
 }
 
 export function isPendingApprovalToolCall(toolCall: ToolCallStatusFields) {

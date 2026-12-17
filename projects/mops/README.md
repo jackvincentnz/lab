@@ -31,6 +31,11 @@ The service expects an AI provider API key. By default it uses Gemini.
 - `OPENROUTER_API_KEY`: required if you switch to the OpenRouter config in `projects/mops/service/src/main/resources/application.properties`.
 - `OPENAI_API_KEY`: required if you switch to the OpenAI config in `projects/mops/service/src/main/resources/application.properties`.
 
+Behind a proxy that replaces `Host`, such as the [edge gateway](../gateway/README.md), the service
+also needs the origins that browsers load the app from:
+
+- `SPRING_GRAPHQL_CORS_ALLOWED_ORIGIN_PATTERNS`: the origins allowed to call the GraphQL endpoint, such as `https://lab.example.com`. See [Allowed origins](docs/chat-updates.md#allowed-origins).
+
 ## Identity
 
 Mops trusts identity tokens from one configured issuer and expects every non-health request to
@@ -69,7 +74,7 @@ bazel test //projects/mops/e2e
 - Service base URL: `http://localhost:8080`
 - MCP streamable HTTP endpoint: `/sse`
 - GraphQL HTTP + WS: `/graphql`
-- App dev server: `http://localhost:5173` (proxies `/api` and `/ws` to the service)
+- App dev server: `http://localhost:5173` (proxies `/api`, including WebSocket upgrades, to the service)
 
 Set `MOPS_PORT`, `MOPS_APP_PORT` or `GATEWAY_PORT` to move the service, the app, or the JWKS lookup off these ports; the app proxy and the eval runner follow `MOPS_PORT`.
 
@@ -86,4 +91,5 @@ Set `MOPS_PORT`, `MOPS_APP_PORT` or `GATEWAY_PORT` to move the service, the app,
 - [Mops App](app/README.md).
 - [Mops eval](eval/README.md).
 - [Agent overview](docs/agent-overview.md).
+- [Chat updates](docs/chat-updates.md).
 - [Glossary](docs/glossary.md).

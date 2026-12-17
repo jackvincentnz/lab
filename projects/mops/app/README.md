@@ -24,8 +24,8 @@ Run these commands from the repository root:
 | Watch tests with the Vitest UI.         | `ibazel run //projects/mops/app:test_ui`    |
 | Preview the production bundle.          | `bazel run //projects/mops/app:preview`     |
 
-The dev server listens at `http://localhost:5173` and proxies `/api` and `/ws` to
-the service at `http://localhost:8080`. Use `ibazel` during development so source
+The dev server listens at `http://localhost:5173` and proxies `/api`, including
+WebSocket upgrades, to the service at `http://localhost:8080`. Use `ibazel` during development so source
 changes are recompiled before Vite or Vitest reloads them.
 
 See the [frontend coverage guide](../../../tools/bazel/vitest/README.md) for

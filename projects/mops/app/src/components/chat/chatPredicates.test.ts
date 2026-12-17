@@ -13,7 +13,6 @@ import {
   isFailedMessage,
   isFailedMessageStatus,
   isPendingApprovalToolCall,
-  isPendingAssistantMessage,
   isPendingMessage,
   isPendingMessageStatus,
   isUserMessage,
@@ -52,24 +51,6 @@ describe("chat predicates", () => {
     expect(isFailedMessageStatus(undefined)).toBe(false);
     expect(isCompletedMessageStatus(undefined)).toBe(false);
   });
-
-  test("detects a pending assistant message", () => {
-    expect(
-      isPendingAssistantMessage({ type: "ASSISTANT", status: "PENDING" }),
-    ).toBe(true);
-  });
-
-  test.each<[ChatMessageType, ChatMessageStatus]>([
-    ["USER", "PENDING"],
-    ["ASSISTANT", "COMPLETED"],
-    ["ASSISTANT", "FAILED"],
-    ["ASSISTANT", "CANCELLED"],
-  ])(
-    "does not treat a %s %s message as a pending assistant message",
-    (type, status) => {
-      expect(isPendingAssistantMessage({ type, status })).toBe(false);
-    },
-  );
 
   test.each<[ToolCallStatus, boolean, boolean]>([
     ["PENDING_APPROVAL", true, false],

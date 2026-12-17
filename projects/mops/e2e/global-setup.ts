@@ -59,6 +59,8 @@ async function startService(
   const environment: Environment = {
     GEMINI_API_KEY: "unused-by-e2e-test",
     SPRING_PROFILES_ACTIVE: "local",
+    // The app's host port is assigned after the service starts, so any localhost port is allowed.
+    SPRING_GRAPHQL_CORS_ALLOWED_ORIGIN_PATTERNS: "http://localhost:[*]",
   };
 
   return container
