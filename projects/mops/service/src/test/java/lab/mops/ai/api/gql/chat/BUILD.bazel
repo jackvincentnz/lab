@@ -6,6 +6,7 @@ java_test_suite(
         "ChatDataFetcherTest.java",
         "ChatMapperTest.java",
         "ChatMutationTest.java",
+        "ChatSubscriptionTest.java",
     ],
     runner = "junit5",
     runtime_deps = [
@@ -14,16 +15,19 @@ java_test_suite(
         "@maven//:org_junit_platform_junit_platform_reporting",
     ],
     deps = [
+        "//libs/ddd/src/main/java/lab/libs/ddd/domain",
         "//libs/test/src/test/java/lab/test:test-test-lib",
         "//projects/mops/service/src/main/java/lab/mops/ai/api/gql/chat",
         "//projects/mops/service/src/main/java/lab/mops/ai/application/chat",
         "//projects/mops/service/src/main/java/lab/mops/ai/domain/chat",
         "//projects/mops/service/src/main/java/lab/mops/common/api/gql",
         "//projects/mops/service/src/main/resources/schema:java",
+        "@maven//:io_projectreactor_reactor_core",
         "@maven//:jakarta_servlet_jakarta_servlet_api",
         "@maven//:org_assertj_assertj_core",
         "@maven//:org_junit_jupiter_junit_jupiter_api",
         "@maven//:org_mockito_mockito_core",
         "@maven//:org_mockito_mockito_junit_jupiter",
+        "@maven//:org_reactivestreams_reactive_streams",
     ],
 )
