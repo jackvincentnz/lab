@@ -112,14 +112,14 @@ describe how to work.
   commits a rebase merge will add, so that the user can review the history
   `main` will get.
 - Besides the lead and how a PR will land, list in the report only the
-  reversible choices the user may want to change and what is left undone or
-  needs the user's action in the session, and name a check only when it failed
-  or did not run, so that the user can act on the report without reading past
-  what is fine.
+  reversible choices you made and what is left undone or waits on the user, so
+  that the user can act on the report without reading past what is fine.
+- Name a check in the report only when it failed or did not run, so that a
+  passing check costs the user no reading.
 - Leave the root cause, the reason for each non-obvious change, and rejected
-  alternatives to the PR's
-  [`Why this approach`](CONTRIBUTING.md#pull-requests-and-ci) section, not the
-  report, so that the user reads them once, next to the diff.
+  alternatives to the PR description that
+  [Pull requests and CI](CONTRIBUTING.md#pull-requests-and-ci) describes, not
+  the report, so that the user reads them once, next to the diff.
 - When asked to tidy a PR, rewrite its branch into one commit per unit of work
   and force-push it, so that `main` gets one revertible commit per unit.
 

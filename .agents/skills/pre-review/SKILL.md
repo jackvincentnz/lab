@@ -82,7 +82,7 @@ removed), `round`, and `findings`, a list of objects with `reviewer`,
 
 ## Report
 
-Fix the remaining nits that are cheap and clearly correct. Report only the
-findings still open and the nits you skipped, each with why, as
+From pre-review, put in the report only the findings still open and the nits
+you left, each with why, as
 [Handing off in AGENTS.md](../../../AGENTS.md#handing-off) describes, so that
 the user sees only what is left for them.
