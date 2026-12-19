@@ -26,7 +26,7 @@ class EventRepositoryTest {
   static final PostgreSQLContainer POSTGRES =
       new PostgreSQLContainer(
               DockerImageName.parse(
-                      "postgres:19.0@sha256:ffa9a6909478743bc0d0ad74a0540bba05b2986730665aa4ad8b092ec0422553")
+                      "postgres:19.0@sha256:f8f9045d6c44914ba11f543c384de341695e210d2af440c6b82a409de20a80c6")
                   .withRepository("postgres"))
           .withDatabaseName("databasename");
 
