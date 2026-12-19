@@ -6,25 +6,25 @@ bazel_dep(name = "bazelrc-preset.bzl", version = "1.10.0")
 bazel_dep(name = "rules_proto", version = "7.1.0")
 bazel_dep(name = "protobuf", version = "37.0")
 bazel_dep(name = "rules_java", version = "9.9.0")
-bazel_dep(name = "rules_jvm_external", version = "7.2")
+bazel_dep(name = "rules_jvm_external", version = "7.3")
 bazel_dep(name = "contrib_rules_jvm", version = "0.35.0")
 bazel_dep(name = "rules_nodejs", version = "6.7.7")
 bazel_dep(name = "aspect_rules_js", version = "3.6.1")
 bazel_dep(name = "aspect_rules_ts", version = "3.10.1")
 bazel_dep(name = "aspect_rules_swc", version = "2.7.6")
 bazel_dep(name = "rules_playwright", version = "0.0.0")
-bazel_dep(name = "rules_pkg", version = "1.3.0")
+bazel_dep(name = "rules_pkg", version = "1.4.0")
 bazel_dep(name = "rules_shell", version = "0.10.0")
 bazel_dep(name = "rules_oci", version = "2.3.5")
 bazel_dep(name = "rules_multirun", version = "0.14.0")
 bazel_dep(name = "rules_spring", version = "2.6.3")
 bazel_dep(name = "rules_multitool", version = "1.11.1")
-bazel_dep(name = "bazel_env.bzl", version = "0.10.0")
+bazel_dep(name = "bazel_env.bzl", version = "0.11.1")
 bazel_dep(name = "platforms", version = "1.1.0")
 
 bazel_dep(name = "stardoc", version = "0.8.1", dev_dependency = True)
-bazel_dep(name = "gazelle", version = "0.54.0", dev_dependency = True)
-bazel_dep(name = "rules_go", version = "0.65.0", dev_dependency = True)
+bazel_dep(name = "gazelle", version = "0.55.0", dev_dependency = True)
+bazel_dep(name = "rules_go", version = "0.66.0", dev_dependency = True)
 
 # rules_go's go.mod requires Go 1.25 and builds with 1.26.7; select that toolchain
 # ahead of contrib_rules_jvm's older SDK.
@@ -118,19 +118,19 @@ maven.install(
         "com.netflix.graphql.dgs:graphql-dgs-extended-scalars",
         "jakarta.servlet:jakarta.servlet-api",
         "io.confluent:kafka-protobuf-serializer:8.4.1",
-        "com.netflix.graphql.dgs.codegen:graphql-dgs-codegen-core:8.8.0",
+        "com.netflix.graphql.dgs.codegen:graphql-dgs-codegen-core:8.9.0",
         "com.github.ajalt.clikt:clikt-jvm:4.4.0",  # explicitly depend on the jvm version rather than the kotlin one linked from com.netflix.graphql.dgs.codegen:graphql-dgs-codegen-core, at the 4.4.0 it declares; Clikt 5 changed the CliktCommand constructor, so codegen fails with NoSuchMethodError
         "com.squareup.okhttp3:okhttp-jvm:5.5.1",
-        "org.apache.tomcat.embed:tomcat-embed-core:11.0.29",
-        "org.apache.tomcat.embed:tomcat-embed-el:11.0.29",
-        "org.apache.tomcat.embed:tomcat-embed-websocket:11.0.29",
+        "org.apache.tomcat.embed:tomcat-embed-core:11.0.30",
+        "org.apache.tomcat.embed:tomcat-embed-el:11.0.30",
+        "org.apache.tomcat.embed:tomcat-embed-websocket:11.0.30",
     ],
     boms = [
         # First wins
-        "io.netty:netty-bom:4.2.21.Final",
+        "io.netty:netty-bom:4.2.22.Final",
         "com.google.protobuf:protobuf-bom:4.37.0",
-        "org.springframework.boot:spring-boot-dependencies:4.2.0",
-        "org.springframework.cloud:spring-cloud-dependencies:2026.0.0",
+        "org.springframework.boot:spring-boot-dependencies:4.2.1",
+        "org.springframework.cloud:spring-cloud-dependencies:2026.0.1",
         "org.springframework.ai:spring-ai-bom:2.1.0",
         "com.netflix.graphql.dgs:graphql-dgs-platform-dependencies:12.2.0",
         "org.testcontainers:testcontainers-bom:2.0.5",
@@ -265,13 +265,13 @@ oci.pull(
 )
 oci.pull(
     name = "nginx_alpine_slim",
-    digest = "sha256:c293b28729906d97fa5302fce3bd79bd27a3ea9a5d9604e21c6ff0ebf14549fc",
+    digest = "sha256:16e1ee2677b0d3bd86f318c5d92e53e77fd84ee60a51313f712b805367059865",
     image = "nginx",
     platforms = [
         "linux/amd64",
         "linux/arm64/v8",
     ],
-    tag = "1.31.10-alpine-slim",
+    tag = "1.31.11-alpine-slim",
 )
 oci.toolchains(name = "lab_oci")
 use_repo(oci, "distroless_java", "distroless_java_linux_amd64", "distroless_java_linux_arm64_v8", "lab_oci_crane_toolchains", "lab_oci_regctl_toolchains", "nginx_alpine_slim", "nginx_alpine_slim_linux_amd64", "nginx_alpine_slim_linux_arm64_v8")
