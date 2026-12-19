@@ -4,15 +4,15 @@
     "binaries": [
       {
         "kind": "file",
-        "url": "https://github.com/aspect-build/aspect-cli/releases/download/v2026.47.12/aspect-cli-x86_64-unknown-linux-musl",
-        "sha256": "4d9d2ad07097292b7cd20f9aacef752a5ca596067d8a2027f9ddea7657ca3a5a",
+        "url": "https://github.com/aspect-build/aspect-cli/releases/download/v2026.50.66/aspect-cli-x86_64-unknown-linux-musl",
+        "sha256": "c724fe11d87111e8feb3de536efbdf18e02ef27b2d4dc4aaa4bc1e14cfcc7024",
         "os": "linux",
         "cpu": "x86_64"
       },
       {
         "kind": "file",
-        "url": "https://github.com/aspect-build/aspect-cli/releases/download/v2026.47.12/aspect-cli-aarch64-apple-darwin",
-        "sha256": "a58629a4b392e40b1ec93a93b46cc135bfef2ec5456656934b1e8eeada68679f",
+        "url": "https://github.com/aspect-build/aspect-cli/releases/download/v2026.50.66/aspect-cli-aarch64-apple-darwin",
+        "sha256": "336fba52d460d2c0b81f1f46461c007991cc460a3feceec3de4069ce4029b204",
         "os": "macos",
         "cpu": "arm64"
       }
@@ -22,29 +22,29 @@
     "binaries": [
       {
         "kind": "file",
-        "url": "https://github.com/bazelbuild/buildtools/releases/download/v10.2.0/buildozer-linux-arm64",
-        "sha256": "82bc376fafedd281579beb400be430d4c3f0104c1a8502d10e0cb7ec2c8cb5bd",
+        "url": "https://github.com/bazelbuild/buildtools/releases/download/v10.3.0/buildozer-linux-arm64",
+        "sha256": "5b3d72a9056448a1de09fa5cd1c788eaaa5ff4287b26aee2604b5fb5665fd78b",
         "os": "linux",
         "cpu": "arm64"
       },
       {
         "kind": "file",
-        "url": "https://github.com/bazelbuild/buildtools/releases/download/v10.2.0/buildozer-linux-amd64",
-        "sha256": "0cfa2633184880ad5139bad3133fdf1a11ce3b7d37ba3eae9a85374a613c4779",
+        "url": "https://github.com/bazelbuild/buildtools/releases/download/v10.3.0/buildozer-linux-amd64",
+        "sha256": "6416c0ef84c22bfc13c53ef4d3f26af3340cee0d3d34c6a1fa6837222f5e70c4",
         "os": "linux",
         "cpu": "x86_64"
       },
       {
         "kind": "file",
-        "url": "https://github.com/bazelbuild/buildtools/releases/download/v10.2.0/buildozer-darwin-arm64",
-        "sha256": "373f1c6c35b41c294b3a473c569e7e99dbfbc71197d7c2a45fce5cea7134e858",
+        "url": "https://github.com/bazelbuild/buildtools/releases/download/v10.3.0/buildozer-darwin-arm64",
+        "sha256": "ee09954b64d60a7fc489fc03127e692f9024f8a6802496cc623c9e5a5a0f4a65",
         "os": "macos",
         "cpu": "arm64"
       },
       {
         "kind": "file",
-        "url": "https://github.com/bazelbuild/buildtools/releases/download/v10.2.0/buildozer-darwin-amd64",
-        "sha256": "b569919f655931bae2e3e116597a5496c7539ed29adf8ac2c959bddbbad45b55",
+        "url": "https://github.com/bazelbuild/buildtools/releases/download/v10.3.0/buildozer-darwin-amd64",
+        "sha256": "0b5b76e2482cae9210802f4b81f0ffcbc265872a46791bd4454e525710ed5ef2",
         "os": "macos",
         "cpu": "x86_64"
       }

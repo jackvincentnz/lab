@@ -12,14 +12,14 @@ exclude: ^docs/platform/bazel/macros/.*\.md$
 repos:
   # Check and format Bazel source files
   - repo: https://github.com/keith/pre-commit-buildifier
-    rev: 10.2.0
+    rev: 10.3.0
     hooks:
       - id: buildifier
       - id: buildifier-lint
 
   # Lint FE source files
   - repo: https://github.com/pre-commit/mirrors-eslint
-    rev: v10.16.0
+    rev: v10.17.0
     hooks:
       - id: eslint
         args: [--fix]
@@ -30,10 +30,10 @@ repos:
         additional_dependencies:
           # Keep versions in sync with package.json so that IDE/CLI tooling works
           - "@eslint/js@10.0.1"
-          - "eslint@10.16.0"
-          - "eslint-config-prettier@10.1.9"
+          - "eslint@10.17.0"
+          - "eslint-config-prettier@10.2.0"
           - "globals@17.15.0"
-          - "typescript-eslint@8.74.0"
+          - "typescript-eslint@8.76.0"
 
   # Format FE source files
   - repo: https://github.com/pre-commit/mirrors-prettier
@@ -42,7 +42,7 @@ repos:
       - id: prettier
         language: node
         # Keep aligned with package.json; Renovate updates this npm dependency.
-        additional_dependencies: ["prettier@3.10.1"]
+        additional_dependencies: ["prettier@3.10.3"]
 
   # Format java source files
   - repo: https://github.com/macisamuele/language-formatters-pre-commit-hooks
@@ -69,7 +69,7 @@ repos:
         stages: [pre-commit]
 
   - repo: https://github.com/renovatebot/pre-commit-hooks
-    rev: 45.15.3
+    rev: 45.43.2
     hooks:
       - id: renovate-config-validator
 

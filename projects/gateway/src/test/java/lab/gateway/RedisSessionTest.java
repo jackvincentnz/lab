@@ -21,7 +21,7 @@ import org.testcontainers.containers.GenericContainer;
 class RedisSessionTest {
   static final GenericContainer<?> REDIS =
       new GenericContainer<>(
-              "redis:8.12.1-alpine@sha256:80846d3f0992321e305a8926e28593ed55acd74020dd74385659fdd9c4eda319")
+              "redis:8.12.2-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2")
           .withExposedPorts(6379);
 
   static {
