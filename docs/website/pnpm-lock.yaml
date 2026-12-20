@@ -196,7 +196,7 @@ importers:
         version: 3.10.2(@algolia/client-search@5.67.0)(@mdx-js/react@3.1.1(@types/react@19.3.4)(react@19.3.1))(@types/react@19.3.4)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.35))(csso@5.0.5)(debug@4.4.3(supports-color@8.1.1))(html-minifier-terser@7.2.0)(postcss@8.5.35)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(search-insights@2.17.3)(supports-color@8.1.1)(svgo@3.3.5)
       '@docusaurus/theme-mermaid':
         specifier: 3.10.2
-        version: 3.10.2(@docusaurus/plugin-content-docs@3.10.2(@mdx-js/react@3.1.1(@types/react@19.3.4)(react@19.3.1))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.35))(csso@5.0.5)(debug@4.4.3(supports-color@8.1.1))(html-minifier-terser@7.2.0)(postcss@8.5.35)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)(svgo@3.3.5))(@mdx-js/react@3.1.1(@types/react@19.3.4)(react@19.3.1))(@mermaid-js/layout-elk@1.0.2(mermaid@12.4.1))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.35))(csso@5.0.5)(debug@4.4.3(supports-color@8.1.1))(html-minifier-terser@7.2.0)(postcss@8.5.35)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)(svgo@3.3.5)
+        version: 3.10.2(@docusaurus/plugin-content-docs@3.10.2(@mdx-js/react@3.1.1(@types/react@19.3.4)(react@19.3.1))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.35))(csso@5.0.5)(debug@4.4.3(supports-color@8.1.1))(html-minifier-terser@7.2.0)(postcss@8.5.35)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)(svgo@3.3.5))(@mdx-js/react@3.1.1(@types/react@19.3.4)(react@19.3.1))(@mermaid-js/layout-elk@13.0.0(@mermaid-js/core@13.0.0))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.35))(csso@5.0.5)(debug@4.4.3(supports-color@8.1.1))(html-minifier-terser@7.2.0)(postcss@8.5.35)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)(svgo@3.3.5)
       '@docusaurus/utils':
         specifier: 3.10.2
         version: 3.10.2(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.35))(csso@5.0.5)(html-minifier-terser@7.2.0)(postcss@8.5.35)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)(svgo@3.3.5)
@@ -207,8 +207,8 @@ importers:
         specifier: 3.1.1
         version: 3.1.1(@types/react@19.3.4)(react@19.3.1)
       '@mermaid-js/layout-elk':
-        specifier: 1.0.2
-        version: 1.0.2(mermaid@12.4.1)
+        specifier: 13.0.0
+        version: 13.0.0(@mermaid-js/core@13.0.0)
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -1621,11 +1621,15 @@ packages:
       '@types/react': '>=16'
       react: '>=16'
 
-  '@mermaid-js/layout-elk@1.0.2':
-    resolution: {integrity: sha512-S4mwtUWus25vTz/J0lfKMEBk34c+InNOIW2r0hTa8Texoe6+l6Tzh4paLpqAph3vorwZayd7AcWqIUMt8/+4pw==}
-    engines: {node: '>=22.12.0'}
+  '@mermaid-js/core@13.0.0':
+    resolution: {integrity: sha512-JRZ3X1hfxN/WOmtM+7eAAFoqOmnPWjti4i6O7csP7YVSVtwETZFMHdtj7uZ+sP1AqbOElO9cPCCPMdF6NZmjmQ==}
+    engines: {node: '>=20'}
+
+  '@mermaid-js/layout-elk@13.0.0':
+    resolution: {integrity: sha512-Lf3/uJ6U989ygPYG4QA0kjald1vNONrsEXBCtdBU6sz8Nsek7t+oX3DnrnDOoJnSl2yj5w4dppDIDCmKL2sveQ==}
+    engines: {node: '>=20'}
     peerDependencies:
-      mermaid: ^12.0.0
+      '@mermaid-js/core': 13.0.0
 
   '@mermaid-js/parser@2.0.1':
     resolution: {integrity: sha512-j37dj/h6p6pots1L7pLPPNuABEEu9WP4OYg9pW1g+nYG331j0+3canE9OagtYdytYvdSAMG+2fKU5cxep6LgjA==}
@@ -3114,6 +3118,9 @@ packages:
 
   electron-to-chromium@1.5.507:
     resolution: {integrity: sha512-uR9fQz2A5gviIOJueAb53QLIG6TnKByiRDREx3qSw1lNNt1shbwkMd6Is4VvZiJMvSadFtIq4GjmvDpp5HaNbw==}
+
+  elkjs@0.12.0:
+    resolution: {integrity: sha512-YZcKynxVxYoKIOEpywEPwCFdg+BTbxQRNf3pbwdDCvc8O3kQD8bmIwSxKU1eOTVc4Xo+VG9Te+575mlfvOrhEQ==}
 
   elkjs@0.12.2:
     resolution: {integrity: sha512-YC42gyUwsOeKWB/EVTr1abEnNhDEoz+qeLshCBufNW0qrJPcxk+/s1lih4Sbke4BOgjficJGvJ2D9jL/QTC/ew==}
@@ -7912,7 +7919,7 @@ snapshots:
       - uglify-js
       - webpack-cli
 
-  '@docusaurus/theme-mermaid@3.10.2(@docusaurus/plugin-content-docs@3.10.2(@mdx-js/react@3.1.1(@types/react@19.3.4)(react@19.3.1))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.35))(csso@5.0.5)(debug@4.4.3(supports-color@8.1.1))(html-minifier-terser@7.2.0)(postcss@8.5.35)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)(svgo@3.3.5))(@mdx-js/react@3.1.1(@types/react@19.3.4)(react@19.3.1))(@mermaid-js/layout-elk@1.0.2(mermaid@12.4.1))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.35))(csso@5.0.5)(debug@4.4.3(supports-color@8.1.1))(html-minifier-terser@7.2.0)(postcss@8.5.35)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)(svgo@3.3.5)':
+  '@docusaurus/theme-mermaid@3.10.2(@docusaurus/plugin-content-docs@3.10.2(@mdx-js/react@3.1.1(@types/react@19.3.4)(react@19.3.1))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.35))(csso@5.0.5)(debug@4.4.3(supports-color@8.1.1))(html-minifier-terser@7.2.0)(postcss@8.5.35)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)(svgo@3.3.5))(@mdx-js/react@3.1.1(@types/react@19.3.4)(react@19.3.1))(@mermaid-js/layout-elk@13.0.0(@mermaid-js/core@13.0.0))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.35))(csso@5.0.5)(debug@4.4.3(supports-color@8.1.1))(html-minifier-terser@7.2.0)(postcss@8.5.35)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)(svgo@3.3.5)':
     dependencies:
       '@docusaurus/core': 3.10.2(@mdx-js/react@3.1.1(@types/react@19.3.4)(react@19.3.1))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.35))(csso@5.0.5)(debug@4.4.3(supports-color@8.1.1))(html-minifier-terser@7.2.0)(postcss@8.5.35)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)(svgo@3.3.5)
       '@docusaurus/module-type-aliases': 3.10.2(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.35))(csso@5.0.5)(html-minifier-terser@7.2.0)(postcss@8.5.35)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)(svgo@3.3.5)
@@ -7924,7 +7931,7 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
       tslib: 2.9.1
     optionalDependencies:
-      '@mermaid-js/layout-elk': 1.0.2(mermaid@12.4.1)
+      '@mermaid-js/layout-elk': 13.0.0(@mermaid-js/core@13.0.0)
     transitivePeerDependencies:
       - '@docusaurus/faster'
       - '@docusaurus/plugin-content-docs'
@@ -8435,15 +8442,12 @@ snapshots:
       '@types/react': 19.3.4
       react: 19.3.1
 
-  '@mermaid-js/layout-elk@1.0.2(mermaid@12.4.1)':
+  '@mermaid-js/core@13.0.0': {}
+
+  '@mermaid-js/layout-elk@13.0.0(@mermaid-js/core@13.0.0)':
     dependencies:
-      d3: 7.9.2
-      dagre-d3-es: 7.0.14
-      dayjs: 1.11.23
-      dompurify: 3.5.1
-      elkjs: 0.12.2
-      katex: 0.18.10
-      mermaid: 12.4.1
+      '@mermaid-js/core': 13.0.0
+      elkjs: 0.12.0
 
   '@mermaid-js/parser@2.0.1':
     dependencies:
@@ -10130,6 +10134,8 @@ snapshots:
   ee-first@1.1.1: {}
 
   electron-to-chromium@1.5.507: {}
+
+  elkjs@0.12.0: {}
 
   elkjs@0.12.2: {}
 
